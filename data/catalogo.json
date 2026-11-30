@@ -1,0 +1,1335 @@
+{
+  "actualizado": "2026-11-30",
+  "_ayuda": {
+    "lineas": "a = Línea Sagrada 616, b = ABC/Hulu/Freeform, o = Otros universos de Marvel Studios, f = Fox y pre-UCM, s = Sony",
+    "tipo": "P = Película, S = Serie, E = Especial, A = Animada, C = Cortos",
+    "estreno": "AAAA-MM-DD (o AAAA-MM si aún no hay día). Lo que tenga fecha futura aparece como Próximo y se desbloquea solo el día del estreno.",
+    "orden": "Dentro de cada línea, los títulos se muestran en el orden de este archivo (orden de la historia)."
+  },
+  "apoyo": {
+    "texto": "",
+    "url": ""
+  },
+  "lineas": {
+    "a": {
+      "nombre": "Línea Sagrada · Tierra-616",
+      "corto": "616",
+      "color": "--L616",
+      "nota": "Solo lo comprobable: todo lo de Marvel Studios más las 6 series de Netflix, que Disney+ agregó a su orden cronológico oficial en enero de 2024 (en las mismas posiciones que aquí).",
+      "fuera_de_canon": false
+    },
+    "b": {
+      "nombre": "Marvel TV · ABC, Hulu y Freeform",
+      "corto": "ABC",
+      "color": "--Labc",
+      "nota": "No canon oficial: Disney+ no las incluye en su orden cronológico del UCM (tampoco Agent Carter), aunque nacieron conectadas al cine.",
+      "fuera_de_canon": true
+    },
+    "o": {
+      "nombre": "Otros universos de Marvel Studios",
+      "corto": "Otros",
+      "color": "--Lotr",
+      "nota": "Universos alternos oficiales: 828, What If…?, zombis y animados.",
+      "fuera_de_canon": false
+    },
+    "f": {
+      "nombre": "Fox y Marvel pre-UCM",
+      "corto": "Fox",
+      "color": "--Lfox",
+      "nota": "Su propio universo (Tierra-10005 para los X-Men); entran al UCM por la AVT y el Vacío.",
+      "fuera_de_canon": false
+    },
+    "s": {
+      "nombre": "Spider-Man de Sony",
+      "corto": "Sony",
+      "color": "--Lsony",
+      "nota": "Raimi, Amazing, el universo de Venom (SSU) y el Spider-Verse animado.",
+      "fuera_de_canon": false
+    }
+  },
+  "orden_lineas": [
+    "a",
+    "b",
+    "o",
+    "f",
+    "s"
+  ],
+  "titulos": [
+    {
+      "linea": "a",
+      "titulo": "Eyes of Wakanda",
+      "cuando": "1260 a.C. – 1990s",
+      "estreno": "2025-08-01",
+      "tipo": "A",
+      "plataforma": "Disney+",
+      "conexion": "Agentes de Wakanda a lo largo de la historia"
+    },
+    {
+      "linea": "a",
+      "titulo": "Capitán América: El primer vengador",
+      "cuando": "1942–1945",
+      "estreno": "2011-07-22",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Capitana Marvel",
+      "cuando": "1995",
+      "estreno": "2019-03-08",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Iron Man",
+      "cuando": "2008",
+      "estreno": "2008-05-02",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Inicio del UCM"
+    },
+    {
+      "linea": "a",
+      "titulo": "Iron Man 2",
+      "cuando": "2010",
+      "estreno": "2010-05-07",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "El increíble Hulk",
+      "cuando": "2010–2011",
+      "estreno": "2008-06-13",
+      "tipo": "P",
+      "plataforma": "Cine (Universal)"
+    },
+    {
+      "linea": "a",
+      "titulo": "Thor",
+      "cuando": "2010–2011",
+      "estreno": "2011-05-06",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Los Vengadores",
+      "cuando": "2012",
+      "estreno": "2012-05-04",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Coulson muere aquí y revive en Agents of S.H.I.E.L.D."
+    },
+    {
+      "linea": "a",
+      "titulo": "Iron Man 3",
+      "cuando": "Navidad 2012",
+      "estreno": "2013-05-03",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Thor: Un mundo oscuro",
+      "cuando": "2013",
+      "estreno": "2013-11-08",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Cruce con Agents of S.H.I.E.L.D. (episodio 1x08)"
+    },
+    {
+      "linea": "a",
+      "titulo": "Capitán América: El soldado del invierno",
+      "cuando": "2014",
+      "estreno": "2014-04-04",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "La caída de S.H.I.E.L.D. da vuelta Agents of S.H.I.E.L.D."
+    },
+    {
+      "linea": "a",
+      "titulo": "Guardianes de la Galaxia",
+      "cuando": "2014",
+      "estreno": "2014-08-01",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Guardianes de la Galaxia Vol. 2",
+      "cuando": "2014",
+      "estreno": "2017-05-05",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Yo soy Groot (T1–T2)",
+      "cuando": "≈2014–2017",
+      "estreno": "2022-08-10",
+      "tipo": "C",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Daredevil (T1–T3) · Netflix",
+      "cuando": "Orden oficial Disney+",
+      "estreno": "2015-04-10",
+      "tipo": "S",
+      "plataforma": "Netflix → Disney+",
+      "conexion": "Nueva York tras la batalla de Los Vengadores; debuta el Punisher (T2); la historia sigue en Born Again"
+    },
+    {
+      "linea": "a",
+      "titulo": "Jessica Jones (T1–T3) · Netflix",
+      "cuando": "Orden oficial Disney+",
+      "estreno": "2015-11-20",
+      "tipo": "S",
+      "plataforma": "Netflix → Disney+",
+      "conexion": "Vuelve en Daredevil: Born Again T2"
+    },
+    {
+      "linea": "a",
+      "titulo": "Avengers: Era de Ultrón",
+      "cuando": "2015",
+      "estreno": "2015-05-01",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Ant-Man",
+      "cuando": "2015",
+      "estreno": "2015-07-17",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Luke Cage (T1–T2) · Netflix",
+      "cuando": "Orden oficial Disney+",
+      "estreno": "2016-09-30",
+      "tipo": "S",
+      "plataforma": "Netflix → Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Iron Fist (T1–T2) · Netflix",
+      "cuando": "Orden oficial Disney+",
+      "estreno": "2017-03-17",
+      "tipo": "S",
+      "plataforma": "Netflix → Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "The Defenders · Netflix",
+      "cuando": "Orden oficial Disney+",
+      "estreno": "2017-08-18",
+      "tipo": "S",
+      "plataforma": "Netflix → Disney+",
+      "conexion": "Daredevil, Jessica Jones, Luke Cage e Iron Fist se unen"
+    },
+    {
+      "linea": "a",
+      "titulo": "Capitán América: Civil War",
+      "cuando": "2016",
+      "estreno": "2016-05-06",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Debut de Spider-Man por el acuerdo Sony–Marvel"
+    },
+    {
+      "linea": "a",
+      "titulo": "Black Widow",
+      "cuando": "2016",
+      "estreno": "2021-07-09",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Black Panther",
+      "cuando": "2016",
+      "estreno": "2018-02-16",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Spider-Man: De regreso a casa",
+      "cuando": "2016",
+      "estreno": "2017-07-07",
+      "tipo": "P",
+      "plataforma": "Cine (Sony / Marvel)"
+    },
+    {
+      "linea": "a",
+      "titulo": "The Punisher (T1–T2) · Netflix",
+      "cuando": "Orden oficial Disney+",
+      "estreno": "2017-11-17",
+      "tipo": "S",
+      "plataforma": "Netflix → Disney+",
+      "conexion": "Frank Castle vuelve en Born Again, One Last Kill y Un nuevo día"
+    },
+    {
+      "linea": "a",
+      "titulo": "Doctor Strange",
+      "cuando": "2016–2017",
+      "estreno": "2016-11-04",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Thor: Ragnarok",
+      "cuando": "2017",
+      "estreno": "2017-11-03",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Ant-Man y la Avispa",
+      "cuando": "2018",
+      "estreno": "2018-07-06",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Avengers: Infinity War",
+      "cuando": "2018",
+      "estreno": "2018-04-27",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Avengers: Endgame",
+      "cuando": "2018–2023",
+      "estreno": "2019-04-26",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "El Loki de 2012 escapa con el Teseracto; en 1970 aparece el Jarvis de la serie Agent Carter"
+    },
+    {
+      "linea": "a",
+      "titulo": "Loki (T1)",
+      "cuando": "Fuera del tiempo (AVT)",
+      "estreno": "2021-06-09",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Sylvie mata a Aquel que Permanece y se abre el multiverso"
+    },
+    {
+      "linea": "a",
+      "titulo": "WandaVision",
+      "cuando": "≈2023",
+      "estreno": "2021-01-15",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Nace la Visión Blanca, que sigue en VisionQuest"
+    },
+    {
+      "linea": "a",
+      "titulo": "Falcon y el Soldado del Invierno",
+      "cuando": "≈2024",
+      "estreno": "2021-03-19",
+      "tipo": "S",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Shang-Chi",
+      "cuando": "≈2024",
+      "estreno": "2021-09-03",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Eternals",
+      "cuando": "≈2024",
+      "estreno": "2021-11-05",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Spider-Man: Lejos de casa",
+      "cuando": "2024",
+      "estreno": "2019-07-02",
+      "tipo": "P",
+      "plataforma": "Cine (Sony / Marvel)",
+      "conexion": "J.K. Simmons vuelve como el J. Jonah Jameson de Raimi"
+    },
+    {
+      "linea": "a",
+      "titulo": "Spider-Man: Sin camino a casa",
+      "cuando": "2024",
+      "estreno": "2021-12-17",
+      "tipo": "P",
+      "plataforma": "Cine (Sony / Marvel)",
+      "conexion": "Tobey Maguire, Andrew Garfield y sus villanos; Matt Murdock de Netflix"
+    },
+    {
+      "linea": "a",
+      "titulo": "Hawkeye",
+      "cuando": "Navidad 2024",
+      "estreno": "2021-11-24",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Vuelve Kingpin (Vincent D'Onofrio) de Netflix"
+    },
+    {
+      "linea": "a",
+      "titulo": "Doctor Strange en el multiverso de la locura",
+      "cuando": "≈2025",
+      "estreno": "2022-05-06",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Tierra-838: Profesor X (Patrick Stewart), Black Bolt de Inhumans y Capitana Carter de What If…?"
+    },
+    {
+      "linea": "a",
+      "titulo": "Moon Knight",
+      "cuando": "≈2025",
+      "estreno": "2022-03-30",
+      "tipo": "S",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Ms. Marvel",
+      "cuando": "≈2025",
+      "estreno": "2022-06-08",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Kamala es mutante: suena el tema de X-Men '97"
+    },
+    {
+      "linea": "a",
+      "titulo": "Thor: Amor y trueno",
+      "cuando": "≈2025",
+      "estreno": "2022-07-08",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "She-Hulk",
+      "cuando": "≈2025",
+      "estreno": "2022-08-18",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Aparece el Daredevil de Charlie Cox"
+    },
+    {
+      "linea": "a",
+      "titulo": "Black Panther: Wakanda por siempre",
+      "cuando": "≈2025",
+      "estreno": "2022-11-11",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Werewolf by Night",
+      "cuando": "—",
+      "estreno": "2022-10-07",
+      "tipo": "E",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Guardianes de la Galaxia: Especial navideño",
+      "cuando": "Navidad ≈2025",
+      "estreno": "2022-11-25",
+      "tipo": "E",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Echo",
+      "cuando": "≈2025",
+      "estreno": "2024-01-09",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Kingpin y Daredevil otra vez"
+    },
+    {
+      "linea": "a",
+      "titulo": "Guardianes de la Galaxia Vol. 3",
+      "cuando": "≈2026",
+      "estreno": "2023-05-05",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "The Marvels",
+      "cuando": "≈2026",
+      "estreno": "2023-11-10",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Monica aparece en un universo con la Bestia de Kelsey Grammer (Fox)"
+    },
+    {
+      "linea": "a",
+      "titulo": "Secret Invasion",
+      "cuando": "≈2026",
+      "estreno": "2023-06-21",
+      "tipo": "S",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Ant-Man y la Avispa: Quantumanía",
+      "cuando": "≈2026",
+      "estreno": "2023-02-17",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Kang, luego reemplazado por Doom como gran villano"
+    },
+    {
+      "linea": "a",
+      "titulo": "Loki (T2)",
+      "cuando": "Fuera del tiempo",
+      "estreno": "2023-10-05",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Loki pasa a sostener el árbol del multiverso"
+    },
+    {
+      "linea": "a",
+      "titulo": "Agatha All Along",
+      "cuando": "≈2026–2027",
+      "estreno": "2024-09-18",
+      "tipo": "S",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Daredevil: Born Again (T1)",
+      "cuando": "≈2026",
+      "estreno": "2025-03-04",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Continúa directo la historia de Netflix"
+    },
+    {
+      "linea": "a",
+      "titulo": "Capitán América: Un nuevo mundo",
+      "cuando": "≈2027",
+      "estreno": "2025-02-14",
+      "tipo": "P",
+      "plataforma": "Cine"
+    },
+    {
+      "linea": "a",
+      "titulo": "Thunderbolts*",
+      "cuando": "≈2027",
+      "estreno": "2025-05-02",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Llega a la 616 la nave de los 4 Fantásticos de la Tierra-828"
+    },
+    {
+      "linea": "a",
+      "titulo": "Ironheart",
+      "cuando": "≈2027",
+      "estreno": "2025-06-24",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Debut de Mephisto"
+    },
+    {
+      "linea": "a",
+      "titulo": "Wonder Man",
+      "cuando": "≈2027",
+      "estreno": "2026-01-27",
+      "tipo": "S",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Daredevil: Born Again (T2)",
+      "cuando": "≈2027",
+      "estreno": "2026-03-24",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Vuelve Jessica Jones (Krysten Ritter)"
+    },
+    {
+      "linea": "a",
+      "titulo": "The Punisher: One Last Kill",
+      "cuando": "≈2027",
+      "estreno": "2026-05-12",
+      "tipo": "E",
+      "plataforma": "Disney+",
+      "conexion": "Puente hacia Spider-Man: Un nuevo día"
+    },
+    {
+      "linea": "a",
+      "titulo": "Spider-Man: Un nuevo día",
+      "cuando": "≈2027",
+      "estreno": "2026-07-31",
+      "tipo": "P",
+      "plataforma": "Cine (Sony / Marvel)",
+      "conexion": "Hulk y Punisher; Sadie Sink debuta como Jean Grey"
+    },
+    {
+      "linea": "a",
+      "titulo": "VisionQuest",
+      "cuando": "≈2027",
+      "estreno": "2026-10-14",
+      "tipo": "S",
+      "plataforma": "Disney+",
+      "conexion": "Cierra la trilogía WandaVision – Agatha"
+    },
+    {
+      "linea": "a",
+      "titulo": "Avengers: Doomsday",
+      "cuando": "—",
+      "estreno": "2026-12-18",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Se juntan Vengadores, 4 Fantásticos y X-Men de Fox contra Doom"
+    },
+    {
+      "linea": "a",
+      "titulo": "Daredevil: Born Again (T3)",
+      "cuando": "—",
+      "estreno": "2027-03",
+      "tipo": "S",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "a",
+      "titulo": "Avengers: Secret Wars",
+      "cuando": "—",
+      "estreno": "2027-12-17",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Final de la Saga del Multiverso"
+    },
+    {
+      "linea": "b",
+      "titulo": "Marvel One-Shots (5 cortos)",
+      "cuando": "1946–2012",
+      "estreno": "2011-09-13",
+      "tipo": "C",
+      "plataforma": "Blu-ray",
+      "conexion": "Incluyen los cortos Agent Carter y All Hail the King"
+    },
+    {
+      "linea": "b",
+      "titulo": "Agent Carter (T1–T2)",
+      "cuando": "1946–1947",
+      "estreno": "2015-01-06",
+      "tipo": "S",
+      "plataforma": "ABC",
+      "conexion": "Peggy, Howard Stark y Jarvis después de la guerra; James D'Arcy vuelve como Jarvis en Avengers: Endgame (1970)"
+    },
+    {
+      "linea": "b",
+      "titulo": "Agents of S.H.I.E.L.D. (T1)",
+      "cuando": "2013–2014",
+      "estreno": "2013-09-24",
+      "tipo": "S",
+      "plataforma": "ABC",
+      "conexion": "Coulson revive; cruces con Thor 2 y El soldado del invierno"
+    },
+    {
+      "linea": "b",
+      "titulo": "Agents of S.H.I.E.L.D. (T2)",
+      "cuando": "2014–2015",
+      "estreno": "2014-09-23",
+      "tipo": "S",
+      "plataforma": "ABC",
+      "conexion": "Ligada a Era de Ultrón; introduce a los Inhumanos"
+    },
+    {
+      "linea": "b",
+      "titulo": "Agents of S.H.I.E.L.D. (T3)",
+      "cuando": "2015–2016",
+      "estreno": "2015-09-29",
+      "tipo": "S",
+      "plataforma": "ABC",
+      "conexion": "Acuerdos de Sokovia de Civil War"
+    },
+    {
+      "linea": "b",
+      "titulo": "Agents of S.H.I.E.L.D. (T4)",
+      "cuando": "2016–2017",
+      "estreno": "2016-09-20",
+      "tipo": "S",
+      "plataforma": "ABC",
+      "conexion": "Ghost Rider (Gabriel Luna)"
+    },
+    {
+      "linea": "b",
+      "titulo": "Agents of S.H.I.E.L.D.: Slingshot",
+      "cuando": "2016",
+      "estreno": "2016-12-13",
+      "tipo": "C",
+      "plataforma": "Web"
+    },
+    {
+      "linea": "b",
+      "titulo": "Inhumans",
+      "cuando": "≈2017",
+      "estreno": "2017-09-29",
+      "tipo": "S",
+      "plataforma": "ABC",
+      "conexion": "Su Black Bolt (Anson Mount) reaparece en la Tierra-838"
+    },
+    {
+      "linea": "b",
+      "titulo": "Runaways (T1–T3)",
+      "cuando": "≈2017–2019",
+      "estreno": "2017-11-21",
+      "tipo": "S",
+      "plataforma": "Hulu",
+      "conexion": "Cruce con Cloak & Dagger en la T3"
+    },
+    {
+      "linea": "b",
+      "titulo": "Agents of S.H.I.E.L.D. (T5)",
+      "cuando": "2018 y futuro",
+      "estreno": "2017-12-01",
+      "tipo": "S",
+      "plataforma": "ABC",
+      "conexion": "Coincide con Infinity War"
+    },
+    {
+      "linea": "b",
+      "titulo": "Cloak & Dagger (T1–T2)",
+      "cuando": "≈2018–2019",
+      "estreno": "2018-06-07",
+      "tipo": "S",
+      "plataforma": "Freeform"
+    },
+    {
+      "linea": "b",
+      "titulo": "Agents of S.H.I.E.L.D. (T6)",
+      "cuando": "≈2019",
+      "estreno": "2019-05-10",
+      "tipo": "S",
+      "plataforma": "ABC",
+      "conexion": "Ignora el chasquido: se separa de la línea del cine"
+    },
+    {
+      "linea": "b",
+      "titulo": "Agents of S.H.I.E.L.D. (T7)",
+      "cuando": "1931–1983 → rama propia",
+      "estreno": "2020-05-27",
+      "tipo": "S",
+      "plataforma": "ABC",
+      "conexion": "Los viajes en el tiempo crean una línea alterna"
+    },
+    {
+      "linea": "b",
+      "titulo": "Helstrom",
+      "cuando": "≈2020",
+      "estreno": "2020-10-16",
+      "tipo": "S",
+      "plataforma": "Hulu",
+      "conexion": "Casi sin conexión; último proyecto de Marvel Television"
+    },
+    {
+      "linea": "o",
+      "titulo": "Los 4 Fantásticos: Primeros pasos",
+      "cuando": "Tierra-828 · retro 1960s",
+      "estreno": "2025-07-25",
+      "tipo": "P",
+      "plataforma": "Cine",
+      "conexion": "Galactus y Silver Surfer; Doom en la escena post-créditos"
+    },
+    {
+      "linea": "o",
+      "titulo": "What If…? (T1)",
+      "cuando": "Multiverso",
+      "estreno": "2021-08-11",
+      "tipo": "A",
+      "plataforma": "Disney+",
+      "conexion": "La Capitana Carter aparece en carne y hueso en la Tierra-838. Se completa marcando sus episodios en el bonus"
+    },
+    {
+      "linea": "o",
+      "titulo": "What If…? (T2)",
+      "cuando": "Multiverso",
+      "estreno": "2023-12-22",
+      "tipo": "A",
+      "plataforma": "Disney+",
+      "conexion": "Debuta Kahhori; cada episodio que marques suma"
+    },
+    {
+      "linea": "o",
+      "titulo": "What If…? (T3)",
+      "cuando": "Multiverso",
+      "estreno": "2024-12-22",
+      "tipo": "A",
+      "plataforma": "Disney+",
+      "conexion": "Temporada final"
+    },
+    {
+      "linea": "o",
+      "titulo": "Marvel Zombies",
+      "cuando": "Universo zombi de What If…?",
+      "estreno": "2025-09-24",
+      "tipo": "A",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "o",
+      "titulo": "X-Men: La serie animada (T1–T5)",
+      "cuando": "Universo animado propio · 1992–1997",
+      "estreno": "1992-10-31",
+      "tipo": "A",
+      "plataforma": "Fox Kids (hoy en Disney+)",
+      "conexion": "La serie original de 76 episodios; X-Men '97 parte justo donde terminó"
+    },
+    {
+      "linea": "o",
+      "titulo": "X-Men '97 (T1)",
+      "cuando": "Universo animado propio",
+      "estreno": "2024-03-20",
+      "tipo": "A",
+      "plataforma": "Disney+",
+      "conexion": "Continuación directa de la serie animada de 1992–1997"
+    },
+    {
+      "linea": "o",
+      "titulo": "X-Men '97 (T2)",
+      "cuando": "Universo animado propio",
+      "estreno": "2026-07-01",
+      "tipo": "A",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "o",
+      "titulo": "Your Friendly Neighborhood Spider-Man (T1)",
+      "cuando": "Universo alterno",
+      "estreno": "2025-01-29",
+      "tipo": "A",
+      "plataforma": "Disney+"
+    },
+    {
+      "linea": "o",
+      "titulo": "Your Friendly Neighborhood Spider-Man (T2)",
+      "cuando": "Universo alterno",
+      "estreno": "2027-01",
+      "tipo": "A",
+      "plataforma": "Disney+",
+      "conexion": "Con Venom, Gwen Stacy y Daredevil"
+    },
+    {
+      "linea": "f",
+      "titulo": "Blade",
+      "cuando": "Pre-UCM",
+      "estreno": "1998-08-21",
+      "tipo": "P",
+      "plataforma": "New Line"
+    },
+    {
+      "linea": "f",
+      "titulo": "Blade II",
+      "cuando": "Pre-UCM",
+      "estreno": "2002-03-22",
+      "tipo": "P",
+      "plataforma": "New Line"
+    },
+    {
+      "linea": "f",
+      "titulo": "Blade: Trinity",
+      "cuando": "Pre-UCM",
+      "estreno": "2004-12-08",
+      "tipo": "P",
+      "plataforma": "New Line",
+      "conexion": "Wesley Snipes vuelve como Blade en Deadpool & Wolverine"
+    },
+    {
+      "linea": "f",
+      "titulo": "Daredevil",
+      "cuando": "Pre-UCM",
+      "estreno": "2003-02-14",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "Elektra",
+      "cuando": "Pre-UCM",
+      "estreno": "2005-01-14",
+      "tipo": "P",
+      "plataforma": "Fox",
+      "conexion": "Jennifer Garner vuelve en Deadpool & Wolverine"
+    },
+    {
+      "linea": "f",
+      "titulo": "Los 4 Fantásticos",
+      "cuando": "Pre-UCM",
+      "estreno": "2005-07-08",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "Los 4 Fantásticos y Silver Surfer",
+      "cuando": "Pre-UCM",
+      "estreno": "2007-06-15",
+      "tipo": "P",
+      "plataforma": "Fox",
+      "conexion": "Chris Evans vuelve como Johnny Storm en el Vacío"
+    },
+    {
+      "linea": "f",
+      "titulo": "X-Men: Primera generación",
+      "cuando": "1962",
+      "estreno": "2011-06-03",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "X-Men Orígenes: Wolverine",
+      "cuando": "1845–1979",
+      "estreno": "2009-05-01",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "X-Men: Días del futuro pasado",
+      "cuando": "1973 / 2023",
+      "estreno": "2014-05-23",
+      "tipo": "P",
+      "plataforma": "Fox",
+      "conexion": "Reinicia la línea temporal de los X-Men"
+    },
+    {
+      "linea": "f",
+      "titulo": "X-Men: Apocalipsis",
+      "cuando": "1983",
+      "estreno": "2016-05-27",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "X-Men: Dark Phoenix",
+      "cuando": "1992",
+      "estreno": "2019-06-07",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "X-Men",
+      "cuando": "2000",
+      "estreno": "2000-07-14",
+      "tipo": "P",
+      "plataforma": "Fox",
+      "conexion": "Su Profesor X, Magneto, Cíclope y Mística vuelven en Doomsday"
+    },
+    {
+      "linea": "f",
+      "titulo": "X-Men 2",
+      "cuando": "2003",
+      "estreno": "2003-05-02",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "X-Men: La batalla final",
+      "cuando": "2006",
+      "estreno": "2006-05-26",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "Wolverine: Inmortal",
+      "cuando": "2013",
+      "estreno": "2013-07-26",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "Los nuevos mutantes",
+      "cuando": "≈2020",
+      "estreno": "2020-08-28",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "Deadpool",
+      "cuando": "2016",
+      "estreno": "2016-02-12",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "Deadpool 2",
+      "cuando": "2018",
+      "estreno": "2018-05-18",
+      "tipo": "P",
+      "plataforma": "Fox"
+    },
+    {
+      "linea": "f",
+      "titulo": "Logan",
+      "cuando": "2029",
+      "estreno": "2017-03-03",
+      "tipo": "P",
+      "plataforma": "Fox",
+      "conexion": "X-23 (Dafne Keen) vuelve en Deadpool & Wolverine"
+    },
+    {
+      "linea": "f",
+      "titulo": "Deadpool & Wolverine",
+      "cuando": "2024 · Tierra-10005",
+      "estreno": "2024-07-26",
+      "tipo": "P",
+      "plataforma": "Cine (Marvel Studios)",
+      "conexion": "La AVT y el Vacío; cameos de Blade, Elektra, Gambit y Johnny Storm. Ya es UCM oficial"
+    },
+    {
+      "linea": "s",
+      "titulo": "Spider-Man",
+      "cuando": "Raimi",
+      "estreno": "2002-05-03",
+      "tipo": "P",
+      "plataforma": "Sony"
+    },
+    {
+      "linea": "s",
+      "titulo": "Spider-Man 2",
+      "cuando": "Raimi",
+      "estreno": "2004-06-30",
+      "tipo": "P",
+      "plataforma": "Sony"
+    },
+    {
+      "linea": "s",
+      "titulo": "Spider-Man 3",
+      "cuando": "Raimi",
+      "estreno": "2007-05-04",
+      "tipo": "P",
+      "plataforma": "Sony",
+      "conexion": "Tobey y sus villanos vuelven en Sin camino a casa"
+    },
+    {
+      "linea": "s",
+      "titulo": "El sorprendente Hombre Araña",
+      "cuando": "Amazing",
+      "estreno": "2012-07-03",
+      "tipo": "P",
+      "plataforma": "Sony"
+    },
+    {
+      "linea": "s",
+      "titulo": "El sorprendente Hombre Araña 2",
+      "cuando": "Amazing",
+      "estreno": "2014-05-02",
+      "tipo": "P",
+      "plataforma": "Sony",
+      "conexion": "Andrew Garfield, Electro y el Lagarto vuelven en Sin camino a casa"
+    },
+    {
+      "linea": "s",
+      "titulo": "Madame Web",
+      "cuando": "SSU · 1973 / 2003",
+      "estreno": "2024-02-14",
+      "tipo": "P",
+      "plataforma": "Sony"
+    },
+    {
+      "linea": "s",
+      "titulo": "Kraven el cazador",
+      "cuando": "SSU",
+      "estreno": "2024-12-13",
+      "tipo": "P",
+      "plataforma": "Sony"
+    },
+    {
+      "linea": "s",
+      "titulo": "Venom",
+      "cuando": "SSU",
+      "estreno": "2018-10-05",
+      "tipo": "P",
+      "plataforma": "Sony"
+    },
+    {
+      "linea": "s",
+      "titulo": "Venom: Carnage liberado",
+      "cuando": "SSU",
+      "estreno": "2021-10-01",
+      "tipo": "P",
+      "plataforma": "Sony",
+      "conexion": "Eddie es arrastrado a la 616 por el hechizo de Strange"
+    },
+    {
+      "linea": "s",
+      "titulo": "Morbius",
+      "cuando": "SSU",
+      "estreno": "2022-04-01",
+      "tipo": "P",
+      "plataforma": "Sony",
+      "conexion": "El Buitre (Michael Keaton) cae al SSU por el mismo hechizo"
+    },
+    {
+      "linea": "s",
+      "titulo": "Venom: El último baile",
+      "cuando": "SSU",
+      "estreno": "2024-10-25",
+      "tipo": "P",
+      "plataforma": "Sony",
+      "conexion": "Cierra la trilogía y recuerda su paso por la 616"
+    },
+    {
+      "linea": "s",
+      "titulo": "Spider-Man: Un nuevo universo",
+      "cuando": "Spider-Verse",
+      "estreno": "2018-12-14",
+      "tipo": "A",
+      "plataforma": "Sony Animation"
+    },
+    {
+      "linea": "s",
+      "titulo": "Spider-Man: A través del Spider-Verso",
+      "cuando": "Spider-Verse",
+      "estreno": "2023-06-02",
+      "tipo": "A",
+      "plataforma": "Sony Animation",
+      "conexion": "Muestra en live-action al Merodeador de Donald Glover y guiños a la 616"
+    },
+    {
+      "linea": "s",
+      "titulo": "Spider-Man: Beyond the Spider-Verse",
+      "cuando": "Spider-Verse",
+      "estreno": "2027-06",
+      "tipo": "A",
+      "plataforma": "Sony Animation"
+    }
+  ],
+  "estaciones": [
+    {
+      "anio": 2013.8,
+      "lineas": [
+        "b",
+        "a"
+      ],
+      "titulo": "Agents of S.H.I.E.L.D. y el cine",
+      "detalle": "La serie cruza con Thor 2 y luego se da vuelta con la caída de S.H.I.E.L.D. en El soldado del invierno."
+    },
+    {
+      "anio": 2019.5,
+      "lineas": [
+        "s",
+        "a"
+      ],
+      "titulo": "Lejos de casa",
+      "detalle": "El J. Jonah Jameson de J.K. Simmons (Raimi) llega a la 616."
+    },
+    {
+      "anio": 2021.45,
+      "lineas": [
+        "a",
+        "o"
+      ],
+      "titulo": "Final de Loki T1",
+      "detalle": "Se rompe la Línea Sagrada y nace el multiverso; What If…? lo explora."
+    },
+    {
+      "anio": 2021.95,
+      "lineas": [
+        "a",
+        "s"
+      ],
+      "titulo": "Sin camino a casa",
+      "detalle": "Tobey, Andrew y sus villanos cruzan a la 616; Venom pasa de visita."
+    },
+    {
+      "anio": 2022.4,
+      "lineas": [
+        "b",
+        "a",
+        "o",
+        "f"
+      ],
+      "titulo": "Tierra-838 (Multiverso de la locura)",
+      "detalle": "Profesor X de Fox, Black Bolt de Inhumans y Capitana Carter de What If…?."
+    },
+    {
+      "anio": 2023.45,
+      "lineas": [
+        "a",
+        "s"
+      ],
+      "titulo": "A través del Spider-Verso",
+      "detalle": "El Spider-Verse animado muestra la 616 y al Merodeador en live-action."
+    },
+    {
+      "anio": 2023.88,
+      "lineas": [
+        "a",
+        "f"
+      ],
+      "titulo": "The Marvels",
+      "detalle": "La Bestia de Kelsey Grammer recibe a Monica en otro universo."
+    },
+    {
+      "anio": 2024.55,
+      "lineas": [
+        "a",
+        "f"
+      ],
+      "titulo": "Deadpool & Wolverine",
+      "detalle": "La AVT y el Vacío: Fox, Blade, Elektra y los 4 Fantásticos de 2005 se cruzan con la 616."
+    },
+    {
+      "anio": 2025.55,
+      "lineas": [
+        "a",
+        "o"
+      ],
+      "titulo": "Thunderbolts* + Primeros pasos",
+      "detalle": "La nave de los 4 Fantásticos de la 828 cruza a la 616; Doom espera."
+    },
+    {
+      "anio": 2026.97,
+      "lineas": [
+        "a",
+        "o",
+        "f"
+      ],
+      "titulo": "Avengers: Doomsday · 18 dic 2026",
+      "detalle": "Primera gran convergencia: Vengadores, 4 Fantásticos y X-Men de Fox.",
+      "terminal": true
+    },
+    {
+      "anio": 2027.95,
+      "lineas": [
+        "a"
+      ],
+      "titulo": "Avengers: Secret Wars · 17 dic 2027",
+      "detalle": "Terminal: cierre de la Saga del Multiverso.",
+      "terminal": true
+    }
+  ],
+  "mapa": {
+    "tramos": {
+      "a": [
+        2008.3,
+        2026.97
+      ],
+      "b": [
+        2011.7,
+        2020.8
+      ],
+      "o": [
+        2021.45,
+        2026.97
+      ],
+      "f": [
+        1998.6,
+        2024.55
+      ],
+      "s": [
+        2002.3,
+        2027.45
+      ]
+    },
+    "uniones": {
+      "f": 2026.97,
+      "o": 2026.97,
+      "a": 2026.97
+    }
+  },
+  "whatif": [
+    {
+      "temporada": "Temporada 1 · 2021",
+      "episodios": [
+        "Captain Carter Were the First Avenger?",
+        "T'Challa Became a Star-Lord?",
+        "The World Lost Its Mightiest Heroes?",
+        "Doctor Strange Lost His Heart Instead of His Hands?",
+        "Zombies?!",
+        "Killmonger Rescued Tony Stark?",
+        "Thor Were an Only Child?",
+        "Ultron Won?",
+        "The Watcher Broke His Oath?"
+      ]
+    },
+    {
+      "temporada": "Temporada 2 · 2023",
+      "episodios": [
+        "Nebula Joined the Nova Corps?",
+        "Peter Quill Attacked Earth's Mightiest Heroes?",
+        "Happy Hogan Saved Christmas?",
+        "Iron Man Crashed into the Grandmaster?",
+        "Captain Carter Fought the Hydra Stomper?",
+        "Kahhori Reshaped the World?",
+        "Hela Found the Ten Rings?",
+        "The Avengers Assembled in 1602?",
+        "Strange Supreme Intervened?"
+      ]
+    },
+    {
+      "temporada": "Temporada 3 · 2024",
+      "episodios": [
+        "The Hulk Fought the Mech Avengers?",
+        "Agatha Went to Hollywood?",
+        "The Red Guardian Stopped the Winter Soldier?",
+        "Howard the Duck Got Hitched?",
+        "The Emergence Destroyed the Earth?",
+        "1872?",
+        "The Watcher Disappeared?",
+        "What If…?"
+      ]
+    }
+  ],
+  "pendientes": {
+    "sin_fecha": [
+      "Wonder Man T2",
+      "X-Men '97 T3 y Your Friendly Neighborhood Spider-Man T3",
+      "Reinicio de los X-Men dentro del UCM (después de Secret Wars)",
+      "Blade con Mahershala Ali, Armor Wars y Nova: en pausa o en desarrollo",
+      "Shang-Chi 2 y Black Panther 3: en desarrollo"
+    ],
+    "cerradas": [
+      [
+        "ABC / Hulu / Freeform",
+        "terminó con Helstrom (2020). Agents of S.H.I.E.L.D. quedó en una rama propia y nada de esta línea está en el orden oficial de Disney+."
+      ],
+      [
+        "Netflix",
+        "terminó en 2019; hoy es canon oficial y sigue dentro de la 616 con Born Again."
+      ],
+      [
+        "Sony SSU",
+        "Venom: El último baile (2024) cerró a Venom; Kraven fue la última película del SSU."
+      ],
+      [
+        "Fox",
+        "absorbida por Disney; su despedida fue Deadpool & Wolverine."
+      ],
+      [
+        "What If…?",
+        "terminó en su T3 (2024)."
+      ]
+    ],
+    "fuera": [
+      "Spider-Noir (Sony, 2026), Legion, The Gifted, Ghost Rider y Hulk (2003): no se conectan con el UCM.",
+      "Cuatro Fantásticos (2015): sin cameos ni guiños posteriores."
+    ]
+  }
+}

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8101f">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Multiverso">
+<title>Mapa del Multiverso Marvel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fan que presenta con entusiasmo pero con datos exactos.
+   IDEA: un plano de metro del multiverso: cada universo es una línea y cada crossover es una estación de combinación.
+   PICTURE: plano vertical con 6 líneas que bajan por los años y convergen en la terminal Doomsday / Secret Wars.
+   COLOUR and TYPE: rojo cómic dominante, blanco/papel, cada línea con su color de metro; Barlow Condensed + Barlow.
+   LAYOUT: banda roja con título, plano + lista de estaciones, luego catálogo filtrable y "lo que falta". */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#15161a,#f2f2f0);--soft:light-dark(#5b5d66,#a9abb3);--line:light-dark(#e4e4e0,#2a2c33);--card:light-dark(#f6f6f3,#1a1c21);--red:#c8101f;
+--L616:#e0182d;--Lnet:light-dark(#15161a,#f2f2f0);--Labc:#1e6fd9;--Lotr:#0f9d9a;--Lfox:#f07c00;--Lsony:#8a4fd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--red);color:#fff}
+header h1{font-size:clamp(36px,6vw,52px)}
+header p{max-width:62ch;margin:.6em 0 0;font-size:17px;opacity:.95}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:6px;border-radius:3px;display:inline-block;outline:1.5px solid rgba(255,255,255,.7)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:32px;align-items:start}
+.fig{position:relative;height:960px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stations{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.stations li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.num{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font:800 14px "Barlow Condensed",sans-serif;background:var(--bg)}
+.stations b{display:block;font-size:16px}
+.stations small{color:var(--soft);font-size:14px}
+.dots{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.dots i{width:10px;height:10px;border-radius:50%;display:inline-block}
+h2{font-size:clamp(30px,4vw,40px);margin-bottom:10px}
+.lead{color:var(--soft);max-width:70ch;margin:0 0 18px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.controls button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.controls button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.controls button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.controls i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sep{width:100%;height:0}
+.lane{margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.lane h3{font-size:26px}
+.lane i{width:34px;height:8px;border-radius:4px;flex:none}
+.lanenote{color:var(--soft);margin:0 0 8px;font-size:15px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);position:relative}
+.row .when{font:600 15px "Barlow Condensed",sans-serif;color:var(--soft);padding-left:14px;border-left:5px solid var(--c)}
+.row .t{font-weight:600;font-size:17px}
+.row .m{color:var(--soft);font-size:14px}
+.row .c{font-size:15px;margin-top:2px}
+.row .c::before{content:"⇄ ";color:var(--c);font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--red);color:#fff;margin-left:6px;vertical-align:2px}
+.tag.semi{background:var(--line);color:var(--ink)}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.todo section{background:var(--card);border-radius:14px;padding:18px}
+.todo h3{font-size:22px;margin-bottom:8px}
+.todo ul{margin:0;padding-left:18px}.todo li{margin:4px 0}
+.date{white-space:nowrap;font-weight:600}
+footer{color:var(--soft);font-size:14px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;max-width:1240px;margin:0 auto;font:800 clamp(28px,4vw,40px)/1.05 "Barlow Condensed",sans-serif}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"▾";flex:none;width:44px;height:44px;display:grid;place-items:center;font:800 22px Barlow,sans-serif;opacity:.8}
+.fold:not([open])>summary::after{content:"▴"}
+.fold[open]>summary{margin-bottom:14px}
+.fold>summary:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:8px}
+.fold.hd>summary{font-size:20px;margin-top:12px}
+.fold.hd[open]>summary{margin-bottom:4px}
+.album{position:sticky;top:0;z-index:5;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin:6px 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.tog{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);font:800 22px Barlow,sans-serif;cursor:pointer;display:grid;place-items:center}
+.tog:focus-visible{outline:3px solid var(--red)}
+.album.full .count{margin-right:40px}
+.mini{display:none}
+.album.min{display:block;padding:8px 56px 8px 14px;border-radius:12px;cursor:pointer}
+.album.min>*:not(.mini):not(.tog){display:none}
+.album.min .mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.album.min .tog{top:50%;transform:translateY(-50%)}
+.mini b{font:800 18px/1.1 "Barlow Condensed",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini span{font:800 18px "Barlow Condensed",sans-serif;color:var(--red)}
+.mini .bar{height:6px}
+.medal{width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 22px "Barlow Condensed",sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 0 0 3px var(--bg),0 0 0 5px var(--red)}
+.rank{font:800 24px/1.05 "Barlow Condensed",sans-serif}
+.next{color:var(--soft);font-size:14px}
+.bar{grid-column:1/-1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c8101f,#f07c00);border-radius:6px;transition:width .5s}
+.count{font:800 22px "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}
+.reset{font:600 14px Barlow,sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.ranks{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.ranks span{font-size:13px;padding:2px 9px;border-radius:10px;border:1.5px dashed var(--line);color:var(--soft)}
+.ranks span.got{border-style:solid;border-color:var(--red);color:var(--ink);font-weight:600}
+.chk{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px dashed var(--soft);background:none;cursor:pointer;display:grid;place-items:center;font:800 15px "Barlow Condensed",sans-serif;color:var(--soft);padding:0}
+.chk[aria-checked=true]{border:0;background:var(--c);color:#fff;transform:rotate(-8deg);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.chk:disabled{opacity:.35;cursor:default}
+.chk:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{grid-template-columns:8.5em minmax(0,1fr) 44px}
+.row.seen .t{text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px}
+.lane .lp{margin-left:auto;font:600 15px "Barlow Condensed",sans-serif;color:var(--soft);white-space:nowrap}
+.lane .lp.done{color:var(--red)}
+.lw{position:relative;isolation:isolate;border-radius:18px;padding:2px 14px 10px;margin:18px 0;overflow:hidden;border:1px solid var(--line)}
+.lw::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--o,.6);transition:opacity .6s}
+.lw .row:first-of-type{border-top:0}
+.lw-a::before{background:radial-gradient(ellipse at 0 0,rgba(224,24,45,.22),transparent 55%),repeating-conic-gradient(from 90deg at 0 0,rgba(224,24,45,.13) 0 .8deg,transparent .8deg 5deg);-webkit-mask-image:radial-gradient(circle at 0 0,#000,transparent 75%);mask-image:radial-gradient(circle at 0 0,#000,transparent 75%)}
+.lw-s::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cpath d='M400 0L400.0 420.0M400 0L327.1 413.6M400 0L256.4 394.7M400 0L190.0 363.7M400 0L130.0 321.7M400 0L78.3 270.0M400 0L36.3 210.0M400 0L5.3 143.6M400 0L-13.6 72.9M400 0L-20.0 0.0M400.0 40.0Q396.9 34.9 393.1 39.4Q390.9 33.9 386.3 37.6Q385.2 31.8 380.0 34.6Q379.9 28.7 374.3 30.6Q375.2 24.8 369.4 25.7Q371.3 20.1 365.4 20.0Q368.2 14.8 362.4 13.7Q366.1 9.1 360.6 6.9Q365.1 3.1 360.0 0.0M400.0 82.0Q393.7 71.6 385.8 80.8Q381.4 69.4 372.0 77.1Q369.6 65.2 359.0 71.0Q358.8 58.9 347.3 62.8Q349.2 50.8 337.2 52.7Q341.1 41.2 329.0 41.0Q334.8 30.4 322.9 28.0Q330.6 18.6 319.2 14.2Q328.4 6.3 318.0 0.0M400.0 124.0Q390.5 108.3 378.5 122.1Q371.9 105.0 357.6 116.5Q354.1 98.5 338.0 107.4Q337.6 89.0 320.3 95.0Q323.1 76.9 305.0 79.7Q311.0 62.4 292.6 62.0Q301.5 45.9 283.5 42.4Q295.0 28.1 277.9 21.5Q291.7 9.5 276.0 0.0M400.0 166.0Q387.3 145.0 371.2 163.5Q362.3 140.6 343.2 156.0Q338.5 131.9 317.0 143.8Q316.5 119.2 293.3 127.2Q297.1 102.9 272.8 106.7Q280.8 83.5 256.2 83.0Q268.1 61.5 244.0 56.8Q259.4 37.7 236.5 28.8Q255.0 12.7 234.0 0.0M400.0 208.0Q384.1 181.6 363.9 204.8Q352.8 176.1 328.9 195.5Q322.9 165.3 296.0 180.1Q295.4 149.4 266.3 159.3Q271.1 128.9 240.7 133.7Q250.6 104.6 219.9 104.0Q234.7 77.1 204.5 71.1Q223.9 47.2 195.2 36.1Q218.4 15.9 192.0 0.0M400.0 250.0Q380.9 218.3 356.6 246.2Q343.3 211.7 314.5 234.9Q307.4 198.6 275.0 216.5Q274.3 179.5 239.3 191.5Q245.0 155.0 208.5 160.7Q220.5 125.7 183.5 125.0Q201.4 92.6 165.1 85.5Q188.3 56.7 153.8 43.4Q181.7 19.1 150.0 0.0M400.0 292.0Q377.7 255.0 349.3 287.6Q333.7 247.3 300.1 274.4Q291.8 232.0 254.0 252.9Q253.2 209.7 212.3 223.7Q219.0 181.0 176.3 187.7Q190.3 146.8 147.1 146.0Q168.0 108.2 125.6 99.9Q152.7 66.3 112.4 50.7Q145.0 22.3 108.0 0.0M400.0 334.0Q374.5 291.7 342.0 328.9Q324.2 282.8 285.8 313.9Q276.3 265.4 233.0 289.3Q232.1 239.8 185.3 255.9Q193.0 207.0 144.1 214.7Q160.2 167.9 110.7 167.0Q134.6 123.7 86.1 114.2Q117.2 75.8 71.1 58.0Q108.3 25.5 66.0 0.0M400.0 376.0Q371.3 328.4 334.7 370.3Q314.7 318.4 271.4 353.3Q260.7 298.7 212.0 325.6Q210.9 270.0 158.3 288.0Q166.9 233.1 112.0 241.7Q130.0 189.1 74.4 188.0Q101.3 139.3 46.7 128.6Q81.6 85.3 29.7 65.3Q71.6 28.7 24.0 0.0M400.0 418.0Q368.1 365.0 327.4 411.6Q305.2 354.0 257.0 392.8Q245.1 332.1 191.0 362.0Q189.8 300.2 131.3 320.2Q140.9 259.1 79.8 268.7Q99.8 210.2 38.0 209.0Q67.9 154.9 7.2 143.0Q46.0 94.8 -11.6 72.6Q35.0 31.9 -18.0 0.0' fill='none' stroke='%238a4fd8' stroke-opacity='.7' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right top/min(420px,90%) auto,radial-gradient(circle at 100% 0,rgba(138,79,216,.18),transparent 45%)}
+.lw-o::before{background:radial-gradient(1.6px 1.6px at 20px 30px,rgba(15,157,154,.9),transparent),radial-gradient(1px 1px at 90px 80px,rgba(15,157,154,.8),transparent),radial-gradient(2px 2px at 160px 40px,rgba(240,124,0,.6),transparent),radial-gradient(1.2px 1.2px at 130px 150px,rgba(138,79,216,.8),transparent),radial-gradient(1px 1px at 50px 190px,rgba(15,157,154,.8),transparent),radial-gradient(1.4px 1.4px at 200px 120px,rgba(224,24,45,.6),transparent);background-size:230px 230px;-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.35));mask-image:linear-gradient(#000,rgba(0,0,0,.35))}
+.lw-o::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:340px;height:340px;right:-110px;top:-110px;border-radius:50%;border:2px solid rgba(15,157,154,.55);box-shadow:0 0 0 22px rgba(15,157,154,.07),0 0 0 50px rgba(138,79,216,.05),0 0 60px rgba(15,157,154,.25) inset;opacity:var(--o,.6)}
+.lw-f::before{background:repeating-linear-gradient(135deg,rgba(240,124,0,.22) 0 12px,transparent 12px 30px);-webkit-mask-image:linear-gradient(100deg,#000,rgba(0,0,0,.25) 75%);mask-image:linear-gradient(100deg,#000,rgba(0,0,0,.25) 75%)}
+.lw-b::before{background:repeating-linear-gradient(0deg,rgba(30,111,217,.16) 0 2px,transparent 2px 6px),radial-gradient(ellipse at 50% 0,rgba(30,111,217,.22),transparent 60%);-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.3) 80%);mask-image:linear-gradient(#000,rgba(0,0,0,.3) 80%)}
+.lw.done{border-color:var(--lc)}
+.lw.mix{padding-top:8px}
+
+.controls .fc{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 38%,var(--card)) var(--p),var(--card) var(--p));transition:background .4s}
+.controls .fc[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 38%,var(--card)) var(--p),var(--card) var(--p));color:var(--ink);border:2.5px solid var(--ink)}
+.controls .fc .fn{font-weight:800;color:color-mix(in srgb,var(--lc) var(--p),var(--soft))}
+.controls .fc.full{background:var(--lc);color:#fff;border-color:var(--lc)}
+.controls .fc.full .fn{color:#fff}.controls .fc.full i{outline:2px solid #fff}
+.controls .fc.full[aria-pressed=true]{border-color:var(--ink)}
+.lane .lp{color:color-mix(in srgb,var(--lc) var(--p),var(--soft))!important}
+
+.wichk{display:flex;align-items:center;gap:10px;margin:4px 0;cursor:pointer}
+.wichk input{width:22px;height:22px;accent-color:var(--Lotr);flex:none}
+.apoyo{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font:600 16px Barlow,sans-serif;z-index:9;max-width:min(92vw,460px);text-align:center;transition:transform .35s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.ask{grid-column:1/-1;font-size:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.ask.on{display:flex}.ask button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}
+@media(max-width:600px){.row{grid-template-columns:6.6em minmax(0,1fr) 44px}.album{grid-template-columns:auto minmax(0,1fr)}.count{grid-column:2;text-align:left}.medal{width:48px;height:48px;font-size:18px}.rank{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.toast,.bar i{transition:none}}
+@media(max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:5.6em minmax(0,1fr) 44px;gap:10px}.fig{height:900px}}
+@media(prefers-reduced-motion:no-preference){.trk{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Mapa del Multiverso Marvel: 5 líneas que terminan en Doomsday</h1>
+<details class="fold hd" data-f="intro" open><summary>Cómo leer este mapa</summary><p>Todo lo que el UCM considera parte de su historia, sea de Marvel Studios, Netflix, ABC, Sony o Fox. Cada línea es un universo o un bloque de producción; cada estación numerada es un punto donde se conectan. <span id="upd"></span></p>
+<div class="legend" id="legend"></div></details>
+</div></header>
+
+<div class="band"><details class="fold" data-f="map" open><summary>Mapa del multiverso y estaciones</summary><div class="wrap mapgrid">
+<div class="fig" id="fig"><svg id="map" role="img" aria-label="Plano tipo metro de las líneas del multiverso Marvel y sus conexiones, de 1998 a 2027"></svg></div>
+<div>
+<h2>Estaciones de combinación</h2>
+<p class="lead">Los años del plano son de estreno: así se ve cuándo cada universo "tocó" la línea principal.</p>
+<ol class="stations" id="stations"></ol>
+</div>
+</div></details></div>
+
+<div class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>El listado completo</h2>
+<p class="lead">"Historia" ordena cada línea según cuándo ocurre dentro del universo (la línea principal sigue el orden oficial de Disney+; los años después de Endgame son aproximados). "Estreno" junta todo por fecha de salida.</p>
+<div class="album full" id="album"><button class="tog" id="tog" aria-expanded="true" aria-label="Minimizar panel de avance">▾</button><div class="mini"><b id="mrank"></b><span id="mpct"></span><div class="bar"><i id="mbar" style="width:0"></i></div></div><div class="medal" id="medal">0%</div><div><div class="rank" id="rank"></div><div class="next" id="nextr"></div></div><div class="count" id="count"></div><div class="bar"><i id="barfill" style="width:0"></i></div><div class="ranks" id="ranks"></div><button class="reset" id="reset">Reiniciar mi álbum</button><div class="ask" id="ask">¿Borrar todo lo marcado? <button id="yes">Sí, borrar</button><button id="no">Cancelar</button></div></div>
+<p class="lead" style="margin-top:-4px">Toca el círculo de cada título para pegar su lámina. Tu avance queda guardado en este navegador y cuenta igual en cualquier orden.</p>
+<div class="controls" id="mode"></div>
+<div class="controls" id="filters"></div>
+<div id="list"></div>
+</div></div>
+
+<div class="band" style="background:var(--card)"><details class="fold" data-f="todo" open><summary>Lo que falta</summary><div class="wrap">
+
+<p class="lead">Lo que viene, lo que quedó sin fecha y lo que se cerró para siempre.</p>
+<div class="todo">
+<section><h3>Con fecha</h3><ul id="pf"></ul></section>
+<section><h3>Anunciado, sin fecha</h3><ul id="ps"></ul></section>
+<section><h3>Líneas cerradas</h3><ul id="pc"></ul></section>
+<section><h3>Fuera del mapa</h3><ul id="po"></ul></section>
+</div>
+</div></details></div>
+
+<div class="band" id="whatif"><details class="fold" data-f="wi" open><summary>Bonus: What If…?, la guía rápida</summary><div class="wrap">
+
+<p class="lead">Una antología animada (2021–2024, 26 episodios) donde el Vigilante mira universos alternos. Cada episodio que marques suma a tu porcentaje: cada temporada vale lo mismo que un título del álbum. No es la Línea Sagrada, pero sí es oficial: tres de sus ideas saltaron a otros títulos.</p>
+<div class="todo" style="margin-bottom:18px">
+<section><h3>Capitana Carter</h3><p style="margin:0">Peggy toma el suero en vez de Steve. Hayley Atwell la interpreta en carne y hueso en la Tierra-838 de <i>Multiverso de la locura</i>. Es el hilo de las 3 temporadas.</p></section>
+<section><h3>Zombies</h3><p style="margin:0">El episodio 5 de la T1 crea el universo zombi que tuvo su propia serie: <i>Marvel Zombies</i> (2025).</p></section>
+<section><h3>Strange Supremo</h3><p style="margin:0">El Strange que destruye su universo por salvar a Christine; vuelve como aliado en los finales de T1 y T2.</p></section>
+</div>
+<p class="lead" id="wiprog"></p><div class="todo" id="wi"></div>
+<p class="lead" style="margin-top:14px">Títulos originales en inglés. Se puede ver suelta, pero los finales de cada temporada (T1 ep. 9, T2 ep. 9, T3 ep. 7–8) cierran los arcos de los Guardianes del Multiverso.</p>
+</div></details></div>
+
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px">Proyecto de fans, sin afiliación con Marvel, Disney ni Sony. No usa imágenes oficiales; los nombres se mencionan solo para identificar cada título.</p><p id="apoyo" style="margin:0 0 8px"></p>Los nombres de los universos (Tierra-616, 838, 828, 10005) son los que usan las mismas películas. Los años "dentro de la historia" de la Fase 4 en adelante son aproximados.</div></footer>
+
+<script>
+(async()=>{
+const CAT=await fetch("data/catalogo.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const L={};for(const [k,v] of Object.entries(CAT.lineas))L[k]={n:v.nombre,s:v.corto,v:v.color,note:v.nota,semi:v.fuera_de_canon};
+const order=CAT.orden_lineas;
+const TY={P:"Película",S:"Serie",E:"Especial",A:"Animada",C:"Cortos"};
+const hoy=new Date().toLocaleDateString("sv-SE");
+const D=CAT.titulos.map(x=>({k:x.linea,t:x.titulo,h:x.cuando,r:x.estreno,ty:x.tipo,p:x.plataforma||"",c:x.conexion||"",st:x.estreno>hoy?"next":""}));
+const ST=CAT.estaciones.map(x=>({y:x.anio,l:x.lineas,t:x.titulo,d:x.detalle,term:x.terminal}));
+const SPAN=CAT.mapa.tramos,MERGE=CAT.mapa.uniones;
+const MON=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const fmt=r=>{const p=r.split("-");return (p[2]?(+p[2])+" ":"")+(p[1]?MON[+p[1]-1]+" ":"")+p[0]};
+const col=k=>getComputedStyle(document.documentElement).getPropertyValue(L[k].v).trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("legend").innerHTML=order.map(k=>`<span><i style="background:var(${L[k].v})"></i>${esc(L[k].n)}</span>`).join("");
+document.getElementById("stations").innerHTML=ST.map((s,i)=>`<li><span class="num">${s.term?"T":i+1}</span><div><b>${esc(s.t)}<span class="dots">${s.l.map(k=>`<i style="background:var(${L[k].v})"></i>`).join("")}</span></b><small>${esc(s.d)}</small></div></li>`).join("");
+
+const WI=CAT.whatif.map(x=>[x.temporada,x.episodios]);
+let seen={},wis={};
+try{seen=JSON.parse(localStorage.getItem("mm-seen")||"{}");wis=JSON.parse(localStorage.getItem("mm-wi")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("mm-seen",JSON.stringify(seen));localStorage.setItem("mm-wi",JSON.stringify(wis))}catch(e){}};
+const keyOf=d=>d.k+"|"+d.t;
+const WIall=WI.flatMap(([h,eps],si)=>eps.map((e,i)=>"T"+(si+1)+"E"+(i+1)));
+const drawWI=()=>{
+ document.getElementById("wi").innerHTML=WI.map(([h,eps],si)=>`<section><h3>${esc(h)}</h3>${eps.map((e,i)=>{const id="T"+(si+1)+"E"+(i+1);return `<label class="wichk"><input type="checkbox" data-wi="${id}" ${wis[id]?"checked":""}><span>${i+1}. ${esc("What If… "+e)}</span></label>`}).join("")}</section>`).join("");
+ const n=WIall.filter(id=>wis[id]).length;
+ document.getElementById("wiprog").innerHTML=n===WIall.length?`<b>Insignia desbloqueada: Ojo del Vigilante.</b> Viste los ${n} episodios.`:`Episodios vistos: <b>${n} de ${WIall.length}</b>. Complétalos todos para ganar la insignia <b>Ojo del Vigilante</b>.`;
+};
+document.getElementById("wi").addEventListener("change",e=>{const id=e.target.dataset.wi;if(!id)return;const before=rankOf(pct())[1];wis[id]=e.target.checked;if(!wis[id])delete wis[id];save();const was=WIall.filter(x=>wis[x]).length;drawWI();render();drawAlbum();const after=rankOf(pct())[1];if(e.target.checked&&was===WIall.length)toast("Insignia desbloqueada: Ojo del Vigilante");else if(e.target.checked&&after!==before)toast("Nuevo título: "+after)});
+const RANKS=[[0,"Civil de Nueva York"],[5,"Recluta de S.H.I.E.L.D."],[15,"Agente de campo"],[30,"Vengador en entrenamiento"],[50,"Vengador oficial"],[70,"Guardián de la Galaxia"],[85,"Hechicero Supremo"],[100,"¡Estás al día! Vigilante del Multiverso"]];
+D.forEach(d=>{const m=d.t.match(/^What If…\? \(T(\d)\)$/);if(m)d.wi=+m[1]-1});
+const epsOf=si=>WI[si][1].map((e,i)=>"T"+(si+1)+"E"+(i+1));
+const val=d=>d.wi!==undefined?epsOf(d.wi).filter(id=>wis[id]).length/WI[d.wi][1].length:(seen[keyOf(d)]?1:0);
+const isOn=d=>val(d)===1;
+const rel=()=>D.filter(d=>d.st!=="next");
+const sum=()=>rel().reduce((a,d)=>a+val(d),0);
+const pct=()=>Math.floor(sum()/rel().length*100+1e-9);
+const rankOf=p=>{let r=RANKS[0];for(const x of RANKS)if(p>=x[0])r=x;return r};
+let tt;const toast=m=>{let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)};
+const drawAlbum=()=>{
+ const r=rel(),n=r.filter(isOn).length,sm=sum(),p=pct(),rk=rankOf(p),nx=RANKS.find(x=>x[0]>p);
+ document.getElementById("medal").textContent=p+"%";document.getElementById("mpct").textContent=p+"%";document.getElementById("mrank").textContent=rk[1];document.getElementById("mbar").style.width=(sm/r.length*100)+"%";
+ document.getElementById("rank").textContent=rk[1];
+ document.getElementById("count").textContent=n+" / "+r.length;
+ document.getElementById("barfill").style.width=(sm/r.length*100)+"%";
+ document.getElementById("nextr").textContent=nx?`Te faltan ${Math.max(1,Math.ceil(nx[0]/100*r.length-sm-1e-9))} para "${nx[1]}"`:`Viste todo lo estrenado. Lo próximo: Avengers: Doomsday.`;
+ document.getElementById("ranks").innerHTML=RANKS.map(x=>`<span class="${p>=x[0]?"got":""}">${esc(x[1])}</span>`).join("");
+};
+drawWI();
+
+{const P=CAT.pendientes,ul=(id,h)=>document.getElementById(id).innerHTML=h;
+ul("pf",D.filter(d=>d.st==="next").sort((p,q)=>p.r.localeCompare(q.r)).map(d=>`<li><span class="date">${fmt(d.r)}</span> · ${esc(d.t)}${d.c?` (${esc(d.c)})`:""}</li>`).join("")||"<li>Nada anunciado con fecha por ahora.</li>");
+ul("ps",P.sin_fecha.map(x=>`<li>${esc(x)}</li>`).join(""));
+ul("pc",P.cerradas.map(([a,b])=>`<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join(""));
+ul("po",P.fuera.map(x=>`<li>${esc(x)}</li>`).join(""));
+document.getElementById("upd").textContent="Actualizado al "+fmt(CAT.actualizado)+".";
+if(CAT.apoyo&&CAT.apoyo.url&&/^https:\/\//.test(CAT.apoyo.url)){const a=document.createElement("a");a.href=CAT.apoyo.url;a.rel="noopener";a.textContent=CAT.apoyo.texto||"Apoya este proyecto";a.className="apoyo";document.getElementById("apoyo").appendChild(a)}}
+const svg=document.getElementById("map");
+const colOrder=["b","a","o","f","s"];
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight,ink=getComputedStyle(document.body).color,bg=getComputedStyle(document.body).backgroundColor;
+ const top=40,bot=H-24,ax=W<420?38:48;
+ const y=v=>v<2012?top+(v-1998)/14*(bot-top)*.2:top+(bot-top)*.2+(v-2012)/16.3*(bot-top)*.8;
+ const gap=(W-ax-16)/colOrder.length,X={};colOrder.forEach((k,i)=>X[k]=ax+gap*(i+.5));
+ let o="";
+ [2000,2008,2012,2016,2019,2022,2025,2027].forEach(v=>{o+=`<line x1="${ax-6}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="${ink}" stroke-opacity=".09"/><text x="2" y="${y(v)+5}" font-size="13" fill="${ink}" fill-opacity=".6" font-family="Barlow Condensed">${v}</text>`});
+ colOrder.forEach(k=>o+=`<text x="${X[k]}" y="18" text-anchor="middle" font-size="13" font-weight="800" font-family="Barlow Condensed" fill="${col(k)}">${L[k].s}</text>`);
+ const tx=X.a;
+ colOrder.forEach(k=>{
+  const [s,e]=SPAN[k],w=k==="a"?9:6,c=col(k);
+  o+=`<path class="trk" d="M${X[k]} ${y(s)}V${y(e)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  if(k==="f"){o+=`<path d="M${X.f} ${y(e)}V${y(2026.2)}Q${X.f} ${y(MERGE.f)} ${tx+30} ${y(MERGE.f)}" stroke="${c}" stroke-width="5" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/>`}
+  if(k==="b"){o+=`<circle cx="${X.b}" cy="${y(e)}" r="7" fill="${bg}" stroke="${c}" stroke-width="4"/>`}
+  if(k==="s"){o+=`<path d="M${X.s} ${y(2026)}V${y(e)}" stroke="${bg}" stroke-width="3" stroke-dasharray="4 5" fill="none"/><circle cx="${X.s}" cy="${y(e)}" r="7" fill="${bg}" stroke="${c}" stroke-width="4"/>`}
+ });
+ o+=`<path d="M${tx} ${y(2026.97)}V${y(2027.95)}" stroke="${col("a")}" stroke-width="11" stroke-linecap="round"/>`;
+ ST.forEach((s,i)=>{
+  const xs=s.l.map(k=>X[k]),x1=Math.min(...xs)-13,x2=Math.max(...xs)+13,cy=y(s.y);
+  if(s.term){const tw=Math.min(W-ax-12,300),lx=Math.max(ax,Math.min(tx-tw/2,W-tw-6));
+   o+=`<rect x="${lx}" y="${cy-15}" width="${tw}" height="30" rx="15" fill="${ink}"/><text x="${lx+tw/2}" y="${cy+5}" text-anchor="middle" font-size="${W<420?13:15}" font-weight="800" font-family="Barlow Condensed" fill="${bg}">${esc(s.t)}</text>`;
+  }else{
+   o+=`<rect x="${x1}" y="${cy-12}" width="${x2-x1}" height="24" rx="12" fill="${bg}" stroke="${ink}" stroke-width="3"/>`;
+   xs.forEach(x=>o+=`<circle cx="${x}" cy="${cy}" r="4" fill="${ink}"/>`);
+   const lx=x1<ax+20?x2+14:x1-14;o+=`<text x="${lx}" y="${cy+5}" text-anchor="${x1<ax+20?"start":"end"}" font-size="14" font-weight="800" font-family="Barlow Condensed" fill="${ink}">${i+1}</text>`;
+  }
+ });
+ svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+let mode="hist",filt="all";
+try{mode=localStorage.getItem("mm-mode")||mode;filt=localStorage.getItem("mm-filt")||filt}catch(e){}
+const mEl=document.getElementById("mode"),fEl=document.getElementById("filters"),list=document.getElementById("list");
+const row=(d,showLane)=>{
+ const kk=keyOf(d),v=val(d),on=v===1,part=v>0&&v<1?epsOf(d.wi).filter(id=>wis[id]).length+"/"+WI[d.wi][1].length:"",nx=d.st==="next";
+ const when=mode==="hist"?esc(d.h):fmt(d.r);
+ const lane=showLane?` · <span style="color:var(${L[d.k].v});font-weight:600">${esc(L[d.k].s)}</span>`:"";
+ return `<div class="row${on?" seen":""}" style="--c:var(${L[d.k].v})"><div class="when">${when}</div><div><div class="t">${esc(d.t)}${d.st==="next"?'<span class="tag">Próximo</span>':""}</div><div class="m">${TY[d.ty]} · ${mode==="hist"?"estreno "+fmt(d.r):esc(d.h)} · ${esc(d.p)}${lane}</div>${d.c?`<div class="c">${esc(d.c)}</div>`:""}</div><button class="chk" role="checkbox" aria-checked="${on}" data-key="${esc(kk)}" ${nx?"disabled":""} aria-label="${nx?"Aún no se estrena":"Marcar como visto"}: ${esc(d.t)}">${on?"✓":part?part:nx?"…":""}</button></div>`;
+};
+const render=()=>{
+ mEl.innerHTML=[["hist","Orden de la historia"],["rel","Orden de estreno"]].map(([v,t])=>`<button data-m="${v}" aria-pressed="${mode===v}">${t}</button>`).join("");
+ const lp=k=>{const r=D.filter(d=>(k==="all"||d.k===k)&&d.st!=="next"),sm=r.reduce((a,d)=>a+val(d),0);return {n:r.filter(isOn).length,t:r.length,p:Math.round(sm/r.length*1000)/10}};
+ const chip=(k,label,c,dot)=>{const q=lp(k);return `<button class="fc${q.p>=100?" full":""}" data-f="${k}" aria-pressed="${filt===k}" style="--lc:${c};--p:${q.p}%">${dot?`<i style="background:${c}"></i>`:""}${esc(label)} <span class="fn">${q.n}/${q.t}</span></button>`};
+ fEl.innerHTML=chip("all","Todas","var(--red)",false)+order.map(k=>chip(k,L[k].s,`var(${L[k].v})`,true)).join("");
+ const ks=filt==="all"?order:[filt];
+ if(mode==="hist"){
+  list.innerHTML=ks.map(k=>{const r0=D.filter(d=>d.k===k&&d.st!=="next"),f0=r0.reduce((a,d)=>a+val(d),0)/r0.length;return `<section class="lw lw-${k}${f0>=1?" done":""}" style="--lc:var(${L[k].v});--o:${(.5+f0*.5).toFixed(2)}"><div class="lane"><i style="background:var(${L[k].v})"></i><h3>${esc(L[k].n)}</h3>${(()=>{const r=D.filter(d=>d.k===k&&d.st!=="next"),n=r.filter(isOn).length;const pp=Math.round(r.reduce((a,d)=>a+val(d),0)/r.length*100);return `<span class="lp${n===r.length?" done":""}" style="--lc:var(${L[k].v});--p:${pp}%">${n===r.length?"Línea completa ":""}${n}/${r.length}</span>`})()}${L[k].semi?'<span class="tag semi">Fuera del canon oficial</span>':""}</div><p class="lanenote">${esc(L[k].note)}</p>`+D.filter(d=>d.k===k).map(d=>row(d,false)).join("")+`</section>`}).join("");
+ }else{
+  list.innerHTML=`<section class="lw lw-${filt==="all"?"o":filt} mix" style="--o:.55">`+D.filter(d=>ks.includes(d.k)).slice().sort((p,q)=>p.r.localeCompare(q.r)).map(d=>row(d,true)).join("")+`</section>`;
+ }
+};
+list.addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b||b.disabled)return;const k=b.dataset.key,before=rankOf(pct())[1],dd=D.find(x=>keyOf(x)===k);let nowOn;if(dd.wi!==undefined){const ids=epsOf(dd.wi),all=isOn(dd);ids.forEach(id=>{if(all)delete wis[id];else wis[id]=1});nowOn=!all;drawWI()}else{if(seen[k])delete seen[k];else seen[k]=1;nowOn=!!seen[k]}save();const y0=b.getBoundingClientRect().top;render();drawAlbum();const nb=list.querySelector(`.chk[data-key="${CSS.escape(k)}"]`);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y0);nb.focus({preventScroll:true})}const after=rankOf(pct())[1];if(after!==before&&nowOn)toast("Nuevo título: "+after);else if(nowOn){const r=D.filter(x=>x.k===dd.k&&x.st!=="next");if(r.every(isOn))toast("Línea completa: "+L[dd.k].n)}});
+const alb=document.getElementById("album"),tog=document.getElementById("tog");
+const setMin=m=>{alb.classList.toggle("min",m);alb.classList.toggle("full",!m);tog.textContent=m?"▴":"▾";tog.setAttribute("aria-expanded",String(!m));tog.setAttribute("aria-label",m?"Mostrar panel de avance":"Minimizar panel de avance");try{localStorage.setItem("mm-min",m?"1":"")}catch(e){}};
+try{if(localStorage.getItem("mm-min"))setMin(true)}catch(e){}
+tog.addEventListener("click",e=>{e.stopPropagation();setMin(!alb.classList.contains("min"))});
+alb.addEventListener("click",e=>{if(alb.classList.contains("min"))setMin(false)});
+document.getElementById("reset").addEventListener("click",()=>document.getElementById("ask").classList.add("on"));
+document.getElementById("no").addEventListener("click",()=>document.getElementById("ask").classList.remove("on"));
+document.getElementById("yes").addEventListener("click",()=>{seen={};wis={};save();document.getElementById("ask").classList.remove("on");render();drawAlbum();drawWI()});
+mEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;try{localStorage.setItem("mm-mode",mode)}catch(x){}render()});
+fEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;try{localStorage.setItem("mm-filt",filt)}catch(x){}render()});
+render();drawAlbum();
+for(const f of document.querySelectorAll("details.fold")){try{const v=localStorage.getItem("mm-fold-"+f.dataset.f);if(v==="0")f.open=false}catch(e){}f.addEventListener("toggle",()=>{try{localStorage.setItem("mm-fold-"+f.dataset.f,f.open?"1":"0")}catch(e){}})}
+})().catch(e=>{document.getElementById("list").textContent="No se pudo cargar el catálogo. Revisa tu conexión y vuelve a abrir la página."});
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

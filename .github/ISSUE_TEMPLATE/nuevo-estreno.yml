@@ -1,0 +1,41 @@
+name: Nuevo estreno o anuncio
+description: Avisa de una película, serie o especial que falta en el mapa.
+title: "Nuevo: "
+labels: [catalogo]
+body:
+  - type: input
+    id: titulo
+    attributes:
+      label: Título
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha de estreno
+      placeholder: AAAA-MM-DD o AAAA-MM
+    validations:
+      required: true
+  - type: dropdown
+    id: linea
+    attributes:
+      label: Línea
+      options:
+        - Línea Sagrada 616
+        - ABC / Hulu / Freeform
+        - Otros universos de Marvel Studios
+        - Fox y pre-UCM
+        - Sony
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente oficial
+      description: Link a Marvel.com, Disney+, un comunicado o un medio confiable.
+    validations:
+      required: true
+  - type: textarea
+    id: conexion
+    attributes:
+      label: Conexión con otros títulos (opcional)
