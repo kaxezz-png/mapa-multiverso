@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.2.0 · 2026-12-02
+- Estadísticas anónimas opcionales con GoatCounter: visitas, toques al botón de instalar, instalaciones y aperturas como app.
+- El modo sin conexión ya no guarda peticiones de otros sitios.
+
 ## 1.1.0 · 2026-12-02
 - Botón "Instalar la app en mi celular": en Android abre la instalación directa; en iPhone muestra los pasos con íconos y avisa si hay que abrirla en Safari.
 

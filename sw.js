@@ -1,5 +1,5 @@
 // Red primero: siempre intenta traer lo último (catálogo incluido) y usa la caché solo sin conexión.
-const CACHE = "multiverso-v2";
+const CACHE = "multiverso-v3";
 const BASE = ["./", "index.html", "data/catalogo.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -13,7 +13,7 @@ self.addEventListener("activate", e => {
 });
 
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then(r => { const copia = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copia)).catch(() => {}); return r; })

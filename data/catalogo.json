@@ -4,11 +4,15 @@
     "lineas": "a = Línea Sagrada 616, b = ABC/Hulu/Freeform, o = Otros universos de Marvel Studios, f = Fox y pre-UCM, s = Sony",
     "tipo": "P = Película, S = Serie, E = Especial, A = Animada, C = Cortos",
     "estreno": "AAAA-MM-DD (o AAAA-MM si aún no hay día). Lo que tenga fecha futura aparece como Próximo y se desbloquea solo el día del estreno.",
-    "orden": "Dentro de cada línea, los títulos se muestran en el orden de este archivo (orden de la historia)."
+    "orden": "Dentro de cada línea, los títulos se muestran en el orden de este archivo (orden de la historia).",
+    "estadisticas": "Escribe aquí solo el código de tu cuenta de GoatCounter (ej: si tu panel es mapa-multiverso.goatcounter.com, pon mapa-multiverso). Vacío = sin estadísticas."
   },
   "apoyo": {
     "texto": "",
     "url": ""
+  },
+  "estadisticas": {
+    "goatcounter": ""
   },
   "lineas": {
     "a": {

@@ -43,3 +43,22 @@ Un título entra a la Línea Sagrada solo si Marvel Studios lo produjo para la 6
 ## Si algo falla
 
 Si el archivo tiene un error, la pestaña **Actions** se pone en rojo y la página **no** se publica (la versión anterior sigue en línea). Abre el error: dice exactamente qué título y qué campo revisar.
+
+## Estadísticas de visitas
+
+La app puede contar visitas e instalaciones de forma anónima con [GoatCounter](https://www.goatcounter.com) (gratis para proyectos no comerciales, sin cookies).
+
+1. Crea una cuenta en goatcounter.com y elige un código, por ejemplo `mapa-multiverso`.
+2. En `data/catalogo.json`, escribe ese código en `"estadisticas": { "goatcounter": "mapa-multiverso" }`.
+3. Guarda. Tu panel queda en `https://mapa-multiverso.goatcounter.com`.
+
+Además de las visitas, se cuentan estos eventos:
+
+| Evento | Qué significa |
+|---|---|
+| `toco-instalar` | Alguien tocó el botón "Instalar la app" |
+| `acepto-instalar` | Aceptó la ventana de instalación (Android) |
+| `app-instalada` | Android confirmó que la app quedó instalada |
+| `abierta-como-app` | Alguien abrió la app desde el ícono instalado (Android o iPhone) |
+
+En iPhone no existe aviso de instalación, así que ahí la mejor señal es `abierta-como-app`.

@@ -206,11 +206,20 @@ footer{color:var(--soft);font-size:14px}
 </div></details></div>
 
 <div class="modal" id="imodal" role="dialog" aria-modal="true" aria-labelledby="ititle"><div class="sheet"><h2 id="ititle">Instalar la app</h2><p class="sub">Queda con su ícono en tu pantalla y funciona sin internet. Es gratis y no ocupa casi espacio.</p><div id="ibody"></div><button class="close" id="iclose" type="button">Entendido</button></div></div>
-<footer class="band"><div class="wrap"><p style="margin:0 0 8px">Proyecto de fans, sin afiliación con Marvel, Disney ni Sony. No usa imágenes oficiales; los nombres se mencionan solo para identificar cada título.</p><p id="apoyo" style="margin:0 0 8px"></p>Los nombres de los universos (Tierra-616, 838, 828, 10005) son los que usan las mismas películas. Los años "dentro de la historia" de la Fase 4 en adelante son aproximados.</div></footer>
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px">Proyecto de fans, sin afiliación con Marvel, Disney ni Sony. No usa imágenes oficiales; los nombres se mencionan solo para identificar cada título. Las visitas se cuentan de forma anónima, sin cookies.</p><p id="apoyo" style="margin:0 0 8px"></p>Los nombres de los universos (Tierra-616, 838, 828, 10005) son los que usan las mismas películas. Los años "dentro de la historia" de la Fase 4 en adelante son aproximados.</div></footer>
 
+<script>
+window.track=(n)=>{(window.__gq=window.__gq||[]).push(n);window.__gflush&&window.__gflush()};
+</script>
 <script>
 (async()=>{
 const CAT=await fetch("data/catalogo.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+{const code=((CAT.estadisticas||{}).goatcounter||"").trim().toLowerCase();
+if(/^[a-z0-9-]{2,40}$/.test(code)&&!/^(localhost|127\.)/.test(location.hostname)){
+ window.__gflush=()=>{const g=window.goatcounter;if(!g||!g.count)return;while(window.__gq&&window.__gq.length){const n=window.__gq.shift();g.count({path:n,title:n,event:true})}};
+ const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter="https://"+code+".goatcounter.com/count";sc.onload=()=>setTimeout(window.__gflush,300);document.head.appendChild(sc);
+ if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)window.track("abierta-como-app");
+}}
 const L={};for(const [k,v] of Object.entries(CAT.lineas))L[k]={n:v.nombre,s:v.corto,v:v.color,note:v.nota,semi:v.fuera_de_canon};
 const order=CAT.orden_lineas;
 const TY={P:"Película",S:"Serie",E:"Especial",A:"Animada",C:"Cortos"};
@@ -349,9 +358,9 @@ const open=html=>{body.innerHTML=html;modal.classList.add("on");document.getElem
 const close=()=>{modal.classList.remove("on");btn.focus()};
 if(!standalone)btn.classList.add("on");
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;btn.classList.add("on")});
-addEventListener("appinstalled",()=>{btn.classList.remove("on");deferred=null;close()});
-btn.addEventListener("click",async()=>{
- if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>({}));deferred=null;if(r&&r.outcome==="accepted")btn.classList.remove("on");return}
+addEventListener("appinstalled",()=>{btn.classList.remove("on");deferred=null;close();window.track&&window.track("app-instalada")});
+btn.addEventListener("click",async()=>{window.track&&window.track("toco-instalar");
+ if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>({}));deferred=null;if(r&&r.outcome==="accepted"){btn.classList.remove("on");window.track&&window.track("acepto-instalar")}return}
  if(isIOS&&!isSafari){open(`<p class="warn">En iPhone solo se puede instalar desde <b>Safari</b>. Copia este link y ábrelo ahí:<br><b>${location.href.replace(/^https?:\/\//,"")}</b></p><ol class="steps">${step(1,"Abre <b>Safari</b> y pega el link")}${step(2,"Toca Compartir <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-label='Compartir'><path d='M12 15V3M8 7l4-4 4 4'/><path d='M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1'/></svg> abajo")}${step(3,"Elige <b>Agregar a inicio</b> <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-label='Agregar'><rect x='4' y='4' width='16' height='16' rx='4'/><path d='M12 8v8M8 12h8'/></svg>")}</ol>`);return}
  if(isIOS){open(`<ol class="steps">${step(1,"Toca el botón Compartir <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-label='Compartir'><path d='M12 15V3M8 7l4-4 4 4'/><path d='M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1'/></svg> en la barra de Safari")}${step(2,"Baja y elige <b>Agregar a inicio</b> <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-label='Agregar'><rect x='4' y='4' width='16' height='16' rx='4'/><path d='M12 8v8M8 12h8'/></svg>")}${step(3,"Toca <b>Agregar</b> arriba a la derecha")}</ol>`);return}
  open(`<ol class="steps">${step(1,"Abre esta página en <b>Chrome</b>")}${step(2,"Toca el menú <svg viewBox='0 0 24 24' fill='currentColor' aria-label='Menú'><circle cx='12' cy='5' r='2'/><circle cx='12' cy='12' r='2'/><circle cx='12' cy='19' r='2'/></svg> arriba a la derecha")}${step(3,"Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>")}</ol>`);
