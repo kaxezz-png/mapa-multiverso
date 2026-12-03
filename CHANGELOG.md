@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.3.1 · 2026-12-02
+- Nuevo ícono: seis líneas de colores (morado, azul, rojo, naranjo, amarillo y verde) que convergen en una estación.
+
 ## 1.3.0 · 2026-12-02
 - "Compartir mi avance": crea una imagen con tu porcentaje, título y avance por línea, más un link que muestra tus resultados a quien lo abra.
 - Quien abre un link compartido ve los resultados, se compara con su propio avance y puede crear su álbum o instalar la app.
