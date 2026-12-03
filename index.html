@@ -86,14 +86,41 @@ footer{color:var(--soft);font-size:14px}
 .mini b{font:800 18px/1.1 "Barlow Condensed",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini span{font:800 18px "Barlow Condensed",sans-serif;color:var(--red)}
 .mini .bar{height:6px}
-.medal{width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 22px "Barlow Condensed",sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 0 0 3px var(--bg),0 0 0 5px var(--red)}
+.medal{width:68px;height:68px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+.medal svg,.md{display:block}
+.md.t4,.md.t5,.md.t6{filter:drop-shadow(0 0 6px rgba(242,201,76,.45))}
+.md.t7{filter:drop-shadow(0 0 10px rgba(142,68,239,.55))}
+.md .r7{transform-origin:50px 46px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.md.lock{filter:grayscale(1);opacity:.28}
+.rank.t2,.rank.t3,.rk2,.rk3{color:light-dark(#5d6470,#d9dee6)}
+.rank.t4,.rank.t5,.rank.t6,.rk4,.rk5,.rk6{color:light-dark(#9a6f00,#f2c94c)}
+.rank.t4,.rank.t5,.rank.t6{font-size:26px}
+.rank.t7,.rk7{background:linear-gradient(90deg,#8e44ef,#1e88e5,#e53935,#fb8c00,#fdd835,#43a047,#8e44ef);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.rank.t7{font-size:24px}
+@keyframes shine{to{background-position:200% 0}}
+.mini b{display:flex;align-items:center;gap:8px;min-width:0}.mini b svg{flex:none}.mini b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vit{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;justify-self:start;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;margin:0 0 16px}
+.vgrid div{display:grid;justify-items:center;text-align:center;gap:4px;font-size:13px;line-height:1.2}
+.vgrid b{font-size:13px}.vgrid small{color:var(--soft);font-size:13px}
+.cel .sheet{text-align:center;position:relative;overflow:hidden;align-self:center}
+.modal.cel{align-items:center}
+.cel .burst{position:absolute;left:50%;top:150px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(242,201,76,.18) 0 6deg,transparent 6deg 18deg);pointer-events:none}
+.cel .big{position:relative;display:grid;place-items:center;margin:6px 0 4px}
+.cel .kick{color:var(--soft);font-weight:600;margin:4px 0 0;position:relative}
+.cel h2{font-size:34px;margin:2px 0 6px;position:relative}
+.cel .sub{position:relative}
+@media(prefers-reduced-motion:no-preference){.cel.on .big{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}.cel.on .burst{animation:spin 14s linear infinite}@keyframes pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}}
+@media(prefers-reduced-motion:reduce){.md .r7,.rank.t7,.rk7{animation:none}}
+
 .rank{font:800 24px/1.05 "Barlow Condensed",sans-serif}
 .next{color:var(--soft);font-size:14px}
 .bar{grid-column:1/-1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#c8101f,#f07c00);border-radius:6px;transition:width .5s}
 .count{font:800 22px "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}
 .reset{font:600 14px Barlow,sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
-.ranks{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.ranks{grid-column:1/-1;display:grid}
 .ranks span{font-size:13px;padding:2px 9px;border-radius:10px;border:1.5px dashed var(--line);color:var(--soft)}
 .ranks span.got{border-style:solid;border-color:var(--red);color:var(--ink);font-weight:600}
 .chk{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px dashed var(--soft);background:none;cursor:pointer;display:grid;place-items:center;font:800 15px "Barlow Condensed",sans-serif;color:var(--soft);padding:0}
@@ -195,7 +222,7 @@ footer{color:var(--soft);font-size:14px}
 <div class="band" style="border-top:1px solid var(--line)"><div class="wrap">
 <h2>El listado completo</h2>
 <p class="lead">"Historia" ordena cada línea según cuándo ocurre dentro del universo (la línea principal sigue el orden oficial de Disney+; los años después de Endgame son aproximados). "Estreno" junta todo por fecha de salida.</p>
-<div class="album full" id="album"><button class="tog" id="tog" aria-expanded="true" aria-label="Minimizar panel de avance">▾</button><div class="mini"><b id="mrank"></b><span id="mpct"></span><div class="bar"><i id="mbar" style="width:0"></i></div></div><div class="medal" id="medal">0%</div><div><div class="rank" id="rank"></div><div class="next" id="nextr"></div></div><div class="count" id="count"></div><div class="bar"><i id="barfill" style="width:0"></i></div><div class="ranks" id="ranks"></div><div class="acts"><button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir mi avance</button><button class="reset" id="reset">Reiniciar mi álbum</button></div><div class="ask" id="ask">¿Borrar todo lo marcado? <button id="yes">Sí, borrar</button><button id="no">Cancelar</button></div></div>
+<div class="album full" id="album"><button class="tog" id="tog" aria-expanded="true" aria-label="Minimizar panel de avance">▾</button><div class="mini"><b id="mrank"></b><span id="mpct"></span><div class="bar"><i id="mbar" style="width:0"></i></div></div><button class="medal" id="medal" type="button" aria-label="Ver mis medallas"></button><div><div class="rank" id="rank"></div><div class="next" id="nextr"></div></div><div class="count" id="count"></div><div class="bar"><i id="barfill" style="width:0"></i></div><div class="ranks" id="ranks"></div><div class="acts"><button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir mi avance</button><button class="reset" id="reset">Reiniciar mi álbum</button></div><div class="ask" id="ask">¿Borrar todo lo marcado? <button id="yes">Sí, borrar</button><button id="no">Cancelar</button></div></div>
 <p class="lead" style="margin-top:-4px">Toca el círculo de cada título para pegar su lámina. Tu avance queda guardado en este navegador y cuenta igual en cualquier orden.</p>
 <div class="controls" id="mode"></div>
 <div class="controls" id="filters"></div>
@@ -226,6 +253,8 @@ footer{color:var(--soft);font-size:14px}
 </div></details></div>
 
 <div class="modal" id="imodal" role="dialog" aria-modal="true" aria-labelledby="ititle"><div class="sheet"><h2 id="ititle">Instalar la app</h2><p class="sub">Queda con su ícono en tu pantalla y funciona sin internet. Es gratis y no ocupa casi espacio.</p><div id="ibody"></div><button class="close" id="iclose" type="button">Entendido</button></div></div>
+<div class="modal" id="mmodal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet"><h2 id="mtitle">Mis medallas</h2><p class="sub" id="msub"></p><div class="vgrid" id="vgrid"></div><button class="close" id="mclose" type="button">Cerrar</button></div></div>
+<div class="modal cel" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="ctitle"><div class="sheet"><div class="burst" aria-hidden="true"></div><p class="kick">¡Ascendiste!</p><div class="big" id="cbig"></div><h2 id="ctitle"></h2><p class="sub" id="csub"></p><div class="brow"><button class="main" id="cshare" type="button">Compartir</button><button id="cok" type="button">Seguir</button></div></div></div>
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="sheet"><h2 id="stitle">Compartir mi avance</h2><p class="sub">Se comparte una imagen con tu porcentaje y un link. Quien lo abra ve tus resultados y puede crear su propio álbum.</p><img class="prev" id="sprev" alt="Vista previa de la imagen que se va a compartir"><label for="sname">Tu nombre (opcional)</label><input type="text" id="sname" maxlength="24" autocomplete="nickname" placeholder="Ej: Camilo"><div class="brow"><button class="main" id="sgo" type="button">Compartir</button><button id="scopy" type="button">Copiar link</button></div><p class="msg" id="smsg" role="status"></p><button class="close" id="sclose" type="button">Cerrar</button></div></div>
 <div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="sheet"><h2 id="vtitle">Resultados</h2><p class="sub" id="vsub"></p><div class="vres" id="vres"></div><p class="vme" id="vme"></p><div class="brow"><button class="main" id="vstart" type="button">Crear mi álbum</button><button id="vinst" type="button">Instalar la app</button></div><button class="close" id="vclose" type="button">Cerrar</button></div></div>
 <footer class="band"><div class="wrap"><p style="margin:0 0 8px">Proyecto de fans, sin afiliación con Marvel, Disney ni Sony. No usa imágenes oficiales; los nombres se mencionan solo para identificar cada título. Las visitas se cuentan de forma anónima, sin cookies.</p><p id="apoyo" style="margin:0 0 8px"></p>Los nombres de los universos (Tierra-616, 838, 828, 10005) son los que usan las mismas películas. Los años "dentro de la historia" de la Fase 4 en adelante son aproximados.</div></footer>
@@ -268,7 +297,7 @@ const drawWI=()=>{
  const n=WIall.filter(id=>wis[id]).length;
  document.getElementById("wiprog").innerHTML=n===WIall.length?`<b>Insignia desbloqueada: Ojo del Vigilante.</b> Viste los ${n} episodios.`:`Episodios vistos: <b>${n} de ${WIall.length}</b>. Complétalos todos para ganar la insignia <b>Ojo del Vigilante</b>.`;
 };
-document.getElementById("wi").addEventListener("change",e=>{const id=e.target.dataset.wi;if(!id)return;const before=rankOf(pct())[1];wis[id]=e.target.checked;if(!wis[id])delete wis[id];save();const was=WIall.filter(x=>wis[x]).length;drawWI();render();drawAlbum();const after=rankOf(pct())[1];if(e.target.checked&&was===WIall.length)toast("Insignia desbloqueada: Ojo del Vigilante");else if(e.target.checked&&after!==before)toast("Nuevo título: "+after)});
+document.getElementById("wi").addEventListener("change",e=>{const id=e.target.dataset.wi;if(!id)return;const before=rankOf(pct())[1];wis[id]=e.target.checked;if(!wis[id])delete wis[id];save();const was=WIall.filter(x=>wis[x]).length;drawWI();render();drawAlbum();const after=rankOf(pct())[1];if(e.target.checked&&was===WIall.length)toast("Insignia desbloqueada: Ojo del Vigilante");else if(e.target.checked&&after!==before)celebrate()});
 const RANKS=[[0,"Civil de Nueva York"],[5,"Recluta de S.H.I.E.L.D."],[15,"Agente de campo"],[30,"Vengador en entrenamiento"],[50,"Vengador oficial"],[70,"Guardián de la Galaxia"],[85,"Hechicero Supremo"],[100,"¡Estás al día! Vigilante del Multiverso"]];
 D.forEach(d=>{const m=d.t.match(/^What If…\? \(T(\d)\)$/);if(m)d.wi=+m[1]-1});
 const epsOf=si=>WI[si][1].map((e,i)=>"T"+(si+1)+"E"+(i+1));
@@ -278,15 +307,38 @@ const rel=()=>D.filter(d=>d.st!=="next");
 const sum=()=>rel().reduce((a,d)=>a+val(d),0);
 const pct=()=>Math.floor(sum()/rel().length*100+1e-9);
 const rankOf=p=>{let r=RANKS[0];for(const x of RANKS)if(p>=x[0])r=x;return r};
+const tierOf=p=>RANKS.indexOf(rankOf(p));
+let mid=0;
+const medalSVG=(t,size,lock)=>{const u="m"+(++mid),cx=50,cy=46;
+ const pal=[["#d4d6dc","#7d818b"],["#efb47a","#8f5022"],["#ffffff","#9ea6b2"],["#ffffff","#9ea6b2"],["#fff0a6","#c08a12"],["#fff0a6","#c08a12"],["#fff0a6","#c08a12"],["#fff6c4","#c89412"]][t];
+ const star=(r,ox=0,oy=0)=>{let d="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?"L":"M")+(cx+ox+rr*Math.cos(a)).toFixed(1)+" "+(cy+oy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#fff" stroke="${pal[1]}" stroke-width="1.2"/>`};
+ const burst=(n,R,r)=>{let d="";for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,rr=i%2?r:R;d+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1)}return d+"Z"};
+ let o=`<svg class="md t${t}${lock?" lock":""}" width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${u}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient><linearGradient id="${u}b" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs>`;
+ if(t>=2)o+=`<path d="M34 66L26 97L36 91L43 98L49 70Z" fill="${t>=4?"#b30f20":"#c8101f"}"/><path d="M66 66L74 97L64 91L57 98L51 70Z" fill="${t>=4?"#8e0c19":"#a50d1b"}"/>`;
+ if(t===7){const cols=["#8e44ef","#1e88e5","#e53935","#fb8c00","#fdd835","#43a047"];o+=`<g class="r7">`+cols.map((c,i)=>{const a1=(-90+i*60+4)*Math.PI/180,a2=(-90+i*60+56)*Math.PI/180,R=45;return `<path d="M${(cx+R*Math.cos(a1)).toFixed(1)} ${(cy+R*Math.sin(a1)).toFixed(1)}A${R} ${R} 0 0 1 ${(cx+R*Math.cos(a2)).toFixed(1)} ${(cy+R*Math.sin(a2)).toFixed(1)}" stroke="${c}" stroke-width="6" stroke-linecap="round" fill="none"/>`}).join("")+`</g>`}
+ if(t===6)o+=`<circle cx="50" cy="46" r="44" fill="none" stroke="#fb8c00" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+ if(t<4)o+=`<circle cx="50" cy="46" r="${t>=2?36:33}" fill="url(#${u}a)" stroke="${pal[1]}" stroke-width="2"/>`;
+ else o+=`<path d="${burst(t===4?8:t===5?12:16,t>=6?40:39,t>=6?33:31)}" fill="url(#${u}a)" stroke="${pal[1]}" stroke-width="1.5" stroke-linejoin="round"/>`;
+ o+=`<circle cx="50" cy="46" r="25" fill="url(#${u}b)" stroke="${pal[0]}" stroke-width="2"/>`;
+ if(t===0)o+=`<circle cx="50" cy="46" r="7" fill="none" stroke="#fff" stroke-width="3"/>`;
+ if(t===1)o+=`<path d="M38 42L50 52L62 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(t===2)o+=star(13);
+ if(t===3)o+=star(10,0,-4)+`<path d="M40 56L50 62L60 56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(t===4)o+=star(15);
+ if(t===5)o+=`<ellipse cx="50" cy="46" rx="22" ry="8" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-20 50 46)"/>`+star(12);
+ if(t>=6)o+=star(16)+`<circle cx="50" cy="46" r="3" fill="${t===7?"#8e44ef":"#fb8c00"}"/>`;
+ return o+`</svg>`};
 let tt;const toast=m=>{let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)};
+function celebrate(){const p=pct(),t=tierOf(p),nx=RANKS[t+1];document.getElementById("cbig").innerHTML=medalSVG(t,150);document.getElementById("ctitle").innerHTML=`<span class="rk${t}">${esc(RANKS[t][1])}</span>`;document.getElementById("csub").textContent=nx?`Llevas ${p}%. La siguiente medalla, "${nx[1]}", se gana al ${nx[0]}%.`:"Completaste todo lo estrenado. Eres de los pocos que llegan aquí.";document.getElementById("cmodal").classList.add("on");window.track&&window.track("subio-rango-"+(t+1))}
+function vitrina(){const p=pct(),t=tierOf(p);document.getElementById("msub").textContent=`Tienes ${t+1} de ${RANKS.length}. Cada medalla se gana al llegar a su porcentaje.`;document.getElementById("vgrid").innerHTML=RANKS.map((r,i)=>`<div>${medalSVG(i,64,i>t)}<b class="${i<=t?"rk"+i:""}">${esc(r[1].replace("¡Estás al día! ",""))}</b><small>${i<=t?"Ganada":"Desde "+r[0]+"%"}</small></div>`).join("");document.getElementById("mmodal").classList.add("on")}
 const drawAlbum=()=>{
  const r=rel(),n=r.filter(isOn).length,sm=sum(),p=pct(),rk=rankOf(p),nx=RANKS.find(x=>x[0]>p);
- document.getElementById("medal").textContent=p+"%";document.getElementById("mpct").textContent=p+"%";document.getElementById("mrank").textContent=rk[1];document.getElementById("mbar").style.width=(sm/r.length*100)+"%";
- document.getElementById("rank").textContent=rk[1];
- document.getElementById("count").textContent=n+" / "+r.length;
+ const tt=tierOf(p);document.getElementById("medal").innerHTML=medalSVG(tt,68);document.getElementById("mpct").textContent=p+"%";document.getElementById("mrank").innerHTML=medalSVG(tt,26)+`<span class="rk${tt}">${esc(rk[1])}</span>`;document.getElementById("mbar").style.width=(sm/r.length*100)+"%";
+ const rkEl=document.getElementById("rank");rkEl.textContent=rk[1];rkEl.className="rank t"+tt;
+ document.getElementById("count").textContent=p+"% · "+n+"/"+r.length;
  document.getElementById("barfill").style.width=(sm/r.length*100)+"%";
  document.getElementById("nextr").textContent=nx?`Te faltan ${Math.max(1,Math.ceil(nx[0]/100*r.length-sm-1e-9))} para "${nx[1]}"`:`Viste todo lo estrenado. Lo próximo: Avengers: Doomsday.`;
- document.getElementById("ranks").innerHTML=RANKS.map(x=>`<span class="${p>=x[0]?"got":""}">${esc(x[1])}</span>`).join("");
+ document.getElementById("ranks").innerHTML=`<button class="vit" type="button" id="vitb">${medalSVG(tt,22)}Mis medallas: ${tt+1} de ${RANKS.length}</button>`;
 };
 drawWI();
 
@@ -353,12 +405,19 @@ const render=()=>{
   list.innerHTML=`<section class="lw lw-${filt==="all"?"o":filt} mix" style="--o:.55">`+D.filter(d=>ks.includes(d.k)).slice().sort((p,q)=>p.r.localeCompare(q.r)).map(d=>row(d,true)).join("")+`</section>`;
  }
 };
-list.addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b||b.disabled)return;const k=b.dataset.key,before=rankOf(pct())[1],dd=D.find(x=>keyOf(x)===k);let nowOn;if(dd.wi!==undefined){const ids=epsOf(dd.wi),all=isOn(dd);ids.forEach(id=>{if(all)delete wis[id];else wis[id]=1});nowOn=!all;drawWI()}else{if(seen[k])delete seen[k];else seen[k]=1;nowOn=!!seen[k]}save();const y0=b.getBoundingClientRect().top;render();drawAlbum();const nb=list.querySelector(`.chk[data-key="${CSS.escape(k)}"]`);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y0);nb.focus({preventScroll:true})}const after=rankOf(pct())[1];if(after!==before&&nowOn)toast("Nuevo título: "+after);else if(nowOn){const r=D.filter(x=>x.k===dd.k&&x.st!=="next");if(r.every(isOn))toast("Línea completa: "+L[dd.k].n)}});
+list.addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b||b.disabled)return;const k=b.dataset.key,before=rankOf(pct())[1],dd=D.find(x=>keyOf(x)===k);let nowOn;if(dd.wi!==undefined){const ids=epsOf(dd.wi),all=isOn(dd);ids.forEach(id=>{if(all)delete wis[id];else wis[id]=1});nowOn=!all;drawWI()}else{if(seen[k])delete seen[k];else seen[k]=1;nowOn=!!seen[k]}save();const y0=b.getBoundingClientRect().top;render();drawAlbum();const nb=list.querySelector(`.chk[data-key="${CSS.escape(k)}"]`);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y0);nb.focus({preventScroll:true})}const after=rankOf(pct())[1];if(after!==before&&nowOn)celebrate();else if(nowOn){const r=D.filter(x=>x.k===dd.k&&x.st!=="next");if(r.every(isOn))toast("Línea completa: "+L[dd.k].n)}});
 const alb=document.getElementById("album"),tog=document.getElementById("tog");
 const setMin=m=>{alb.classList.toggle("min",m);alb.classList.toggle("full",!m);tog.textContent=m?"▴":"▾";tog.setAttribute("aria-expanded",String(!m));tog.setAttribute("aria-label",m?"Mostrar panel de avance":"Minimizar panel de avance");try{localStorage.setItem("mm-min",m?"1":"")}catch(e){}};
 try{if(localStorage.getItem("mm-min"))setMin(true)}catch(e){}
 tog.addEventListener("click",e=>{e.stopPropagation();setMin(!alb.classList.contains("min"))});
 alb.addEventListener("click",e=>{if(alb.classList.contains("min"))setMin(false)});
+document.getElementById("medal").addEventListener("click",vitrina);
+document.getElementById("ranks").addEventListener("click",e=>{if(e.target.closest("#vitb"))vitrina()});
+document.getElementById("mclose").addEventListener("click",()=>document.getElementById("mmodal").classList.remove("on"));
+document.getElementById("cok").addEventListener("click",()=>document.getElementById("cmodal").classList.remove("on"));
+document.getElementById("cshare").addEventListener("click",()=>{document.getElementById("cmodal").classList.remove("on");document.getElementById("share").click()});
+for(const id of ["mmodal","cmodal"]){const m=document.getElementById(id);m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")})}
+addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("mmodal").classList.remove("on");document.getElementById("cmodal").classList.remove("on")}});
 document.getElementById("reset").addEventListener("click",()=>document.getElementById("ask").classList.add("on"));
 document.getElementById("no").addEventListener("click",()=>document.getElementById("ask").classList.remove("on"));
 document.getElementById("yes").addEventListener("click",()=>{seen={};wis={};save();document.getElementById("ask").classList.remove("on");render();drawAlbum();drawWI()});
@@ -385,8 +444,9 @@ const card=async()=>{
  x.fillStyle="#c8101f";x.fillRect(0,0,1080,520);
  x.save();x.beginPath();x.rect(0,0,1080,520);x.clip();x.strokeStyle="rgba(255,255,255,.08)";x.lineWidth=2;for(let a=0;a<90;a+=6){x.beginPath();x.moveTo(0,0);x.lineTo(1600*Math.cos(a*Math.PI/180),1600*Math.sin(a*Math.PI/180));x.stroke()}x.restore();
  x.fillStyle="#fff";x.font=F(700,44);x.fillText(nm?"EL ÁLBUM DE "+nm.toUpperCase():"MI MAPA DEL MULTIVERSO",72,110);
- const p=pct();x.font=F(800,230);x.fillText(p+"%",64,330);
- x.font=F(800,62);x.fillText(rankOf(p)[1],72,430);
+ const p=pct(),t=tierOf(p);x.font=F(800,230);x.fillText(p+"%",64,330);
+ try{const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(medalSVG(t,280))});x.drawImage(im,750,70,280,280)}catch(e){}
+ let fz=62;x.font=F(800,fz);while(x.measureText(rankOf(p)[1]).width>936&&fz>36){fz-=2;x.font=F(800,fz)}x.fillStyle=t>=7?"#fdd835":t>=4?"#ffe58a":"#fff";x.fillText(rankOf(p)[1],72,430);x.fillStyle="#fff";
  x.font=F(600,34);x.globalAlpha=.85;x.fillText(D.filter(d=>d.st!=="next").filter(isOn).length+" de "+D.filter(d=>d.st!=="next").length+" títulos vistos",72,482);x.globalAlpha=1;
  let y=600;laneStats().forEach(([k,n,t])=>{x.fillStyle="#f2f2f0";x.font=F(700,40);x.fillText(L[k].s,72,y);x.font=F(700,36);x.textAlign="right";x.fillText(n+"/"+t,1008,y);x.textAlign="left";
   x.fillStyle="#2a2c33";x.beginPath();x.roundRect(72,y+20,936,22,11);x.fill();x.fillStyle=LC[k]||"#e0182d";x.beginPath();x.roundRect(72,y+20,Math.max(22,936*n/t),22,11);x.fill();y+=104});
@@ -426,7 +486,7 @@ const showShared=()=>{
  $("vtitle").textContent=name?"El álbum de "+name:"Resultados de un amigo";
  $("vsub").textContent="Así va en el Mapa del Multiverso Marvel.";
  const rows=(Array.isArray(v.l)?v.l:[]).filter(r=>Array.isArray(r)&&L[r[0]]).map(([k,n,t])=>{n=Math.max(0,+n||0);t=Math.max(1,+t||1);return `<div class="vbar"><span>${esc(L[k].s)}</span><span><i style="width:${Math.min(100,n/t*100)}%;background:${LC[k]}"></i></span><span>${n}/${t}</span></div>`}).join("");
- $("vres").innerHTML=`<div class="big">${p}%</div><div class="rk">${esc(rankOf(p)[1])}</div>${rows}`;
+ const vt=tierOf(p);$("vres").innerHTML=`<div style="display:flex;align-items:center;gap:14px">${medalSVG(vt,84)}<div><div class="big">${p}%</div><div class="rk rk${vt}">${esc(rankOf(p)[1])}</div></div></div>${rows}`;
  const mine=pct();$("vme").textContent=Object.keys(seen).length||WIall.some(x=>wis[x])?`Tú llevas ${mine}%. ${mine>p?"¡Vas ganando!":mine===p?"Van empatados.":"Te falta para alcanzarlo."}`:"Tú todavía no empiezas tu álbum.";
  const ib=$("inst");$("vinst").style.display=ib&&ib.classList.contains("on")?"":"none";
  openM("vmodal");window.track&&window.track("abrio-link-compartido");

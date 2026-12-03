@@ -1,5 +1,5 @@
 // Red primero: siempre intenta traer lo último (catálogo incluido) y usa la caché solo sin conexión.
-const CACHE = "multiverso-v5";
+const CACHE = "multiverso-v6";
 const BASE = ["./", "index.html", "data/catalogo.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {

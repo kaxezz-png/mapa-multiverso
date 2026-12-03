@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.4.0 · 2026-12-02
+- Medallas propias para cada uno de los 8 rangos: bronce, plata, oro, energía y la máxima con anillo de seis colores animado.
+- El título del rango cambia de estilo según el nivel (plateado, dorado y arcoíris para el máximo).
+- Celebración a pantalla completa al subir de rango, con opción de compartir.
+- Vitrina "Mis medallas" con las ganadas y las que faltan.
+- La medalla aparece en la tarjeta para compartir y en los resultados compartidos.
+
 ## 1.3.1 · 2026-12-02
 - Nuevo ícono: seis líneas de colores (morado, azul, rojo, naranjo, amarillo y verde) que convergen en una estación.
 
