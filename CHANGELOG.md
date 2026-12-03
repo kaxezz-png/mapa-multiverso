@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.6.0 · 2026-12-03
+- Ruta Doomsday: la lista oficial de Disney+ para prepararse antes de Avengers: Doomsday (14 películas y Loki), con duración de cada título, horas por ver, días al estreno y ritmo diario sugerido. Celebración al completarla.
+- Aviso arriba del listado con la cuenta regresiva al estreno.
+- Código de respaldo: copia un código corto y recupera tu avance en otro celular o si se borra.
+- Vista previa con imagen y descripción al compartir el link en WhatsApp y redes.
+- Cada título del catálogo tiene un id permanente.
+
 ## 1.5.0 · 2026-12-02
 - Se quita la lista de episodios de What If…?: cada temporada se marca como cualquier otro título. Quien ya tenía una temporada completa la conserva marcada.
 - Logros de línea: al completar una línea entera se gana su insignia (Guardián de la Línea Sagrada, Archivista de S.H.I.E.L.D., Explorador del Multiverso, Mutante honorario y Tejedor del Spider-Verso), con celebración propia.

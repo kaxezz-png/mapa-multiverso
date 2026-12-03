@@ -62,3 +62,11 @@ Además de las visitas, se cuentan estos eventos:
 | `abierta-como-app` | Alguien abrió la app desde el ícono instalado (Android o iPhone) |
 
 En iPhone no existe aviso de instalación, así que ahí la mejor señal es `abierta-como-app`.
+
+## Ids y respaldos
+
+Cada título tiene un `id` numérico permanente. Al agregar un título nuevo, dale el número más alto + 1. Nunca cambies ni reutilices un id: los códigos de respaldo (`MV1-…`) dependen de esos números.
+
+## Rutas
+
+`rutas` guarda listas guiadas (como la Ruta Doomsday). Cada entrada apunta a un título por su `id`, con su duración en minutos (`min`) y un texto corto de por qué verlo (`por_que`). Marca `"aprox": true` si la duración es estimada.

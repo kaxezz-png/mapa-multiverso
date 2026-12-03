@@ -8,6 +8,18 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Multiverso">
+<meta name="description" content="Marca todo lo que has visto del UCM como un álbum: 125 películas y series en 5 líneas del multiverso, medallas, logros y la Ruta Doomsday.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mapa del Multiverso">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Mapa del Multiverso Marvel: ¿cuánto has visto?">
+<meta property="og:description" content="Marca todo lo que has visto del UCM, sube de rango y prepárate para Avengers: Doomsday con la ruta oficial.">
+<meta property="og:url" content="https://kaxezz-png.github.io/mapa-multiverso/">
+<meta property="og:image" content="https://kaxezz-png.github.io/mapa-multiverso/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa del Multiverso Marvel: seis líneas de metro de colores que se juntan en una estación">
+<meta name="twitter:card" content="summary_large_image">
 <title>Mapa del Multiverso Marvel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
@@ -191,6 +203,26 @@ footer{color:var(--soft);font-size:14px}
 .vbar i{display:block;height:100%}
 .vme{color:var(--soft);font-size:15px;margin:0 0 12px}
 .msg{min-height:20px;color:var(--soft);font-size:14px;margin:0 0 8px;text-align:center}
+.rcard{border-radius:18px;padding:18px;margin:8px 0 14px;background:linear-gradient(135deg,#1b0709,#c8101f 140%);color:#fff;position:relative;overflow:hidden}
+.rcard::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 5deg,transparent 5deg 15deg);pointer-events:none}
+.rcard h3{font-size:30px;margin:0 0 4px}
+.rcard .src{font-size:14px;opacity:.85;margin:0 0 12px;max-width:52ch}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.rstats div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px}
+.rstats b{display:block;font:800 26px/1.1 "Barlow Condensed",sans-serif}
+.rstats span{font-size:13px;opacity:.85}
+.rpace{font-weight:600;margin:0}
+.rbar{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;margin:0 0 12px}.rbar i{display:block;height:100%;background:#fff;border-radius:5px;transition:width .5s}
+.why{font-size:15px;margin-top:2px}
+.dur{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.banner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--card);border:2px solid var(--red);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.banner b{font:800 22px/1.1 "Barlow Condensed",sans-serif;display:block}
+.banner span{color:var(--soft);font-size:15px}
+.banner button{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--red);color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:600px){.banner{grid-template-columns:minmax(0,1fr)}.banner button{justify-self:start}}
+.bk{display:grid;gap:8px;margin:0 0 14px}
+.bk textarea,.bk input{width:100%;font:15px/1.4 "DejaVu Sans Mono",ui-monospace,monospace;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.bk textarea{min-height:76px;resize:none;word-break:break-all}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font:600 16px Barlow,sans-serif;z-index:9;max-width:min(92vw,460px);text-align:center;transition:transform .35s}
 .toast.on{transform:translateX(-50%) translateY(0)}
 .ask{grid-column:1/-1;font-size:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
@@ -222,8 +254,9 @@ footer{color:var(--soft);font-size:14px}
 <div class="band" style="border-top:1px solid var(--line)"><div class="wrap">
 <h2>El listado completo</h2>
 <p class="lead">"Historia" ordena cada línea según cuándo ocurre dentro del universo (la línea principal sigue el orden oficial de Disney+; los años después de Endgame son aproximados). "Estreno" junta todo por fecha de salida.</p>
-<div class="album full" id="album"><button class="tog" id="tog" aria-expanded="true" aria-label="Minimizar panel de avance">▾</button><div class="mini"><b id="mrank"></b><span id="mpct"></span><div class="bar"><i id="mbar" style="width:0"></i></div></div><button class="medal" id="medal" type="button" aria-label="Ver mis medallas"></button><div><div class="rank" id="rank"></div><div class="next" id="nextr"></div></div><div class="count" id="count"></div><div class="bar"><i id="barfill" style="width:0"></i></div><div class="ranks" id="ranks"></div><div class="acts"><button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir mi avance</button><button class="reset" id="reset">Reiniciar mi álbum</button></div><div class="ask" id="ask">¿Borrar todo lo marcado? <button id="yes">Sí, borrar</button><button id="no">Cancelar</button></div></div>
+<div class="album full" id="album"><button class="tog" id="tog" aria-expanded="true" aria-label="Minimizar panel de avance">▾</button><div class="mini"><b id="mrank"></b><span id="mpct"></span><div class="bar"><i id="mbar" style="width:0"></i></div></div><button class="medal" id="medal" type="button" aria-label="Ver mis medallas"></button><div><div class="rank" id="rank"></div><div class="next" id="nextr"></div></div><div class="count" id="count"></div><div class="bar"><i id="barfill" style="width:0"></i></div><div class="ranks" id="ranks"></div><div class="acts"><button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir mi avance</button><button class="vit" id="bkb" type="button" style="grid-column:auto">Respaldo</button><button class="reset" id="reset">Reiniciar mi álbum</button></div><div class="ask" id="ask">¿Borrar todo lo marcado? <button id="yes">Sí, borrar</button><button id="no">Cancelar</button></div></div>
 <p class="lead" style="margin-top:-4px">Toca el círculo de cada título para pegar su lámina. Tu avance queda guardado en este navegador y cuenta igual en cualquier orden.</p>
+<div class="banner" id="rbanner" hidden></div>
 <div class="controls" id="mode"></div>
 <div class="controls" id="filters"></div>
 <div id="list"></div>
@@ -244,6 +277,7 @@ footer{color:var(--soft);font-size:14px}
 <div class="modal" id="imodal" role="dialog" aria-modal="true" aria-labelledby="ititle"><div class="sheet"><h2 id="ititle">Instalar la app</h2><p class="sub">Queda con su ícono en tu pantalla y funciona sin internet. Es gratis y no ocupa casi espacio.</p><div id="ibody"></div><button class="close" id="iclose" type="button">Entendido</button></div></div>
 <div class="modal" id="mmodal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet"><h2 id="mtitle">Mis medallas</h2><p class="sub" id="msub"></p><div class="vgrid" id="vgrid"></div><h3 style="font-size:24px;margin:4px 0 4px">Logros de línea</h3><p class="sub" style="margin:0 0 12px">Se ganan al ver todos los títulos estrenados de una línea.</p><div class="vgrid" id="vgrid2"></div><button class="close" id="mclose" type="button">Cerrar</button></div></div>
 <div class="modal cel" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="ctitle"><div class="sheet"><div class="burst" aria-hidden="true"></div><p class="kick">¡Ascendiste!</p><div class="big" id="cbig"></div><h2 id="ctitle"></h2><p class="sub" id="csub"></p><div class="brow"><button class="main" id="cshare" type="button">Compartir</button><button id="cok" type="button">Seguir</button></div></div></div>
+<div class="modal" id="bmodal" role="dialog" aria-modal="true" aria-labelledby="btitle"><div class="sheet"><h2 id="btitle">Respaldo de tu álbum</h2><p class="sub">Guarda este código (por ejemplo, mándatelo por WhatsApp). Si cambias de celular o se borra tu avance, pégalo abajo y lo recuperas.</p><div class="bk"><label for="bcode">Tu código de respaldo</label><textarea id="bcode" readonly></textarea><div class="brow"><button class="main" id="bcopy" type="button">Copiar código</button><button id="bsend" type="button">Enviármelo</button></div></div><div class="bk"><label for="bin">Recuperar avance en este celular</label><input id="bin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí un código MV1-…"><div class="brow"><button id="bload" type="button">Recuperar</button></div></div><p class="msg" id="bmsg" role="status"></p><button class="close" id="bclose" type="button">Cerrar</button></div></div>
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="sheet"><h2 id="stitle">Compartir mi avance</h2><p class="sub">Se comparte una imagen con tu porcentaje y un link. Quien lo abra ve tus resultados y puede crear su propio álbum.</p><img class="prev" id="sprev" alt="Vista previa de la imagen que se va a compartir"><label for="sname">Tu nombre (opcional)</label><input type="text" id="sname" maxlength="24" autocomplete="nickname" placeholder="Ej: Camilo"><div class="brow"><button class="main" id="sgo" type="button">Compartir</button><button id="scopy" type="button">Copiar link</button></div><p class="msg" id="smsg" role="status"></p><button class="close" id="sclose" type="button">Cerrar</button></div></div>
 <div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="sheet"><h2 id="vtitle">Resultados</h2><p class="sub" id="vsub"></p><div class="vres" id="vres"></div><p class="vme" id="vme"></p><div class="brow"><button class="main" id="vstart" type="button">Crear mi álbum</button><button id="vinst" type="button">Instalar la app</button></div><button class="close" id="vclose" type="button">Cerrar</button></div></div>
 <footer class="band"><div class="wrap"><p style="margin:0 0 8px">Proyecto de fans, sin afiliación con Marvel, Disney ni Sony. No usa imágenes oficiales; los nombres se mencionan solo para identificar cada título. Las visitas se cuentan de forma anónima, sin cookies.</p><p id="apoyo" style="margin:0 0 8px"></p>Los nombres de los universos (Tierra-616, 838, 828, 10005) son los que usan las mismas películas. Los años "dentro de la historia" de la Fase 4 en adelante son aproximados.</div></footer>
@@ -264,7 +298,7 @@ const L={};for(const [k,v] of Object.entries(CAT.lineas))L[k]={n:v.nombre,s:v.co
 const order=CAT.orden_lineas;
 const TY={P:"Película",S:"Serie",E:"Especial",A:"Animada",C:"Cortos"};
 const hoy=new Date().toLocaleDateString("sv-SE");
-const D=CAT.titulos.map(x=>({k:x.linea,t:x.titulo,h:x.cuando,r:x.estreno,ty:x.tipo,p:x.plataforma||"",c:x.conexion||"",st:x.estreno>hoy?"next":""}));
+const D=CAT.titulos.map(x=>({id:x.id,k:x.linea,t:x.titulo,h:x.cuando,r:x.estreno,ty:x.tipo,p:x.plataforma||"",c:x.conexion||"",st:x.estreno>hoy?"next":""}));
 const ST=CAT.estaciones.map(x=>({y:x.anio,l:x.lineas,t:x.titulo,d:x.detalle,term:x.terminal}));
 const SPAN=CAT.mapa.tramos,MERGE=CAT.mapa.uniones;
 const MON=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -331,6 +365,12 @@ const queue=[];let showing=false;
 const nextCel=()=>{const f=queue.shift();if(f){showing=true;f()}else showing=false};
 const pushCel=f=>{queue.push(f);if(!showing)nextCel()};
 function celebrateLane(k){const r=D.filter(d=>d.k===k&&d.st!=="next");document.getElementById("cbig").innerHTML=badgeSVG(k,150);document.querySelector("#cmodal .kick").textContent="¡Línea completa!";document.getElementById("ctitle").textContent=LOGROS[k][0];document.getElementById("csub").textContent=`Viste los ${r.length} títulos de "${L[k].n}". Logro desbloqueado.`;document.getElementById("cmodal").classList.add("on");window.track&&window.track("logro-linea-"+k)}
+function celebrateRuta(){document.querySelector("#cmodal .kick").textContent="¡Ruta completa!";document.getElementById("cbig").innerHTML=`<svg class="md" width="150" height="150" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#c8101f" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M33 51L45 63L68 38" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;document.getElementById("ctitle").textContent="Listo para "+RUTA.meta_titulo;document.getElementById("csub").textContent="Viste los "+RUTA.titulos.length+" títulos de la lista oficial. Nos vemos en el cine.";document.getElementById("cmodal").classList.add("on");window.track&&window.track("completo-ruta")}
+const LORD=["a","b","o","f","s"];
+const b64b=u=>{let t="";u.forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const unb64b=t=>{const r=atob(t.replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const makeCode=()=>{const max=Math.max(...D.map(d=>d.id));const u=new Uint8Array(2+Math.ceil((max+1)/8));u[0]=1;LORD.forEach((k,i)=>{if(logros[k])u[1]|=1<<i});D.forEach(d=>{if(seen[keyOf(d)])u[2+(d.id>>3)]|=1<<(d.id&7)});return "MV1-"+b64b(u)};
+const readCode=c=>{const m=String(c).trim().match(/^MV1-([A-Za-z0-9_-]{4,400})$/);if(!m)return null;let u;try{u=unb64b(m[1])}catch(e){return null}if(u[0]!==1)return null;const ids=[];for(let i=2;i<u.length;i++)for(let b=0;b<8;b++)if(u[i]&(1<<b))ids.push((i-2)*8+b);return {ids,lg:LORD.filter((k,i)=>u[1]&(1<<i))}};
 function celebrate(){document.querySelector("#cmodal .kick").textContent="¡Ascendiste!";const p=pct(),t=tierOf(p),nx=RANKS[t+1];document.getElementById("cbig").innerHTML=medalSVG(t,150);document.getElementById("ctitle").innerHTML=`<span class="rk${t}">${esc(RANKS[t][1])}</span>`;document.getElementById("csub").textContent=nx?`Llevas ${p}%. La siguiente medalla, "${nx[1]}", se gana al ${nx[0]}%.`:"Completaste todo lo estrenado. Eres de los pocos que llegan aquí.";document.getElementById("cmodal").classList.add("on");window.track&&window.track("subio-rango-"+(t+1))}
 function vitrina(){const p=pct(),t=tierOf(p);document.getElementById("msub").textContent=`Rangos: ${t+1} de ${RANKS.length} · Logros de línea: ${Object.keys(logros).length} de ${order.length}`;document.getElementById("vgrid").innerHTML=RANKS.map((r,i)=>`<div>${medalSVG(i,64,i>t)}<b class="${i<=t?"rk"+i:""}">${esc(r[1].replace("¡Estás al día! ",""))}</b><small>${i<=t?"Ganada":"Desde "+r[0]+"%"}</small></div>`).join("");document.getElementById("vgrid2").innerHTML=order.map(k=>{const got=!!logros[k],r=D.filter(d=>d.k===k&&d.st!=="next"),n=r.filter(isOn).length;return `<div>${badgeSVG(k,64,!got)}<b>${esc(LOGROS[k][0])}</b><small>${got?(n<r.length?"Ganado · "+(r.length-n)+" estreno nuevo":"Ganado"):n+"/"+r.length}</small></div>`}).join("");document.getElementById("mmodal").classList.add("on")}
 const drawAlbum=()=>{
@@ -386,6 +426,18 @@ const ro=new ResizeObserver(draw);ro.observe(svg);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
+const RUTA=(CAT.rutas||[])[0]||null;
+const byId={};D.forEach(d=>byId[d.id]=d);
+const hm=m=>{const h=Math.floor(m/60),mm=m%60;return h?`${h} h${mm?" "+mm+" min":""}`:`${mm} min`};
+const rutaItems=()=>RUTA?RUTA.titulos.map(x=>({...x,d:byId[x.id]})).filter(x=>x.d):[];
+const rutaStats=()=>{const it=rutaItems(),done=it.filter(x=>isOn(x.d)),left=it.filter(x=>!isOn(x.d)).reduce((a,x)=>a+x.min,0);const dias=Math.ceil((new Date(RUTA.meta+"T00:00:00")-new Date(hoy+"T00:00:00"))/864e5);return {it,n:done.length,t:it.length,left,total:it.reduce((a,x)=>a+x.min,0),dias,aprox:it.some(x=>x.aprox&&!isOn(x.d))}};
+const rutaHTML=()=>{const r=rutaStats();
+ const pace=r.left===0?"¡Ruta completa! Estás listo para "+esc(RUTA.meta_titulo)+".":r.dias>0?`Si ves ≈ ${hm(Math.ceil(r.left/r.dias))} por día, llegas al estreno con todo visto.`:r.dias===0?"¡Hoy es el estreno! Te faltan "+(r.t-r.n)+" títulos.":`${esc(RUTA.meta_titulo)} ya se estrenó; esta ruta sigue sirviendo para entenderla.`;
+ const head=`<div class="rcard"><h3>${esc(RUTA.nombre)}</h3><p class="src">${esc(RUTA.fuente)}</p><div class="rbar"><i style="width:${r.n/r.t*100}%"></i></div><div class="rstats"><div><b>${r.n}/${r.t}</b><span>vistos</span></div><div><b>${r.aprox?"≈ ":""}${r.left>=600?Math.round(r.left/60)+" h":hm(r.left)}</b><span>por ver</span></div><div><b>${r.dias>0?r.dias:"—"}</b><span>${r.dias===1?"día":"días"} al estreno</span></div></div><p class="rpace">${pace}</p></div>`;
+ const rows=r.it.map((x,i)=>{const d=x.d,kk=keyOf(d),on=isOn(d);return `<div class="row${on?" seen":""}" style="--c:var(${L[d.k].v})"><div class="when">${i+1}<span class="dur">${x.aprox?"≈ ":""}${hm(x.min)}</span></div><div><div class="t">${esc(d.t)}</div><div class="m">${TY[d.ty]} · ${esc(L[d.k].s)} · estreno ${fmt(d.r)}</div><div class="why">${esc(x.por_que)}</div></div><button class="chk" role="checkbox" aria-checked="${on}" data-key="${esc(kk)}" aria-label="Marcar como visto: ${esc(d.t)}">${on?"✓":""}</button></div>`}).join("");
+ return head+`<section class="lw lw-a mix" style="--o:.6">${rows}</section><p class="lanenote">Duraciones de las películas según su estreno en cines; las de Loki son la suma aproximada de sus episodios.</p>`};
+const drawBanner=()=>{const b=document.getElementById("rbanner");if(!RUTA){b.hidden=true;return}const r=rutaStats();if(r.dias<-21||mode==="ruta"||r.n===r.t){b.hidden=true;return}b.hidden=false;
+ b.innerHTML=`<div><b>${esc(RUTA.meta_titulo)} ${r.dias>0?"se estrena en "+r.dias+(r.dias===1?" día":" días"):r.dias===0?"se estrena hoy":"ya está en cines"}</b><span>${r.n?`Llevas ${r.n} de ${r.t} títulos de la ruta oficial · faltan ${r.aprox?"≈ ":""}${hm(r.left)}`:`La lista oficial para llegar preparado: ${r.t} títulos (${r.aprox?"≈ ":""}${hm(r.total)})`}</span></div><button type="button" id="rgo">Ver la ${esc(RUTA.nombre)}</button>`};
 let mode="hist",filt="all";
 try{mode=localStorage.getItem("mm-mode")||mode;filt=localStorage.getItem("mm-filt")||filt}catch(e){}
 const mEl=document.getElementById("mode"),fEl=document.getElementById("filters"),list=document.getElementById("list");
@@ -396,18 +448,21 @@ const row=(d,showLane)=>{
  return `<div class="row${on?" seen":""}" style="--c:var(${L[d.k].v})"><div class="when">${when}</div><div><div class="t">${esc(d.t)}${d.st==="next"?'<span class="tag">Próximo</span>':""}</div><div class="m">${TY[d.ty]} · ${mode==="hist"?"estreno "+fmt(d.r):esc(d.h)} · ${esc(d.p)}${lane}</div>${d.c?`<div class="c">${esc(d.c)}</div>`:""}</div><button class="chk" role="checkbox" aria-checked="${on}" data-key="${esc(kk)}" ${nx?"disabled":""} aria-label="${nx?"Aún no se estrena":"Marcar como visto"}: ${esc(d.t)}">${on?"✓":part?part:nx?"…":""}</button></div>`;
 };
 const render=()=>{
- mEl.innerHTML=[["hist","Orden de la historia"],["rel","Orden de estreno"]].map(([v,t])=>`<button data-m="${v}" aria-pressed="${mode===v}">${t}</button>`).join("");
+ drawBanner();
+ mEl.innerHTML=[["hist","Orden de la historia"],["rel","Orden de estreno"],...(RUTA?[["ruta",RUTA.nombre]]:[])].map(([v,t])=>`<button data-m="${v}" aria-pressed="${mode===v}">${t}</button>`).join("");
  const lp=k=>{const r=D.filter(d=>(k==="all"||d.k===k)&&d.st!=="next"),sm=r.reduce((a,d)=>a+val(d),0);return {n:r.filter(isOn).length,t:r.length,p:Math.round(sm/r.length*1000)/10}};
  const chip=(k,label,c,dot)=>{const q=lp(k);return `<button class="fc${q.p>=100?" full":""}" data-f="${k}" aria-pressed="${filt===k}" style="--lc:${c};--p:${q.p}%">${dot?`<i style="background:${c}"></i>`:""}${esc(label)} <span class="fn">${q.n}/${q.t}</span></button>`};
  fEl.innerHTML=chip("all","Todas","var(--red)",false)+order.map(k=>chip(k,L[k].s,`var(${L[k].v})`,true)).join("");
  const ks=filt==="all"?order:[filt];
+ fEl.hidden=mode==="ruta";
+ if(mode==="ruta"&&RUTA){list.innerHTML=rutaHTML();return}
  if(mode==="hist"){
   list.innerHTML=ks.map(k=>{const r0=D.filter(d=>d.k===k&&d.st!=="next"),f0=r0.reduce((a,d)=>a+val(d),0)/r0.length;return `<section class="lw lw-${k}${f0>=1?" done":""}" style="--lc:var(${L[k].v});--o:${(.5+f0*.5).toFixed(2)}"><div class="lane"><i style="background:var(${L[k].v})"></i><h3>${esc(L[k].n)}</h3>${(()=>{const r=D.filter(d=>d.k===k&&d.st!=="next"),n=r.filter(isOn).length;const pp=Math.round(r.reduce((a,d)=>a+val(d),0)/r.length*100);return (logros[k]?badgeSVG(k,30):"")+`<span class="lp${n===r.length?" done":""}" style="--lc:var(${L[k].v});--p:${pp}%">${n===r.length?"Línea completa ":""}${n}/${r.length}</span>`})()}${L[k].semi?'<span class="tag semi">Fuera del canon oficial</span>':""}</div><p class="lanenote">${esc(L[k].note)}</p>`+D.filter(d=>d.k===k).map(d=>row(d,false)).join("")+`</section>`}).join("");
  }else{
   list.innerHTML=`<section class="lw lw-${filt==="all"?"o":filt} mix" style="--o:.55">`+D.filter(d=>ks.includes(d.k)).slice().sort((p,q)=>p.r.localeCompare(q.r)).map(d=>row(d,true)).join("")+`</section>`;
  }
 };
-list.addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b||b.disabled)return;const k=b.dataset.key,before=rankOf(pct())[1];if(seen[k])delete seen[k];else seen[k]=1;const nowOn=!!seen[k];save();const nuevos=nowOn?checkLanes():[];const y0=b.getBoundingClientRect().top;render();drawAlbum();const nb=list.querySelector(`.chk[data-key="${CSS.escape(k)}"]`);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y0);nb.focus({preventScroll:true})}const after=rankOf(pct())[1];if(after!==before&&nowOn)pushCel(celebrate);nuevos.forEach(x=>pushCel(()=>celebrateLane(x)))});
+list.addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b||b.disabled)return;const k=b.dataset.key,before=rankOf(pct())[1],rBefore=RUTA?rutaStats():null;if(seen[k])delete seen[k];else seen[k]=1;const nowOn=!!seen[k];save();const nuevos=nowOn?checkLanes():[];const y0=b.getBoundingClientRect().top;render();drawAlbum();const nb=list.querySelector(`.chk[data-key="${CSS.escape(k)}"]`);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y0);nb.focus({preventScroll:true})}const after=rankOf(pct())[1];if(after!==before&&nowOn)pushCel(celebrate);nuevos.forEach(x=>pushCel(()=>celebrateLane(x)));if(RUTA&&nowOn&&rBefore.n<rBefore.t){const ra=rutaStats();if(ra.n===ra.t)pushCel(celebrateRuta)}});
 const alb=document.getElementById("album"),tog=document.getElementById("tog");
 const setMin=m=>{alb.classList.toggle("min",m);alb.classList.toggle("full",!m);tog.textContent=m?"▴":"▾";tog.setAttribute("aria-expanded",String(!m));tog.setAttribute("aria-label",m?"Mostrar panel de avance":"Minimizar panel de avance");try{localStorage.setItem("mm-min",m?"1":"")}catch(e){}};
 try{if(localStorage.getItem("mm-min"))setMin(true)}catch(e){}
@@ -420,9 +475,18 @@ document.getElementById("cok").addEventListener("click",()=>{document.getElement
 document.getElementById("cshare").addEventListener("click",()=>{document.getElementById("cmodal").classList.remove("on");queue.length=0;showing=false;document.getElementById("share").click()});
 for(const id of ["mmodal","cmodal"]){const m=document.getElementById(id);m.addEventListener("click",e=>{if(e.target===m){m.classList.remove("on");if(id==="cmodal")setTimeout(nextCel,250)}})}
 addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("mmodal").classList.remove("on");document.getElementById("cmodal").classList.remove("on")}});
+{const bm=document.getElementById("bmodal"),bmsg=t=>document.getElementById("bmsg").textContent=t;
+document.getElementById("bkb").addEventListener("click",()=>{document.getElementById("bcode").value=makeCode();document.getElementById("bin").value="";bmsg("");bm.classList.add("on");window.track&&window.track("abrio-respaldo")});
+document.getElementById("bcopy").addEventListener("click",async()=>{const c=document.getElementById("bcode");try{await navigator.clipboard.writeText(c.value);bmsg("Código copiado. Guárdalo en un lugar seguro.")}catch(e){c.focus();c.select();bmsg("Mantén presionado el código para copiarlo.")}});
+document.getElementById("bsend").addEventListener("click",async()=>{const t="Mi respaldo del Mapa del Multiverso: "+document.getElementById("bcode").value;try{if(navigator.share){await navigator.share({title:"Respaldo del Mapa del Multiverso",text:t});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(t);bmsg("Copiado. Pégalo en un chat contigo mismo.")}catch(e){bmsg("Copia el código a mano.")}});
+document.getElementById("bload").addEventListener("click",()=>{const r=readCode(document.getElementById("bin").value);if(!r){bmsg("Ese código no es válido. Revisa que empiece con MV1- y esté completo.");return}let n=0;r.ids.forEach(id=>{const d=byId[id];if(d&&!seen[keyOf(d)]){seen[keyOf(d)]=1;n++}});r.lg.forEach(k=>{if(!logros[k])logros[k]=hoy});save();saveL();checkLanes();render();drawAlbum();bmsg(n?`Listo: se recuperaron ${n} títulos y se sumaron a tu álbum.`:"Listo: ese código no tenía títulos nuevos para este álbum.");window.track&&window.track("recupero-respaldo")});
+document.getElementById("bclose").addEventListener("click",()=>bm.classList.remove("on"));
+bm.addEventListener("click",e=>{if(e.target===bm)bm.classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape")bm.classList.remove("on")});}
 document.getElementById("reset").addEventListener("click",()=>document.getElementById("ask").classList.add("on"));
 document.getElementById("no").addEventListener("click",()=>document.getElementById("ask").classList.remove("on"));
 document.getElementById("yes").addEventListener("click",()=>{seen={};wis={};logros={};saveL();save();document.getElementById("ask").classList.remove("on");render();drawAlbum();drawWI()});
+document.getElementById("rbanner").addEventListener("click",e=>{if(!e.target.closest("#rgo"))return;mode="ruta";try{localStorage.setItem("mm-mode",mode)}catch(x){}render();document.getElementById("mode").scrollIntoView({behavior:"smooth",block:"start"});window.track&&window.track("abrio-ruta")});
 mEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;try{localStorage.setItem("mm-mode",mode)}catch(x){}render()});
 fEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;try{localStorage.setItem("mm-filt",filt)}catch(x){}render()});
 checkLanes();render();drawAlbum();

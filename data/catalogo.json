@@ -5,7 +5,9 @@
     "tipo": "P = Película, S = Serie, E = Especial, A = Animada, C = Cortos",
     "estreno": "AAAA-MM-DD (o AAAA-MM si aún no hay día). Lo que tenga fecha futura aparece como Próximo y se desbloquea solo el día del estreno.",
     "orden": "Dentro de cada línea, los títulos se muestran en el orden de este archivo (orden de la historia).",
-    "estadisticas": "Escribe aquí solo el código de tu cuenta de GoatCounter (ej: si tu panel es mapa-multiverso.goatcounter.com, pon mapa-multiverso). Vacío = sin estadísticas."
+    "estadisticas": "Escribe aquí solo el código de tu cuenta de GoatCounter (ej: si tu panel es mapa-multiverso.goatcounter.com, pon mapa-multiverso). Vacío = sin estadísticas.",
+    "id": "Número único y permanente de cada título. Un título nuevo lleva el número más alto + 1. Nunca cambies ni reutilices un número: el código de respaldo depende de él.",
+    "rutas": "Listas guiadas. Cada título se referencia por su id; 'min' es la duración en minutos ('aprox': true si es estimada)."
   },
   "apoyo": {
     "texto": "",
@@ -60,6 +62,7 @@
   ],
   "titulos": [
     {
+      "id": 1,
       "linea": "a",
       "titulo": "Eyes of Wakanda",
       "cuando": "1260 a.C. – 1990s",
@@ -69,6 +72,7 @@
       "conexion": "Agentes de Wakanda a lo largo de la historia"
     },
     {
+      "id": 2,
       "linea": "a",
       "titulo": "Capitán América: El primer vengador",
       "cuando": "1942–1945",
@@ -77,6 +81,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 3,
       "linea": "a",
       "titulo": "Capitana Marvel",
       "cuando": "1995",
@@ -85,6 +90,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 4,
       "linea": "a",
       "titulo": "Iron Man",
       "cuando": "2008",
@@ -94,6 +100,7 @@
       "conexion": "Inicio del UCM"
     },
     {
+      "id": 5,
       "linea": "a",
       "titulo": "Iron Man 2",
       "cuando": "2010",
@@ -102,6 +109,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 6,
       "linea": "a",
       "titulo": "El increíble Hulk",
       "cuando": "2010–2011",
@@ -110,6 +118,7 @@
       "plataforma": "Cine (Universal)"
     },
     {
+      "id": 7,
       "linea": "a",
       "titulo": "Thor",
       "cuando": "2010–2011",
@@ -118,6 +127,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 8,
       "linea": "a",
       "titulo": "Los Vengadores",
       "cuando": "2012",
@@ -127,6 +137,7 @@
       "conexion": "Coulson muere aquí y revive en Agents of S.H.I.E.L.D."
     },
     {
+      "id": 9,
       "linea": "a",
       "titulo": "Iron Man 3",
       "cuando": "Navidad 2012",
@@ -135,6 +146,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 10,
       "linea": "a",
       "titulo": "Thor: Un mundo oscuro",
       "cuando": "2013",
@@ -144,6 +156,7 @@
       "conexion": "Cruce con Agents of S.H.I.E.L.D. (episodio 1x08)"
     },
     {
+      "id": 11,
       "linea": "a",
       "titulo": "Capitán América: El soldado del invierno",
       "cuando": "2014",
@@ -153,6 +166,7 @@
       "conexion": "La caída de S.H.I.E.L.D. da vuelta Agents of S.H.I.E.L.D."
     },
     {
+      "id": 12,
       "linea": "a",
       "titulo": "Guardianes de la Galaxia",
       "cuando": "2014",
@@ -161,6 +175,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 13,
       "linea": "a",
       "titulo": "Guardianes de la Galaxia Vol. 2",
       "cuando": "2014",
@@ -169,6 +184,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 14,
       "linea": "a",
       "titulo": "Yo soy Groot (T1–T2)",
       "cuando": "≈2014–2017",
@@ -177,6 +193,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 15,
       "linea": "a",
       "titulo": "Daredevil (T1–T3) · Netflix",
       "cuando": "Orden oficial Disney+",
@@ -186,6 +203,7 @@
       "conexion": "Nueva York tras la batalla de Los Vengadores; debuta el Punisher (T2); la historia sigue en Born Again"
     },
     {
+      "id": 16,
       "linea": "a",
       "titulo": "Jessica Jones (T1–T3) · Netflix",
       "cuando": "Orden oficial Disney+",
@@ -195,6 +213,7 @@
       "conexion": "Vuelve en Daredevil: Born Again T2"
     },
     {
+      "id": 17,
       "linea": "a",
       "titulo": "Avengers: Era de Ultrón",
       "cuando": "2015",
@@ -203,6 +222,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 18,
       "linea": "a",
       "titulo": "Ant-Man",
       "cuando": "2015",
@@ -211,6 +231,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 19,
       "linea": "a",
       "titulo": "Luke Cage (T1–T2) · Netflix",
       "cuando": "Orden oficial Disney+",
@@ -219,6 +240,7 @@
       "plataforma": "Netflix → Disney+"
     },
     {
+      "id": 20,
       "linea": "a",
       "titulo": "Iron Fist (T1–T2) · Netflix",
       "cuando": "Orden oficial Disney+",
@@ -227,6 +249,7 @@
       "plataforma": "Netflix → Disney+"
     },
     {
+      "id": 21,
       "linea": "a",
       "titulo": "The Defenders · Netflix",
       "cuando": "Orden oficial Disney+",
@@ -236,6 +259,7 @@
       "conexion": "Daredevil, Jessica Jones, Luke Cage e Iron Fist se unen"
     },
     {
+      "id": 22,
       "linea": "a",
       "titulo": "Capitán América: Civil War",
       "cuando": "2016",
@@ -245,6 +269,7 @@
       "conexion": "Debut de Spider-Man por el acuerdo Sony–Marvel"
     },
     {
+      "id": 23,
       "linea": "a",
       "titulo": "Black Widow",
       "cuando": "2016",
@@ -253,6 +278,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 24,
       "linea": "a",
       "titulo": "Black Panther",
       "cuando": "2016",
@@ -261,6 +287,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 25,
       "linea": "a",
       "titulo": "Spider-Man: De regreso a casa",
       "cuando": "2016",
@@ -269,6 +296,7 @@
       "plataforma": "Cine (Sony / Marvel)"
     },
     {
+      "id": 26,
       "linea": "a",
       "titulo": "The Punisher (T1–T2) · Netflix",
       "cuando": "Orden oficial Disney+",
@@ -278,6 +306,7 @@
       "conexion": "Frank Castle vuelve en Born Again, One Last Kill y Un nuevo día"
     },
     {
+      "id": 27,
       "linea": "a",
       "titulo": "Doctor Strange",
       "cuando": "2016–2017",
@@ -286,6 +315,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 28,
       "linea": "a",
       "titulo": "Thor: Ragnarok",
       "cuando": "2017",
@@ -294,6 +324,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 29,
       "linea": "a",
       "titulo": "Ant-Man y la Avispa",
       "cuando": "2018",
@@ -302,6 +333,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 30,
       "linea": "a",
       "titulo": "Avengers: Infinity War",
       "cuando": "2018",
@@ -310,6 +342,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 31,
       "linea": "a",
       "titulo": "Avengers: Endgame",
       "cuando": "2018–2023",
@@ -319,6 +352,7 @@
       "conexion": "El Loki de 2012 escapa con el Teseracto; en 1970 aparece el Jarvis de la serie Agent Carter"
     },
     {
+      "id": 32,
       "linea": "a",
       "titulo": "Loki (T1)",
       "cuando": "Fuera del tiempo (AVT)",
@@ -328,6 +362,7 @@
       "conexion": "Sylvie mata a Aquel que Permanece y se abre el multiverso"
     },
     {
+      "id": 33,
       "linea": "a",
       "titulo": "WandaVision",
       "cuando": "≈2023",
@@ -337,6 +372,7 @@
       "conexion": "Nace la Visión Blanca, que sigue en VisionQuest"
     },
     {
+      "id": 34,
       "linea": "a",
       "titulo": "Falcon y el Soldado del Invierno",
       "cuando": "≈2024",
@@ -345,6 +381,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 35,
       "linea": "a",
       "titulo": "Shang-Chi",
       "cuando": "≈2024",
@@ -353,6 +390,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 36,
       "linea": "a",
       "titulo": "Eternals",
       "cuando": "≈2024",
@@ -361,6 +399,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 37,
       "linea": "a",
       "titulo": "Spider-Man: Lejos de casa",
       "cuando": "2024",
@@ -370,6 +409,7 @@
       "conexion": "J.K. Simmons vuelve como el J. Jonah Jameson de Raimi"
     },
     {
+      "id": 38,
       "linea": "a",
       "titulo": "Spider-Man: Sin camino a casa",
       "cuando": "2024",
@@ -379,6 +419,7 @@
       "conexion": "Tobey Maguire, Andrew Garfield y sus villanos; Matt Murdock de Netflix"
     },
     {
+      "id": 39,
       "linea": "a",
       "titulo": "Hawkeye",
       "cuando": "Navidad 2024",
@@ -388,6 +429,7 @@
       "conexion": "Vuelve Kingpin (Vincent D'Onofrio) de Netflix"
     },
     {
+      "id": 40,
       "linea": "a",
       "titulo": "Doctor Strange en el multiverso de la locura",
       "cuando": "≈2025",
@@ -397,6 +439,7 @@
       "conexion": "Tierra-838: Profesor X (Patrick Stewart), Black Bolt de Inhumans y Capitana Carter de What If…?"
     },
     {
+      "id": 41,
       "linea": "a",
       "titulo": "Moon Knight",
       "cuando": "≈2025",
@@ -405,6 +448,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 42,
       "linea": "a",
       "titulo": "Ms. Marvel",
       "cuando": "≈2025",
@@ -414,6 +458,7 @@
       "conexion": "Kamala es mutante: suena el tema de X-Men '97"
     },
     {
+      "id": 43,
       "linea": "a",
       "titulo": "Thor: Amor y trueno",
       "cuando": "≈2025",
@@ -422,6 +467,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 44,
       "linea": "a",
       "titulo": "She-Hulk",
       "cuando": "≈2025",
@@ -431,6 +477,7 @@
       "conexion": "Aparece el Daredevil de Charlie Cox"
     },
     {
+      "id": 45,
       "linea": "a",
       "titulo": "Black Panther: Wakanda por siempre",
       "cuando": "≈2025",
@@ -439,6 +486,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 46,
       "linea": "a",
       "titulo": "Werewolf by Night",
       "cuando": "—",
@@ -447,6 +495,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 47,
       "linea": "a",
       "titulo": "Guardianes de la Galaxia: Especial navideño",
       "cuando": "Navidad ≈2025",
@@ -455,6 +504,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 48,
       "linea": "a",
       "titulo": "Echo",
       "cuando": "≈2025",
@@ -464,6 +514,7 @@
       "conexion": "Kingpin y Daredevil otra vez"
     },
     {
+      "id": 49,
       "linea": "a",
       "titulo": "Guardianes de la Galaxia Vol. 3",
       "cuando": "≈2026",
@@ -472,6 +523,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 50,
       "linea": "a",
       "titulo": "The Marvels",
       "cuando": "≈2026",
@@ -481,6 +533,7 @@
       "conexion": "Monica aparece en un universo con la Bestia de Kelsey Grammer (Fox)"
     },
     {
+      "id": 51,
       "linea": "a",
       "titulo": "Secret Invasion",
       "cuando": "≈2026",
@@ -489,6 +542,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 52,
       "linea": "a",
       "titulo": "Ant-Man y la Avispa: Quantumanía",
       "cuando": "≈2026",
@@ -498,6 +552,7 @@
       "conexion": "Kang, luego reemplazado por Doom como gran villano"
     },
     {
+      "id": 53,
       "linea": "a",
       "titulo": "Loki (T2)",
       "cuando": "Fuera del tiempo",
@@ -507,6 +562,7 @@
       "conexion": "Loki pasa a sostener el árbol del multiverso"
     },
     {
+      "id": 54,
       "linea": "a",
       "titulo": "Agatha All Along",
       "cuando": "≈2026–2027",
@@ -515,6 +571,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 55,
       "linea": "a",
       "titulo": "Daredevil: Born Again (T1)",
       "cuando": "≈2026",
@@ -524,6 +581,7 @@
       "conexion": "Continúa directo la historia de Netflix"
     },
     {
+      "id": 56,
       "linea": "a",
       "titulo": "Capitán América: Un nuevo mundo",
       "cuando": "≈2027",
@@ -532,6 +590,7 @@
       "plataforma": "Cine"
     },
     {
+      "id": 57,
       "linea": "a",
       "titulo": "Thunderbolts*",
       "cuando": "≈2027",
@@ -541,6 +600,7 @@
       "conexion": "Llega a la 616 la nave de los 4 Fantásticos de la Tierra-828"
     },
     {
+      "id": 58,
       "linea": "a",
       "titulo": "Ironheart",
       "cuando": "≈2027",
@@ -550,6 +610,7 @@
       "conexion": "Debut de Mephisto"
     },
     {
+      "id": 59,
       "linea": "a",
       "titulo": "Wonder Man",
       "cuando": "≈2027",
@@ -558,6 +619,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 60,
       "linea": "a",
       "titulo": "Daredevil: Born Again (T2)",
       "cuando": "≈2027",
@@ -567,6 +629,7 @@
       "conexion": "Vuelve Jessica Jones (Krysten Ritter)"
     },
     {
+      "id": 61,
       "linea": "a",
       "titulo": "The Punisher: One Last Kill",
       "cuando": "≈2027",
@@ -576,6 +639,7 @@
       "conexion": "Puente hacia Spider-Man: Un nuevo día"
     },
     {
+      "id": 62,
       "linea": "a",
       "titulo": "Spider-Man: Un nuevo día",
       "cuando": "≈2027",
@@ -585,6 +649,7 @@
       "conexion": "Hulk y Punisher; Sadie Sink debuta como Jean Grey"
     },
     {
+      "id": 63,
       "linea": "a",
       "titulo": "VisionQuest",
       "cuando": "≈2027",
@@ -594,6 +659,7 @@
       "conexion": "Cierra la trilogía WandaVision – Agatha"
     },
     {
+      "id": 64,
       "linea": "a",
       "titulo": "Avengers: Doomsday",
       "cuando": "—",
@@ -603,6 +669,7 @@
       "conexion": "Se juntan Vengadores, 4 Fantásticos y X-Men de Fox contra Doom"
     },
     {
+      "id": 65,
       "linea": "a",
       "titulo": "Daredevil: Born Again (T3)",
       "cuando": "—",
@@ -611,6 +678,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 66,
       "linea": "a",
       "titulo": "Avengers: Secret Wars",
       "cuando": "—",
@@ -620,6 +688,7 @@
       "conexion": "Final de la Saga del Multiverso"
     },
     {
+      "id": 67,
       "linea": "b",
       "titulo": "Marvel One-Shots (5 cortos)",
       "cuando": "1946–2012",
@@ -629,6 +698,7 @@
       "conexion": "Incluyen los cortos Agent Carter y All Hail the King"
     },
     {
+      "id": 68,
       "linea": "b",
       "titulo": "Agent Carter (T1–T2)",
       "cuando": "1946–1947",
@@ -638,6 +708,7 @@
       "conexion": "Peggy, Howard Stark y Jarvis después de la guerra; James D'Arcy vuelve como Jarvis en Avengers: Endgame (1970)"
     },
     {
+      "id": 69,
       "linea": "b",
       "titulo": "Agents of S.H.I.E.L.D. (T1)",
       "cuando": "2013–2014",
@@ -647,6 +718,7 @@
       "conexion": "Coulson revive; cruces con Thor 2 y El soldado del invierno"
     },
     {
+      "id": 70,
       "linea": "b",
       "titulo": "Agents of S.H.I.E.L.D. (T2)",
       "cuando": "2014–2015",
@@ -656,6 +728,7 @@
       "conexion": "Ligada a Era de Ultrón; introduce a los Inhumanos"
     },
     {
+      "id": 71,
       "linea": "b",
       "titulo": "Agents of S.H.I.E.L.D. (T3)",
       "cuando": "2015–2016",
@@ -665,6 +738,7 @@
       "conexion": "Acuerdos de Sokovia de Civil War"
     },
     {
+      "id": 72,
       "linea": "b",
       "titulo": "Agents of S.H.I.E.L.D. (T4)",
       "cuando": "2016–2017",
@@ -674,6 +748,7 @@
       "conexion": "Ghost Rider (Gabriel Luna)"
     },
     {
+      "id": 73,
       "linea": "b",
       "titulo": "Agents of S.H.I.E.L.D.: Slingshot",
       "cuando": "2016",
@@ -682,6 +757,7 @@
       "plataforma": "Web"
     },
     {
+      "id": 74,
       "linea": "b",
       "titulo": "Inhumans",
       "cuando": "≈2017",
@@ -691,6 +767,7 @@
       "conexion": "Su Black Bolt (Anson Mount) reaparece en la Tierra-838"
     },
     {
+      "id": 75,
       "linea": "b",
       "titulo": "Runaways (T1–T3)",
       "cuando": "≈2017–2019",
@@ -700,6 +777,7 @@
       "conexion": "Cruce con Cloak & Dagger en la T3"
     },
     {
+      "id": 76,
       "linea": "b",
       "titulo": "Agents of S.H.I.E.L.D. (T5)",
       "cuando": "2018 y futuro",
@@ -709,6 +787,7 @@
       "conexion": "Coincide con Infinity War"
     },
     {
+      "id": 77,
       "linea": "b",
       "titulo": "Cloak & Dagger (T1–T2)",
       "cuando": "≈2018–2019",
@@ -717,6 +796,7 @@
       "plataforma": "Freeform"
     },
     {
+      "id": 78,
       "linea": "b",
       "titulo": "Agents of S.H.I.E.L.D. (T6)",
       "cuando": "≈2019",
@@ -726,6 +806,7 @@
       "conexion": "Ignora el chasquido: se separa de la línea del cine"
     },
     {
+      "id": 79,
       "linea": "b",
       "titulo": "Agents of S.H.I.E.L.D. (T7)",
       "cuando": "1931–1983 → rama propia",
@@ -735,6 +816,7 @@
       "conexion": "Los viajes en el tiempo crean una línea alterna"
     },
     {
+      "id": 80,
       "linea": "b",
       "titulo": "Helstrom",
       "cuando": "≈2020",
@@ -744,6 +826,7 @@
       "conexion": "Casi sin conexión; último proyecto de Marvel Television"
     },
     {
+      "id": 81,
       "linea": "o",
       "titulo": "Los 4 Fantásticos: Primeros pasos",
       "cuando": "Tierra-828 · retro 1960s",
@@ -753,6 +836,7 @@
       "conexion": "Galactus y Silver Surfer; Doom en la escena post-créditos"
     },
     {
+      "id": 82,
       "linea": "o",
       "titulo": "What If…? (T1)",
       "cuando": "Multiverso",
@@ -762,6 +846,7 @@
       "conexion": "La Capitana Carter aparece en carne y hueso en la Tierra-838. Se completa marcando sus episodios en el bonus"
     },
     {
+      "id": 83,
       "linea": "o",
       "titulo": "What If…? (T2)",
       "cuando": "Multiverso",
@@ -771,6 +856,7 @@
       "conexion": "Debuta Kahhori; cada episodio que marques suma"
     },
     {
+      "id": 84,
       "linea": "o",
       "titulo": "What If…? (T3)",
       "cuando": "Multiverso",
@@ -780,6 +866,7 @@
       "conexion": "Temporada final"
     },
     {
+      "id": 85,
       "linea": "o",
       "titulo": "Marvel Zombies",
       "cuando": "Universo zombi de What If…?",
@@ -788,6 +875,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 86,
       "linea": "o",
       "titulo": "X-Men: La serie animada (T1–T5)",
       "cuando": "Universo animado propio · 1992–1997",
@@ -797,6 +885,7 @@
       "conexion": "La serie original de 76 episodios; X-Men '97 parte justo donde terminó"
     },
     {
+      "id": 87,
       "linea": "o",
       "titulo": "X-Men '97 (T1)",
       "cuando": "Universo animado propio",
@@ -806,6 +895,7 @@
       "conexion": "Continuación directa de la serie animada de 1992–1997"
     },
     {
+      "id": 88,
       "linea": "o",
       "titulo": "X-Men '97 (T2)",
       "cuando": "Universo animado propio",
@@ -814,6 +904,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 89,
       "linea": "o",
       "titulo": "Your Friendly Neighborhood Spider-Man (T1)",
       "cuando": "Universo alterno",
@@ -822,6 +913,7 @@
       "plataforma": "Disney+"
     },
     {
+      "id": 90,
       "linea": "o",
       "titulo": "Your Friendly Neighborhood Spider-Man (T2)",
       "cuando": "Universo alterno",
@@ -831,6 +923,7 @@
       "conexion": "Con Venom, Gwen Stacy y Daredevil"
     },
     {
+      "id": 91,
       "linea": "f",
       "titulo": "Blade",
       "cuando": "Pre-UCM",
@@ -839,6 +932,7 @@
       "plataforma": "New Line"
     },
     {
+      "id": 92,
       "linea": "f",
       "titulo": "Blade II",
       "cuando": "Pre-UCM",
@@ -847,6 +941,7 @@
       "plataforma": "New Line"
     },
     {
+      "id": 93,
       "linea": "f",
       "titulo": "Blade: Trinity",
       "cuando": "Pre-UCM",
@@ -856,6 +951,7 @@
       "conexion": "Wesley Snipes vuelve como Blade en Deadpool & Wolverine"
     },
     {
+      "id": 94,
       "linea": "f",
       "titulo": "Daredevil",
       "cuando": "Pre-UCM",
@@ -864,6 +960,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 95,
       "linea": "f",
       "titulo": "Elektra",
       "cuando": "Pre-UCM",
@@ -873,6 +970,7 @@
       "conexion": "Jennifer Garner vuelve en Deadpool & Wolverine"
     },
     {
+      "id": 96,
       "linea": "f",
       "titulo": "Los 4 Fantásticos",
       "cuando": "Pre-UCM",
@@ -881,6 +979,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 97,
       "linea": "f",
       "titulo": "Los 4 Fantásticos y Silver Surfer",
       "cuando": "Pre-UCM",
@@ -890,6 +989,7 @@
       "conexion": "Chris Evans vuelve como Johnny Storm en el Vacío"
     },
     {
+      "id": 98,
       "linea": "f",
       "titulo": "X-Men: Primera generación",
       "cuando": "1962",
@@ -898,6 +998,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 99,
       "linea": "f",
       "titulo": "X-Men Orígenes: Wolverine",
       "cuando": "1845–1979",
@@ -906,6 +1007,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 100,
       "linea": "f",
       "titulo": "X-Men: Días del futuro pasado",
       "cuando": "1973 / 2023",
@@ -915,6 +1017,7 @@
       "conexion": "Reinicia la línea temporal de los X-Men"
     },
     {
+      "id": 101,
       "linea": "f",
       "titulo": "X-Men: Apocalipsis",
       "cuando": "1983",
@@ -923,6 +1026,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 102,
       "linea": "f",
       "titulo": "X-Men: Dark Phoenix",
       "cuando": "1992",
@@ -931,6 +1035,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 103,
       "linea": "f",
       "titulo": "X-Men",
       "cuando": "2000",
@@ -940,6 +1045,7 @@
       "conexion": "Su Profesor X, Magneto, Cíclope y Mística vuelven en Doomsday"
     },
     {
+      "id": 104,
       "linea": "f",
       "titulo": "X-Men 2",
       "cuando": "2003",
@@ -948,6 +1054,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 105,
       "linea": "f",
       "titulo": "X-Men: La batalla final",
       "cuando": "2006",
@@ -956,6 +1063,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 106,
       "linea": "f",
       "titulo": "Wolverine: Inmortal",
       "cuando": "2013",
@@ -964,6 +1072,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 107,
       "linea": "f",
       "titulo": "Los nuevos mutantes",
       "cuando": "≈2020",
@@ -972,6 +1081,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 108,
       "linea": "f",
       "titulo": "Deadpool",
       "cuando": "2016",
@@ -980,6 +1090,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 109,
       "linea": "f",
       "titulo": "Deadpool 2",
       "cuando": "2018",
@@ -988,6 +1099,7 @@
       "plataforma": "Fox"
     },
     {
+      "id": 110,
       "linea": "f",
       "titulo": "Logan",
       "cuando": "2029",
@@ -997,6 +1109,7 @@
       "conexion": "X-23 (Dafne Keen) vuelve en Deadpool & Wolverine"
     },
     {
+      "id": 111,
       "linea": "f",
       "titulo": "Deadpool & Wolverine",
       "cuando": "2024 · Tierra-10005",
@@ -1006,6 +1119,7 @@
       "conexion": "La AVT y el Vacío; cameos de Blade, Elektra, Gambit y Johnny Storm. Ya es UCM oficial"
     },
     {
+      "id": 112,
       "linea": "s",
       "titulo": "Spider-Man",
       "cuando": "Raimi",
@@ -1014,6 +1128,7 @@
       "plataforma": "Sony"
     },
     {
+      "id": 113,
       "linea": "s",
       "titulo": "Spider-Man 2",
       "cuando": "Raimi",
@@ -1022,6 +1137,7 @@
       "plataforma": "Sony"
     },
     {
+      "id": 114,
       "linea": "s",
       "titulo": "Spider-Man 3",
       "cuando": "Raimi",
@@ -1031,6 +1147,7 @@
       "conexion": "Tobey y sus villanos vuelven en Sin camino a casa"
     },
     {
+      "id": 115,
       "linea": "s",
       "titulo": "El sorprendente Hombre Araña",
       "cuando": "Amazing",
@@ -1039,6 +1156,7 @@
       "plataforma": "Sony"
     },
     {
+      "id": 116,
       "linea": "s",
       "titulo": "El sorprendente Hombre Araña 2",
       "cuando": "Amazing",
@@ -1048,6 +1166,7 @@
       "conexion": "Andrew Garfield, Electro y el Lagarto vuelven en Sin camino a casa"
     },
     {
+      "id": 117,
       "linea": "s",
       "titulo": "Madame Web",
       "cuando": "SSU · 1973 / 2003",
@@ -1056,6 +1175,7 @@
       "plataforma": "Sony"
     },
     {
+      "id": 118,
       "linea": "s",
       "titulo": "Kraven el cazador",
       "cuando": "SSU",
@@ -1064,6 +1184,7 @@
       "plataforma": "Sony"
     },
     {
+      "id": 119,
       "linea": "s",
       "titulo": "Venom",
       "cuando": "SSU",
@@ -1072,6 +1193,7 @@
       "plataforma": "Sony"
     },
     {
+      "id": 120,
       "linea": "s",
       "titulo": "Venom: Carnage liberado",
       "cuando": "SSU",
@@ -1081,6 +1203,7 @@
       "conexion": "Eddie es arrastrado a la 616 por el hechizo de Strange"
     },
     {
+      "id": 121,
       "linea": "s",
       "titulo": "Morbius",
       "cuando": "SSU",
@@ -1090,6 +1213,7 @@
       "conexion": "El Buitre (Michael Keaton) cae al SSU por el mismo hechizo"
     },
     {
+      "id": 122,
       "linea": "s",
       "titulo": "Venom: El último baile",
       "cuando": "SSU",
@@ -1099,6 +1223,7 @@
       "conexion": "Cierra la trilogía y recuerda su paso por la 616"
     },
     {
+      "id": 123,
       "linea": "s",
       "titulo": "Spider-Man: Un nuevo universo",
       "cuando": "Spider-Verse",
@@ -1107,6 +1232,7 @@
       "plataforma": "Sony Animation"
     },
     {
+      "id": 124,
       "linea": "s",
       "titulo": "Spider-Man: A través del Spider-Verso",
       "cuando": "Spider-Verse",
@@ -1116,12 +1242,106 @@
       "conexion": "Muestra en live-action al Merodeador de Donald Glover y guiños a la 616"
     },
     {
+      "id": 125,
       "linea": "s",
       "titulo": "Spider-Man: Beyond the Spider-Verse",
       "cuando": "Spider-Verse",
       "estreno": "2027-06",
       "tipo": "A",
       "plataforma": "Sony Animation"
+    }
+  ],
+  "rutas": [
+    {
+      "id": "doomsday",
+      "nombre": "Ruta Doomsday",
+      "meta": "2026-12-18",
+      "meta_titulo": "Avengers: Doomsday",
+      "fuente": "Basada en la lista oficial de Disney+ para prepararse antes de Avengers: Doomsday: 14 películas y Loki (aquí con sus 2 temporadas por separado).",
+      "titulos": [
+        {
+          "id": 103,
+          "min": 104,
+          "por_que": "Vuelven Patrick Stewart (Profesor X), Ian McKellen (Magneto), James Marsden (Cíclope), Rebecca Romijn (Mística) y Alan Cumming (Rondador Nocturno)."
+        },
+        {
+          "id": 104,
+          "min": 133,
+          "por_que": "Continúa la historia de esos mismos X-Men; aquí debuta Rondador Nocturno."
+        },
+        {
+          "id": 2,
+          "min": 124,
+          "por_que": "El origen de Steve Rogers: Chris Evans vuelve como Steve en Doomsday."
+        },
+        {
+          "id": 8,
+          "min": 143,
+          "por_que": "Se forma el equipo original."
+        },
+        {
+          "id": 30,
+          "min": 149,
+          "por_que": "La primera mitad de la saga de Thanos."
+        },
+        {
+          "id": 31,
+          "min": 181,
+          "por_que": "El cierre de Thanos y el viaje en el tiempo que abre la rama de Loki."
+        },
+        {
+          "id": 32,
+          "min": 293,
+          "por_que": "Tom Hiddleston vuelve; aquí se rompe la Línea Sagrada y nace el multiverso.",
+          "aprox": true
+        },
+        {
+          "id": 53,
+          "min": 310,
+          "por_que": "Loki termina sosteniendo el árbol del multiverso.",
+          "aprox": true
+        },
+        {
+          "id": 35,
+          "min": 132,
+          "por_que": "Simu Liu vuelve como Shang-Chi."
+        },
+        {
+          "id": 38,
+          "min": 148,
+          "por_que": "Muestra cómo se agrieta el multiverso con los Spider-Man de otros universos."
+        },
+        {
+          "id": 45,
+          "min": 161,
+          "por_que": "Vuelven Shuri (Letitia Wright), Namor (Tenoch Huerta) y M'Baku (Winston Duke)."
+        },
+        {
+          "id": 40,
+          "min": 126,
+          "por_que": "Las incursiones entre universos y el Profesor X de Patrick Stewart en la Tierra-838."
+        },
+        {
+          "id": 56,
+          "min": 118,
+          "por_que": "Sam Wilson ya es el Capitán América; vuelven Anthony Mackie y Danny Ramirez."
+        },
+        {
+          "id": 111,
+          "min": 128,
+          "por_que": "La AVT y el universo de Fox; Channing Tatum vuelve como Gambit."
+        },
+        {
+          "id": 57,
+          "min": 127,
+          "por_que": "Los Nuevos Vengadores: Florence Pugh, David Harbour, Sebastian Stan y Sentry."
+        },
+        {
+          "id": 81,
+          "min": 115,
+          "por_que": "Los 4 Fantásticos de la Tierra-828 y la primera señal de Doom."
+        }
+      ]
     }
   ],
   "estaciones": [
