@@ -144,6 +144,26 @@ footer{color:var(--soft);font-size:14px}
 .sheet .close{width:100%;min-height:48px;border-radius:24px;border:0;background:var(--ink);color:var(--bg);font:700 16px Barlow,sans-serif;cursor:pointer}
 .sheet .warn{background:color-mix(in srgb,var(--red) 14%,var(--card));border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}
 @media(prefers-reduced-motion:no-preference){.modal.on .sheet{animation:up .25s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.hbtns .inst{margin-top:0}
+.shapp{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:24px;border:2px solid #fff;background:transparent;color:#fff;font:700 16px Barlow,sans-serif;cursor:pointer}
+.shapp svg,.share svg{width:20px;height:20px;flex:none}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.share{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--red);color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer}
+.share:focus-visible,.shapp:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.prev{width:100%;border-radius:14px;display:block;margin:0 0 12px;aspect-ratio:4/5;background:var(--card)}
+.sheet label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.sheet input[type=text]{width:100%;min-height:46px;font:16px Barlow,sans-serif;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 12px}
+.brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 10px}
+.brow button{min-height:48px;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}
+.brow button.main{background:var(--red);border-color:var(--red);color:#fff}
+.vres{display:grid;gap:8px;margin:0 0 14px}
+.vres .big{font:800 56px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.vres .rk{font:800 24px/1.1 "Barlow Condensed",sans-serif}
+.vbar{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px}
+.vbar span:nth-child(2){height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.vbar i{display:block;height:100%}
+.vme{color:var(--soft);font-size:15px;margin:0 0 12px}
+.msg{min-height:20px;color:var(--soft);font-size:14px;margin:0 0 8px;text-align:center}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font:600 16px Barlow,sans-serif;z-index:9;max-width:min(92vw,460px);text-align:center;transition:transform .35s}
 .toast.on{transform:translateX(-50%) translateY(0)}
 .ask{grid-column:1/-1;font-size:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
@@ -158,7 +178,7 @@ footer{color:var(--soft);font-size:14px}
 <body>
 <header class="band"><div class="wrap">
 <h1>Mapa del Multiverso Marvel: 5 líneas que terminan en Doomsday</h1>
-<button class="inst" id="inst" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar la app en mi celular</button>
+<div class="hbtns"><button class="inst" id="inst" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar la app en mi celular</button><button class="shapp" id="shapp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir la app</button></div>
 <details class="fold hd" data-f="intro" open><summary>Cómo leer este mapa</summary><p>Todo lo que el UCM considera parte de su historia, sea de Marvel Studios, Netflix, ABC, Sony o Fox. Cada línea es un universo o un bloque de producción; cada estación numerada es un punto donde se conectan. <span id="upd"></span></p>
 <div class="legend" id="legend"></div></details>
 </div></header>
@@ -175,7 +195,7 @@ footer{color:var(--soft);font-size:14px}
 <div class="band" style="border-top:1px solid var(--line)"><div class="wrap">
 <h2>El listado completo</h2>
 <p class="lead">"Historia" ordena cada línea según cuándo ocurre dentro del universo (la línea principal sigue el orden oficial de Disney+; los años después de Endgame son aproximados). "Estreno" junta todo por fecha de salida.</p>
-<div class="album full" id="album"><button class="tog" id="tog" aria-expanded="true" aria-label="Minimizar panel de avance">▾</button><div class="mini"><b id="mrank"></b><span id="mpct"></span><div class="bar"><i id="mbar" style="width:0"></i></div></div><div class="medal" id="medal">0%</div><div><div class="rank" id="rank"></div><div class="next" id="nextr"></div></div><div class="count" id="count"></div><div class="bar"><i id="barfill" style="width:0"></i></div><div class="ranks" id="ranks"></div><button class="reset" id="reset">Reiniciar mi álbum</button><div class="ask" id="ask">¿Borrar todo lo marcado? <button id="yes">Sí, borrar</button><button id="no">Cancelar</button></div></div>
+<div class="album full" id="album"><button class="tog" id="tog" aria-expanded="true" aria-label="Minimizar panel de avance">▾</button><div class="mini"><b id="mrank"></b><span id="mpct"></span><div class="bar"><i id="mbar" style="width:0"></i></div></div><div class="medal" id="medal">0%</div><div><div class="rank" id="rank"></div><div class="next" id="nextr"></div></div><div class="count" id="count"></div><div class="bar"><i id="barfill" style="width:0"></i></div><div class="ranks" id="ranks"></div><div class="acts"><button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir mi avance</button><button class="reset" id="reset">Reiniciar mi álbum</button></div><div class="ask" id="ask">¿Borrar todo lo marcado? <button id="yes">Sí, borrar</button><button id="no">Cancelar</button></div></div>
 <p class="lead" style="margin-top:-4px">Toca el círculo de cada título para pegar su lámina. Tu avance queda guardado en este navegador y cuenta igual en cualquier orden.</p>
 <div class="controls" id="mode"></div>
 <div class="controls" id="filters"></div>
@@ -206,6 +226,8 @@ footer{color:var(--soft);font-size:14px}
 </div></details></div>
 
 <div class="modal" id="imodal" role="dialog" aria-modal="true" aria-labelledby="ititle"><div class="sheet"><h2 id="ititle">Instalar la app</h2><p class="sub">Queda con su ícono en tu pantalla y funciona sin internet. Es gratis y no ocupa casi espacio.</p><div id="ibody"></div><button class="close" id="iclose" type="button">Entendido</button></div></div>
+<div class="modal" id="smodal" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="sheet"><h2 id="stitle">Compartir mi avance</h2><p class="sub">Se comparte una imagen con tu porcentaje y un link. Quien lo abra ve tus resultados y puede crear su propio álbum.</p><img class="prev" id="sprev" alt="Vista previa de la imagen que se va a compartir"><label for="sname">Tu nombre (opcional)</label><input type="text" id="sname" maxlength="24" autocomplete="nickname" placeholder="Ej: Camilo"><div class="brow"><button class="main" id="sgo" type="button">Compartir</button><button id="scopy" type="button">Copiar link</button></div><p class="msg" id="smsg" role="status"></p><button class="close" id="sclose" type="button">Cerrar</button></div></div>
+<div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="sheet"><h2 id="vtitle">Resultados</h2><p class="sub" id="vsub"></p><div class="vres" id="vres"></div><p class="vme" id="vme"></p><div class="brow"><button class="main" id="vstart" type="button">Crear mi álbum</button><button id="vinst" type="button">Instalar la app</button></div><button class="close" id="vclose" type="button">Cerrar</button></div></div>
 <footer class="band"><div class="wrap"><p style="margin:0 0 8px">Proyecto de fans, sin afiliación con Marvel, Disney ni Sony. No usa imágenes oficiales; los nombres se mencionan solo para identificar cada título. Las visitas se cuentan de forma anónima, sin cookies.</p><p id="apoyo" style="margin:0 0 8px"></p>Los nombres de los universos (Tierra-616, 838, 828, 10005) son los que usan las mismas películas. Los años "dentro de la historia" de la Fase 4 en adelante son aproximados.</div></footer>
 
 <script>
@@ -343,6 +365,78 @@ document.getElementById("yes").addEventListener("click",()=>{seen={};wis={};save
 mEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;try{localStorage.setItem("mm-mode",mode)}catch(x){}render()});
 fEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;try{localStorage.setItem("mm-filt",filt)}catch(x){}render()});
 render();drawAlbum();
+
+{
+const $=id=>document.getElementById(id);
+const BASE=location.origin+location.pathname;
+const LC={a:"#e0182d",b:"#1e6fd9",o:"#0f9d9a",f:"#f07c00",s:"#8a4fd8"};
+const laneStats=()=>order.map(k=>{const r=D.filter(d=>d.k===k&&d.st!=="next");return [k,r.filter(isOn).length,r.length]});
+const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))));
+let nm="";try{nm=localStorage.getItem("mm-name")||""}catch(e){}
+const payload=()=>({n:nm.slice(0,24),p:pct(),l:laneStats(),w:WIall.filter(x=>wis[x]).length});
+const link=()=>BASE+"#v="+b64(payload());
+const texto=()=>{const p=pct();return `${nm?nm+" lleva":"Llevo"} ${p}% del Mapa del Multiverso Marvel (${rankOf(p)[1]}). ¿Cuánto llevas tú?`};
+const card=async()=>{
+ try{await document.fonts.ready}catch(e){}
+ const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+ const F=(w,z)=>`${w} ${z}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+ x.fillStyle="#121317";x.fillRect(0,0,1080,1350);
+ x.fillStyle="#c8101f";x.fillRect(0,0,1080,520);
+ x.save();x.beginPath();x.rect(0,0,1080,520);x.clip();x.strokeStyle="rgba(255,255,255,.08)";x.lineWidth=2;for(let a=0;a<90;a+=6){x.beginPath();x.moveTo(0,0);x.lineTo(1600*Math.cos(a*Math.PI/180),1600*Math.sin(a*Math.PI/180));x.stroke()}x.restore();
+ x.fillStyle="#fff";x.font=F(700,44);x.fillText(nm?"EL ÁLBUM DE "+nm.toUpperCase():"MI MAPA DEL MULTIVERSO",72,110);
+ const p=pct();x.font=F(800,230);x.fillText(p+"%",64,330);
+ x.font=F(800,62);x.fillText(rankOf(p)[1],72,430);
+ x.font=F(600,34);x.globalAlpha=.85;x.fillText(D.filter(d=>d.st!=="next").filter(isOn).length+" de "+D.filter(d=>d.st!=="next").length+" títulos vistos",72,482);x.globalAlpha=1;
+ let y=600;laneStats().forEach(([k,n,t])=>{x.fillStyle="#f2f2f0";x.font=F(700,40);x.fillText(L[k].s,72,y);x.font=F(700,36);x.textAlign="right";x.fillText(n+"/"+t,1008,y);x.textAlign="left";
+  x.fillStyle="#2a2c33";x.beginPath();x.roundRect(72,y+20,936,22,11);x.fill();x.fillStyle=LC[k]||"#e0182d";x.beginPath();x.roundRect(72,y+20,Math.max(22,936*n/t),22,11);x.fill();y+=104});
+ x.fillStyle="#a9abb3";x.font=F(600,34);x.fillText("What If…?: "+WIall.filter(z=>wis[z]).length+" de "+WIall.length+" episodios",72,y+6);
+ x.fillStyle="#f2f2f0";x.font=F(800,54);x.fillText("¿Cuánto llevas tú?",72,1240);
+ x.fillStyle="#e0182d";x.font=F(700,36);x.fillText(BASE.replace(/^https?:\/\//,"").replace(/\/$/,""),72,1296);
+ return c;
+};
+let blob=null;
+const refresh=async()=>{const c=await card();$("sprev").src=c.toDataURL("image/png");blob=await new Promise(r=>c.toBlob(r,"image/png"))};
+const openM=id=>{$(id).classList.add("on")};const closeM=id=>{$(id).classList.remove("on")};
+const msg=t=>{$("smsg").textContent=t};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+$("share").addEventListener("click",async()=>{$("sname").value=nm;msg("");openM("smodal");await refresh();window.track&&window.track("abrio-compartir")});
+let tm;$("sname").addEventListener("input",()=>{nm=$("sname").value.trim().slice(0,24);try{localStorage.setItem("mm-name",nm)}catch(e){}clearTimeout(tm);tm=setTimeout(refresh,250)});
+$("sgo").addEventListener("click",async()=>{
+ const url=link(),t=texto();
+ try{
+  const f=blob&&new File([blob],"mi-mapa-multiverso.png",{type:"image/png"});
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t+" "+url});window.track&&window.track("compartio-avance");return}
+  if(navigator.share){await navigator.share({title:"Mapa del Multiverso",text:t,url});window.track&&window.track("compartio-avance");return}
+ }catch(e){if(e&&e.name==="AbortError")return}
+ msg(await copy(t+" "+url)?"Copiado. Pégalo en WhatsApp o donde quieras.":"Mantén presionado el link para copiarlo: "+url);
+});
+$("scopy").addEventListener("click",async()=>{const url=link();msg(await copy(texto()+" "+url)?"Link copiado. Pégalo en WhatsApp o donde quieras.":"No se pudo copiar. Link: "+url)});
+$("sclose").addEventListener("click",()=>closeM("smodal"));
+$("shapp").addEventListener("click",async()=>{const t="Te comparto el Mapa del Multiverso Marvel: marca todo lo que has visto del UCM como un álbum y se instala como app.";
+ try{if(navigator.share){await navigator.share({title:"Mapa del Multiverso",text:t,url:BASE});window.track&&window.track("compartio-app");return}}catch(e){if(e&&e.name==="AbortError")return}
+ toast(await copy(t+" "+BASE)?"Link de la app copiado":"Link: "+BASE)});
+for(const id of ["smodal","vmodal"])$(id).addEventListener("click",e=>{if(e.target===$(id))closeM(id)});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeM("smodal");closeM("vmodal")}});
+const showShared=()=>{
+ const m=location.hash.match(/^#v=([A-Za-z0-9_-]{4,2000})$/);if(!m)return;
+ let v;try{v=unb64(m[1])}catch(e){return}
+ if(!v||typeof v!=="object")return;
+ const p=Math.max(0,Math.min(100,Math.round(+v.p||0))),name=typeof v.n==="string"?v.n.slice(0,24):"";
+ $("vtitle").textContent=name?"El álbum de "+name:"Resultados de un amigo";
+ $("vsub").textContent="Así va en el Mapa del Multiverso Marvel.";
+ const rows=(Array.isArray(v.l)?v.l:[]).filter(r=>Array.isArray(r)&&L[r[0]]).map(([k,n,t])=>{n=Math.max(0,+n||0);t=Math.max(1,+t||1);return `<div class="vbar"><span>${esc(L[k].s)}</span><span><i style="width:${Math.min(100,n/t*100)}%;background:${LC[k]}"></i></span><span>${n}/${t}</span></div>`}).join("");
+ $("vres").innerHTML=`<div class="big">${p}%</div><div class="rk">${esc(rankOf(p)[1])}</div>${rows}`;
+ const mine=pct();$("vme").textContent=Object.keys(seen).length||WIall.some(x=>wis[x])?`Tú llevas ${mine}%. ${mine>p?"¡Vas ganando!":mine===p?"Van empatados.":"Te falta para alcanzarlo."}`:"Tú todavía no empiezas tu álbum.";
+ const ib=$("inst");$("vinst").style.display=ib&&ib.classList.contains("on")?"":"none";
+ openM("vmodal");window.track&&window.track("abrio-link-compartido");
+};
+const clean=()=>{closeM("vmodal");try{history.replaceState(null,"",BASE)}catch(e){}};
+$("vclose").addEventListener("click",clean);
+$("vstart").addEventListener("click",()=>{clean();document.getElementById("album").scrollIntoView({behavior:"smooth",block:"start"})});
+$("vinst").addEventListener("click",()=>{clean();$("inst").click()});
+showShared();addEventListener("hashchange",showShared);
+}
 for(const f of document.querySelectorAll("details.fold")){try{const v=localStorage.getItem("mm-fold-"+f.dataset.f);if(v==="0")f.open=false}catch(e){}f.addEventListener("toggle",()=>{try{localStorage.setItem("mm-fold-"+f.dataset.f,f.open?"1":"0")}catch(e){}})}
 })().catch(e=>{document.getElementById("list").textContent="No se pudo cargar el catálogo. Revisa tu conexión y vuelve a abrir la página."});
 </script>

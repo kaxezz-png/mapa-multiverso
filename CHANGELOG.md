@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.3.0 · 2026-12-02
+- "Compartir mi avance": crea una imagen con tu porcentaje, título y avance por línea, más un link que muestra tus resultados a quien lo abra.
+- Quien abre un link compartido ve los resultados, se compara con su propio avance y puede crear su álbum o instalar la app.
+- Botón "Compartir la app" arriba, para mandar el link directo.
+
 ## 1.2.0 · 2026-12-02
 - Estadísticas anónimas opcionales con GoatCounter: visitas, toques al botón de instalar, instalaciones y aperturas como app.
 - El modo sin conexión ya no guarda peticiones de otros sitios.
