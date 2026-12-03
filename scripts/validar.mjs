@@ -29,10 +29,6 @@ const vistos = new Set();
   for (const k of e.lineas || []) if (!lineas.includes(k)) errores.push(`estaciones[${i}]: línea '${k}' no existe`);
 });
 
-(cat.whatif || []).forEach((w, i) => {
-  if (!Array.isArray(w.episodios) || !w.episodios.length) errores.push(`whatif[${i}]: sin episodios`);
-});
-
 if (cat.apoyo?.url && !cat.apoyo.url.startsWith("https://")) errores.push("apoyo.url debe empezar con https://");
 
 if (errores.length) {

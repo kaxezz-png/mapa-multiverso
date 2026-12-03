@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.5.0 · 2026-12-02
+- Se quita la lista de episodios de What If…?: cada temporada se marca como cualquier otro título. Quien ya tenía una temporada completa la conserva marcada.
+- Logros de línea: al completar una línea entera se gana su insignia (Guardián de la Línea Sagrada, Archivista de S.H.I.E.L.D., Explorador del Multiverso, Mutante honorario y Tejedor del Spider-Verso), con celebración propia.
+- Las insignias aparecen en la vitrina, junto al título de cada línea, en la tarjeta para compartir y en los resultados compartidos.
+
 ## 1.4.0 · 2026-12-02
 - Medallas propias para cada uno de los 8 rangos: bronce, plata, oro, energía y la máxima con anillo de seis colores animado.
 - El título del rango cambia de estilo según el nivel (plateado, dorado y arcoíris para el máximo).

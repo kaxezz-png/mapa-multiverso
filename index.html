@@ -240,20 +240,9 @@ footer{color:var(--soft);font-size:14px}
 </div>
 </div></details></div>
 
-<div class="band" id="whatif"><details class="fold" data-f="wi" open><summary>Bonus: What If…?, la guía rápida</summary><div class="wrap">
-
-<p class="lead">Una antología animada (2021–2024, 26 episodios) donde el Vigilante mira universos alternos. Cada episodio que marques suma a tu porcentaje: cada temporada vale lo mismo que un título del álbum. No es la Línea Sagrada, pero sí es oficial: tres de sus ideas saltaron a otros títulos.</p>
-<div class="todo" style="margin-bottom:18px">
-<section><h3>Capitana Carter</h3><p style="margin:0">Peggy toma el suero en vez de Steve. Hayley Atwell la interpreta en carne y hueso en la Tierra-838 de <i>Multiverso de la locura</i>. Es el hilo de las 3 temporadas.</p></section>
-<section><h3>Zombies</h3><p style="margin:0">El episodio 5 de la T1 crea el universo zombi que tuvo su propia serie: <i>Marvel Zombies</i> (2025).</p></section>
-<section><h3>Strange Supremo</h3><p style="margin:0">El Strange que destruye su universo por salvar a Christine; vuelve como aliado en los finales de T1 y T2.</p></section>
-</div>
-<p class="lead" id="wiprog"></p><div class="todo" id="wi"></div>
-<p class="lead" style="margin-top:14px">Títulos originales en inglés. Se puede ver suelta, pero los finales de cada temporada (T1 ep. 9, T2 ep. 9, T3 ep. 7–8) cierran los arcos de los Guardianes del Multiverso.</p>
-</div></details></div>
 
 <div class="modal" id="imodal" role="dialog" aria-modal="true" aria-labelledby="ititle"><div class="sheet"><h2 id="ititle">Instalar la app</h2><p class="sub">Queda con su ícono en tu pantalla y funciona sin internet. Es gratis y no ocupa casi espacio.</p><div id="ibody"></div><button class="close" id="iclose" type="button">Entendido</button></div></div>
-<div class="modal" id="mmodal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet"><h2 id="mtitle">Mis medallas</h2><p class="sub" id="msub"></p><div class="vgrid" id="vgrid"></div><button class="close" id="mclose" type="button">Cerrar</button></div></div>
+<div class="modal" id="mmodal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet"><h2 id="mtitle">Mis medallas</h2><p class="sub" id="msub"></p><div class="vgrid" id="vgrid"></div><h3 style="font-size:24px;margin:4px 0 4px">Logros de línea</h3><p class="sub" style="margin:0 0 12px">Se ganan al ver todos los títulos estrenados de una línea.</p><div class="vgrid" id="vgrid2"></div><button class="close" id="mclose" type="button">Cerrar</button></div></div>
 <div class="modal cel" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="ctitle"><div class="sheet"><div class="burst" aria-hidden="true"></div><p class="kick">¡Ascendiste!</p><div class="big" id="cbig"></div><h2 id="ctitle"></h2><p class="sub" id="csub"></p><div class="brow"><button class="main" id="cshare" type="button">Compartir</button><button id="cok" type="button">Seguir</button></div></div></div>
 <div class="modal" id="smodal" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="sheet"><h2 id="stitle">Compartir mi avance</h2><p class="sub">Se comparte una imagen con tu porcentaje y un link. Quien lo abra ve tus resultados y puede crear su propio álbum.</p><img class="prev" id="sprev" alt="Vista previa de la imagen que se va a compartir"><label for="sname">Tu nombre (opcional)</label><input type="text" id="sname" maxlength="24" autocomplete="nickname" placeholder="Ej: Camilo"><div class="brow"><button class="main" id="sgo" type="button">Compartir</button><button id="scopy" type="button">Copiar link</button></div><p class="msg" id="smsg" role="status"></p><button class="close" id="sclose" type="button">Cerrar</button></div></div>
 <div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="sheet"><h2 id="vtitle">Resultados</h2><p class="sub" id="vsub"></p><div class="vres" id="vres"></div><p class="vme" id="vme"></p><div class="brow"><button class="main" id="vstart" type="button">Crear mi álbum</button><button id="vinst" type="button">Instalar la app</button></div><button class="close" id="vclose" type="button">Cerrar</button></div></div>
@@ -286,22 +275,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 document.getElementById("legend").innerHTML=order.map(k=>`<span><i style="background:var(${L[k].v})"></i>${esc(L[k].n)}</span>`).join("");
 document.getElementById("stations").innerHTML=ST.map((s,i)=>`<li><span class="num">${s.term?"T":i+1}</span><div><b>${esc(s.t)}<span class="dots">${s.l.map(k=>`<i style="background:var(${L[k].v})"></i>`).join("")}</span></b><small>${esc(s.d)}</small></div></li>`).join("");
 
-const WI=CAT.whatif.map(x=>[x.temporada,x.episodios]);
+const WI=[];
 let seen={},wis={};
 try{seen=JSON.parse(localStorage.getItem("mm-seen")||"{}");wis=JSON.parse(localStorage.getItem("mm-wi")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("mm-seen",JSON.stringify(seen));localStorage.setItem("mm-wi",JSON.stringify(wis))}catch(e){}};
 const keyOf=d=>d.k+"|"+d.t;
 const WIall=WI.flatMap(([h,eps],si)=>eps.map((e,i)=>"T"+(si+1)+"E"+(i+1)));
-const drawWI=()=>{
- document.getElementById("wi").innerHTML=WI.map(([h,eps],si)=>`<section><h3>${esc(h)}</h3>${eps.map((e,i)=>{const id="T"+(si+1)+"E"+(i+1);return `<label class="wichk"><input type="checkbox" data-wi="${id}" ${wis[id]?"checked":""}><span>${i+1}. ${esc("What If… "+e)}</span></label>`}).join("")}</section>`).join("");
- const n=WIall.filter(id=>wis[id]).length;
- document.getElementById("wiprog").innerHTML=n===WIall.length?`<b>Insignia desbloqueada: Ojo del Vigilante.</b> Viste los ${n} episodios.`:`Episodios vistos: <b>${n} de ${WIall.length}</b>. Complétalos todos para ganar la insignia <b>Ojo del Vigilante</b>.`;
-};
-document.getElementById("wi").addEventListener("change",e=>{const id=e.target.dataset.wi;if(!id)return;const before=rankOf(pct())[1];wis[id]=e.target.checked;if(!wis[id])delete wis[id];save();const was=WIall.filter(x=>wis[x]).length;drawWI();render();drawAlbum();const after=rankOf(pct())[1];if(e.target.checked&&was===WIall.length)toast("Insignia desbloqueada: Ojo del Vigilante");else if(e.target.checked&&after!==before)celebrate()});
+const drawWI=()=>{};
 const RANKS=[[0,"Civil de Nueva York"],[5,"Recluta de S.H.I.E.L.D."],[15,"Agente de campo"],[30,"Vengador en entrenamiento"],[50,"Vengador oficial"],[70,"Guardián de la Galaxia"],[85,"Hechicero Supremo"],[100,"¡Estás al día! Vigilante del Multiverso"]];
-D.forEach(d=>{const m=d.t.match(/^What If…\? \(T(\d)\)$/);if(m)d.wi=+m[1]-1});
-const epsOf=si=>WI[si][1].map((e,i)=>"T"+(si+1)+"E"+(i+1));
-const val=d=>d.wi!==undefined?epsOf(d.wi).filter(id=>wis[id]).length/WI[d.wi][1].length:(seen[keyOf(d)]?1:0);
+{const OLD=[9,9,8];if(Object.keys(wis).length){D.forEach(d=>{const m=d.t.match(/^What If…\? \(T(\d)\)$/);if(m){const si=+m[1]-1;let all=true;for(let e=1;e<=OLD[si];e++)if(!wis["T"+(si+1)+"E"+e])all=false;if(all)seen[keyOf(d)]=1}});wis={};save()}}
+const val=d=>seen[keyOf(d)]?1:0;
 const isOn=d=>val(d)===1;
 const rel=()=>D.filter(d=>d.st!=="next");
 const sum=()=>rel().reduce((a,d)=>a+val(d),0);
@@ -329,8 +312,27 @@ const medalSVG=(t,size,lock)=>{const u="m"+(++mid),cx=50,cy=46;
  if(t>=6)o+=star(16)+`<circle cx="50" cy="46" r="3" fill="${t===7?"#8e44ef":"#fb8c00"}"/>`;
  return o+`</svg>`};
 let tt;const toast=m=>{let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)};
-function celebrate(){const p=pct(),t=tierOf(p),nx=RANKS[t+1];document.getElementById("cbig").innerHTML=medalSVG(t,150);document.getElementById("ctitle").innerHTML=`<span class="rk${t}">${esc(RANKS[t][1])}</span>`;document.getElementById("csub").textContent=nx?`Llevas ${p}%. La siguiente medalla, "${nx[1]}", se gana al ${nx[0]}%.`:"Completaste todo lo estrenado. Eres de los pocos que llegan aquí.";document.getElementById("cmodal").classList.add("on");window.track&&window.track("subio-rango-"+(t+1))}
-function vitrina(){const p=pct(),t=tierOf(p);document.getElementById("msub").textContent=`Tienes ${t+1} de ${RANKS.length}. Cada medalla se gana al llegar a su porcentaje.`;document.getElementById("vgrid").innerHTML=RANKS.map((r,i)=>`<div>${medalSVG(i,64,i>t)}<b class="${i<=t?"rk"+i:""}">${esc(r[1].replace("¡Estás al día! ",""))}</b><small>${i<=t?"Ganada":"Desde "+r[0]+"%"}</small></div>`).join("");document.getElementById("mmodal").classList.add("on")}
+const LOGROS={a:["Guardián de la Línea Sagrada","star"],b:["Archivista de S.H.I.E.L.D.","tv"],o:["Explorador del Multiverso","portal"],f:["Mutante honorario","slash"],s:["Tejedor del Spider-Verso","web"]};
+const LCOL={a:["#ff4d5e","#a80f1f"],b:["#5aa2ff","#1450a8"],o:["#3fd1cd","#0a6e6b"],f:["#ffab4d","#b45700"],s:["#b48cff","#5b2aa8"]};
+let logros={};try{logros=JSON.parse(localStorage.getItem("mm-logros")||"{}")}catch(e){}
+const saveL=()=>{try{localStorage.setItem("mm-logros",JSON.stringify(logros))}catch(e){}};
+const laneDone=k=>{const r=D.filter(d=>d.k===k&&d.st!=="next");return r.length>0&&r.every(isOn)};
+const checkLanes=()=>{const nuevos=[];for(const k of order)if(!logros[k]&&laneDone(k)){logros[k]=new Date().toLocaleDateString("sv-SE");nuevos.push(k)}if(nuevos.length)saveL();return nuevos};
+let bid=0;
+const badgeSVG=(k,size,lock)=>{const u="b"+(++bid),c=LCOL[k]||LCOL.a,g=(LOGROS[k]||LOGROS.a)[1];
+ const hex=(r)=>{let d="";for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-90);d+=(i?"L":"M")+(50+r*Math.cos(a)).toFixed(1)+" "+(50+r*Math.sin(a)).toFixed(1)}return d+"Z"};
+ const gl={star:`<path d="M50 30L55.3 43.6L69 44L58.2 52.6L62 66L50 58L38 66L41.8 52.6L31 44L44.7 43.6Z" fill="#fff"/>`,
+  tv:`<rect x="33" y="37" width="34" height="24" rx="4" fill="none" stroke="#fff" stroke-width="4"/><path d="M43 31L50 37L57 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 45h24M38 51h24" stroke="#fff" stroke-width="2" opacity=".7"/>`,
+  portal:`<ellipse cx="50" cy="50" rx="17" ry="17" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="50" cy="50" rx="9" ry="9" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/><circle cx="50" cy="50" r="3" fill="#fff"/>`,
+  slash:`<path d="M38 64L52 34M47 66L61 36M56 64L66 42" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+  web:`<g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M50 50L50 30M50 50L67 40M50 50L67 60M50 50L50 70M50 50L33 60M50 50L33 40"/><path d="M50 37L61 43.5L61 56.5L50 63L39 56.5L39 43.5Z"/><path d="M50 44L55.2 47L55.2 53L50 56L44.8 53L44.8 47Z"/></g>`}[g];
+ return `<svg class="md bd${lock?" lock":""}" width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${hex(46)}" fill="#fff" opacity=".9"/><path d="${hex(41)}" fill="url(#${u})" stroke="${c[1]}" stroke-width="2"/><path d="${hex(33)}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".45"/>${gl}</svg>`};
+const queue=[];let showing=false;
+const nextCel=()=>{const f=queue.shift();if(f){showing=true;f()}else showing=false};
+const pushCel=f=>{queue.push(f);if(!showing)nextCel()};
+function celebrateLane(k){const r=D.filter(d=>d.k===k&&d.st!=="next");document.getElementById("cbig").innerHTML=badgeSVG(k,150);document.querySelector("#cmodal .kick").textContent="¡Línea completa!";document.getElementById("ctitle").textContent=LOGROS[k][0];document.getElementById("csub").textContent=`Viste los ${r.length} títulos de "${L[k].n}". Logro desbloqueado.`;document.getElementById("cmodal").classList.add("on");window.track&&window.track("logro-linea-"+k)}
+function celebrate(){document.querySelector("#cmodal .kick").textContent="¡Ascendiste!";const p=pct(),t=tierOf(p),nx=RANKS[t+1];document.getElementById("cbig").innerHTML=medalSVG(t,150);document.getElementById("ctitle").innerHTML=`<span class="rk${t}">${esc(RANKS[t][1])}</span>`;document.getElementById("csub").textContent=nx?`Llevas ${p}%. La siguiente medalla, "${nx[1]}", se gana al ${nx[0]}%.`:"Completaste todo lo estrenado. Eres de los pocos que llegan aquí.";document.getElementById("cmodal").classList.add("on");window.track&&window.track("subio-rango-"+(t+1))}
+function vitrina(){const p=pct(),t=tierOf(p);document.getElementById("msub").textContent=`Rangos: ${t+1} de ${RANKS.length} · Logros de línea: ${Object.keys(logros).length} de ${order.length}`;document.getElementById("vgrid").innerHTML=RANKS.map((r,i)=>`<div>${medalSVG(i,64,i>t)}<b class="${i<=t?"rk"+i:""}">${esc(r[1].replace("¡Estás al día! ",""))}</b><small>${i<=t?"Ganada":"Desde "+r[0]+"%"}</small></div>`).join("");document.getElementById("vgrid2").innerHTML=order.map(k=>{const got=!!logros[k],r=D.filter(d=>d.k===k&&d.st!=="next"),n=r.filter(isOn).length;return `<div>${badgeSVG(k,64,!got)}<b>${esc(LOGROS[k][0])}</b><small>${got?(n<r.length?"Ganado · "+(r.length-n)+" estreno nuevo":"Ganado"):n+"/"+r.length}</small></div>`}).join("");document.getElementById("mmodal").classList.add("on")}
 const drawAlbum=()=>{
  const r=rel(),n=r.filter(isOn).length,sm=sum(),p=pct(),rk=rankOf(p),nx=RANKS.find(x=>x[0]>p);
  const tt=tierOf(p);document.getElementById("medal").innerHTML=medalSVG(tt,68);document.getElementById("mpct").textContent=p+"%";document.getElementById("mrank").innerHTML=medalSVG(tt,26)+`<span class="rk${tt}">${esc(rk[1])}</span>`;document.getElementById("mbar").style.width=(sm/r.length*100)+"%";
@@ -338,7 +340,7 @@ const drawAlbum=()=>{
  document.getElementById("count").textContent=p+"% · "+n+"/"+r.length;
  document.getElementById("barfill").style.width=(sm/r.length*100)+"%";
  document.getElementById("nextr").textContent=nx?`Te faltan ${Math.max(1,Math.ceil(nx[0]/100*r.length-sm-1e-9))} para "${nx[1]}"`:`Viste todo lo estrenado. Lo próximo: Avengers: Doomsday.`;
- document.getElementById("ranks").innerHTML=`<button class="vit" type="button" id="vitb">${medalSVG(tt,22)}Mis medallas: ${tt+1} de ${RANKS.length}</button>`;
+ document.getElementById("ranks").innerHTML=`<button class="vit" type="button" id="vitb">${medalSVG(tt,22)}Mis medallas: ${tt+1}/${RANKS.length} · Logros: ${Object.keys(logros).length}/${order.length}</button>`;
 };
 drawWI();
 
@@ -388,7 +390,7 @@ let mode="hist",filt="all";
 try{mode=localStorage.getItem("mm-mode")||mode;filt=localStorage.getItem("mm-filt")||filt}catch(e){}
 const mEl=document.getElementById("mode"),fEl=document.getElementById("filters"),list=document.getElementById("list");
 const row=(d,showLane)=>{
- const kk=keyOf(d),v=val(d),on=v===1,part=v>0&&v<1?epsOf(d.wi).filter(id=>wis[id]).length+"/"+WI[d.wi][1].length:"",nx=d.st==="next";
+ const kk=keyOf(d),v=val(d),on=v===1,part="",nx=d.st==="next";
  const when=mode==="hist"?esc(d.h):fmt(d.r);
  const lane=showLane?` · <span style="color:var(${L[d.k].v});font-weight:600">${esc(L[d.k].s)}</span>`:"";
  return `<div class="row${on?" seen":""}" style="--c:var(${L[d.k].v})"><div class="when">${when}</div><div><div class="t">${esc(d.t)}${d.st==="next"?'<span class="tag">Próximo</span>':""}</div><div class="m">${TY[d.ty]} · ${mode==="hist"?"estreno "+fmt(d.r):esc(d.h)} · ${esc(d.p)}${lane}</div>${d.c?`<div class="c">${esc(d.c)}</div>`:""}</div><button class="chk" role="checkbox" aria-checked="${on}" data-key="${esc(kk)}" ${nx?"disabled":""} aria-label="${nx?"Aún no se estrena":"Marcar como visto"}: ${esc(d.t)}">${on?"✓":part?part:nx?"…":""}</button></div>`;
@@ -400,12 +402,12 @@ const render=()=>{
  fEl.innerHTML=chip("all","Todas","var(--red)",false)+order.map(k=>chip(k,L[k].s,`var(${L[k].v})`,true)).join("");
  const ks=filt==="all"?order:[filt];
  if(mode==="hist"){
-  list.innerHTML=ks.map(k=>{const r0=D.filter(d=>d.k===k&&d.st!=="next"),f0=r0.reduce((a,d)=>a+val(d),0)/r0.length;return `<section class="lw lw-${k}${f0>=1?" done":""}" style="--lc:var(${L[k].v});--o:${(.5+f0*.5).toFixed(2)}"><div class="lane"><i style="background:var(${L[k].v})"></i><h3>${esc(L[k].n)}</h3>${(()=>{const r=D.filter(d=>d.k===k&&d.st!=="next"),n=r.filter(isOn).length;const pp=Math.round(r.reduce((a,d)=>a+val(d),0)/r.length*100);return `<span class="lp${n===r.length?" done":""}" style="--lc:var(${L[k].v});--p:${pp}%">${n===r.length?"Línea completa ":""}${n}/${r.length}</span>`})()}${L[k].semi?'<span class="tag semi">Fuera del canon oficial</span>':""}</div><p class="lanenote">${esc(L[k].note)}</p>`+D.filter(d=>d.k===k).map(d=>row(d,false)).join("")+`</section>`}).join("");
+  list.innerHTML=ks.map(k=>{const r0=D.filter(d=>d.k===k&&d.st!=="next"),f0=r0.reduce((a,d)=>a+val(d),0)/r0.length;return `<section class="lw lw-${k}${f0>=1?" done":""}" style="--lc:var(${L[k].v});--o:${(.5+f0*.5).toFixed(2)}"><div class="lane"><i style="background:var(${L[k].v})"></i><h3>${esc(L[k].n)}</h3>${(()=>{const r=D.filter(d=>d.k===k&&d.st!=="next"),n=r.filter(isOn).length;const pp=Math.round(r.reduce((a,d)=>a+val(d),0)/r.length*100);return (logros[k]?badgeSVG(k,30):"")+`<span class="lp${n===r.length?" done":""}" style="--lc:var(${L[k].v});--p:${pp}%">${n===r.length?"Línea completa ":""}${n}/${r.length}</span>`})()}${L[k].semi?'<span class="tag semi">Fuera del canon oficial</span>':""}</div><p class="lanenote">${esc(L[k].note)}</p>`+D.filter(d=>d.k===k).map(d=>row(d,false)).join("")+`</section>`}).join("");
  }else{
   list.innerHTML=`<section class="lw lw-${filt==="all"?"o":filt} mix" style="--o:.55">`+D.filter(d=>ks.includes(d.k)).slice().sort((p,q)=>p.r.localeCompare(q.r)).map(d=>row(d,true)).join("")+`</section>`;
  }
 };
-list.addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b||b.disabled)return;const k=b.dataset.key,before=rankOf(pct())[1],dd=D.find(x=>keyOf(x)===k);let nowOn;if(dd.wi!==undefined){const ids=epsOf(dd.wi),all=isOn(dd);ids.forEach(id=>{if(all)delete wis[id];else wis[id]=1});nowOn=!all;drawWI()}else{if(seen[k])delete seen[k];else seen[k]=1;nowOn=!!seen[k]}save();const y0=b.getBoundingClientRect().top;render();drawAlbum();const nb=list.querySelector(`.chk[data-key="${CSS.escape(k)}"]`);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y0);nb.focus({preventScroll:true})}const after=rankOf(pct())[1];if(after!==before&&nowOn)celebrate();else if(nowOn){const r=D.filter(x=>x.k===dd.k&&x.st!=="next");if(r.every(isOn))toast("Línea completa: "+L[dd.k].n)}});
+list.addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b||b.disabled)return;const k=b.dataset.key,before=rankOf(pct())[1];if(seen[k])delete seen[k];else seen[k]=1;const nowOn=!!seen[k];save();const nuevos=nowOn?checkLanes():[];const y0=b.getBoundingClientRect().top;render();drawAlbum();const nb=list.querySelector(`.chk[data-key="${CSS.escape(k)}"]`);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y0);nb.focus({preventScroll:true})}const after=rankOf(pct())[1];if(after!==before&&nowOn)pushCel(celebrate);nuevos.forEach(x=>pushCel(()=>celebrateLane(x)))});
 const alb=document.getElementById("album"),tog=document.getElementById("tog");
 const setMin=m=>{alb.classList.toggle("min",m);alb.classList.toggle("full",!m);tog.textContent=m?"▴":"▾";tog.setAttribute("aria-expanded",String(!m));tog.setAttribute("aria-label",m?"Mostrar panel de avance":"Minimizar panel de avance");try{localStorage.setItem("mm-min",m?"1":"")}catch(e){}};
 try{if(localStorage.getItem("mm-min"))setMin(true)}catch(e){}
@@ -414,16 +416,16 @@ alb.addEventListener("click",e=>{if(alb.classList.contains("min"))setMin(false)}
 document.getElementById("medal").addEventListener("click",vitrina);
 document.getElementById("ranks").addEventListener("click",e=>{if(e.target.closest("#vitb"))vitrina()});
 document.getElementById("mclose").addEventListener("click",()=>document.getElementById("mmodal").classList.remove("on"));
-document.getElementById("cok").addEventListener("click",()=>document.getElementById("cmodal").classList.remove("on"));
-document.getElementById("cshare").addEventListener("click",()=>{document.getElementById("cmodal").classList.remove("on");document.getElementById("share").click()});
-for(const id of ["mmodal","cmodal"]){const m=document.getElementById(id);m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")})}
+document.getElementById("cok").addEventListener("click",()=>{document.getElementById("cmodal").classList.remove("on");setTimeout(nextCel,250)});
+document.getElementById("cshare").addEventListener("click",()=>{document.getElementById("cmodal").classList.remove("on");queue.length=0;showing=false;document.getElementById("share").click()});
+for(const id of ["mmodal","cmodal"]){const m=document.getElementById(id);m.addEventListener("click",e=>{if(e.target===m){m.classList.remove("on");if(id==="cmodal")setTimeout(nextCel,250)}})}
 addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("mmodal").classList.remove("on");document.getElementById("cmodal").classList.remove("on")}});
 document.getElementById("reset").addEventListener("click",()=>document.getElementById("ask").classList.add("on"));
 document.getElementById("no").addEventListener("click",()=>document.getElementById("ask").classList.remove("on"));
-document.getElementById("yes").addEventListener("click",()=>{seen={};wis={};save();document.getElementById("ask").classList.remove("on");render();drawAlbum();drawWI()});
+document.getElementById("yes").addEventListener("click",()=>{seen={};wis={};logros={};saveL();save();document.getElementById("ask").classList.remove("on");render();drawAlbum();drawWI()});
 mEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;try{localStorage.setItem("mm-mode",mode)}catch(x){}render()});
 fEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;try{localStorage.setItem("mm-filt",filt)}catch(x){}render()});
-render();drawAlbum();
+checkLanes();render();drawAlbum();
 
 {
 const $=id=>document.getElementById(id);
@@ -433,7 +435,7 @@ const laneStats=()=>order.map(k=>{const r=D.filter(d=>d.k===k&&d.st!=="next");re
 const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const unb64=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))));
 let nm="";try{nm=localStorage.getItem("mm-name")||""}catch(e){}
-const payload=()=>({n:nm.slice(0,24),p:pct(),l:laneStats(),w:WIall.filter(x=>wis[x]).length});
+const payload=()=>({n:nm.slice(0,24),p:pct(),l:laneStats(),g:Object.keys(logros).join("")});
 const link=()=>BASE+"#v="+b64(payload());
 const texto=()=>{const p=pct();return `${nm?nm+" lleva":"Llevo"} ${p}% del Mapa del Multiverso Marvel (${rankOf(p)[1]}). ¿Cuánto llevas tú?`};
 const card=async()=>{
@@ -448,9 +450,10 @@ const card=async()=>{
  try{const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(medalSVG(t,280))});x.drawImage(im,750,70,280,280)}catch(e){}
  let fz=62;x.font=F(800,fz);while(x.measureText(rankOf(p)[1]).width>936&&fz>36){fz-=2;x.font=F(800,fz)}x.fillStyle=t>=7?"#fdd835":t>=4?"#ffe58a":"#fff";x.fillText(rankOf(p)[1],72,430);x.fillStyle="#fff";
  x.font=F(600,34);x.globalAlpha=.85;x.fillText(D.filter(d=>d.st!=="next").filter(isOn).length+" de "+D.filter(d=>d.st!=="next").length+" títulos vistos",72,482);x.globalAlpha=1;
- let y=600;laneStats().forEach(([k,n,t])=>{x.fillStyle="#f2f2f0";x.font=F(700,40);x.fillText(L[k].s,72,y);x.font=F(700,36);x.textAlign="right";x.fillText(n+"/"+t,1008,y);x.textAlign="left";
+ let y=600;laneStats().forEach(([k,n,t])=>{x.fillStyle="#f2f2f0";x.font=F(700,40);x.fillText(L[k].s+(n>=t?"  ✓":""),72,y);x.font=F(700,36);x.textAlign="right";x.fillText(n+"/"+t,1008,y);x.textAlign="left";
   x.fillStyle="#2a2c33";x.beginPath();x.roundRect(72,y+20,936,22,11);x.fill();x.fillStyle=LC[k]||"#e0182d";x.beginPath();x.roundRect(72,y+20,Math.max(22,936*n/t),22,11);x.fill();y+=104});
- x.fillStyle="#a9abb3";x.font=F(600,34);x.fillText("What If…?: "+WIall.filter(z=>wis[z]).length+" de "+WIall.length+" episodios",72,y+6);
+ x.fillStyle="#a9abb3";x.font=F(600,34);x.fillText("Logros de línea: "+Object.keys(logros).length+" de "+order.length,72,y+6);
+ {let bx=420;for(const k of order){if(!logros[k])continue;try{const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(badgeSVG(k,64))});x.drawImage(im,bx,y-40,60,60);bx+=70}catch(e){}}}
  x.fillStyle="#f2f2f0";x.font=F(800,54);x.fillText("¿Cuánto llevas tú?",72,1240);
  x.fillStyle="#e0182d";x.font=F(700,36);x.fillText(BASE.replace(/^https?:\/\//,"").replace(/\/$/,""),72,1296);
  return c;
@@ -486,8 +489,8 @@ const showShared=()=>{
  $("vtitle").textContent=name?"El álbum de "+name:"Resultados de un amigo";
  $("vsub").textContent="Así va en el Mapa del Multiverso Marvel.";
  const rows=(Array.isArray(v.l)?v.l:[]).filter(r=>Array.isArray(r)&&L[r[0]]).map(([k,n,t])=>{n=Math.max(0,+n||0);t=Math.max(1,+t||1);return `<div class="vbar"><span>${esc(L[k].s)}</span><span><i style="width:${Math.min(100,n/t*100)}%;background:${LC[k]}"></i></span><span>${n}/${t}</span></div>`}).join("");
- const vt=tierOf(p);$("vres").innerHTML=`<div style="display:flex;align-items:center;gap:14px">${medalSVG(vt,84)}<div><div class="big">${p}%</div><div class="rk rk${vt}">${esc(rankOf(p)[1])}</div></div></div>${rows}`;
- const mine=pct();$("vme").textContent=Object.keys(seen).length||WIall.some(x=>wis[x])?`Tú llevas ${mine}%. ${mine>p?"¡Vas ganando!":mine===p?"Van empatados.":"Te falta para alcanzarlo."}`:"Tú todavía no empiezas tu álbum.";
+ const vt=tierOf(p);$("vres").innerHTML=`<div style="display:flex;align-items:center;gap:14px">${medalSVG(vt,84)}<div><div class="big">${p}%</div><div class="rk rk${vt}">${esc(rankOf(p)[1])}</div></div></div>${rows}${typeof v.g==="string"&&v.g?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px"><span style="font-size:15px">Logros:</span>${[...new Set(v.g.split(""))].filter(k=>LOGROS[k]).map(k=>badgeSVG(k,34)).join("")}</div>`:""}`;
+ const mine=pct();$("vme").textContent=Object.keys(seen).length?`Tú llevas ${mine}%. ${mine>p?"¡Vas ganando!":mine===p?"Van empatados.":"Te falta para alcanzarlo."}`:"Tú todavía no empiezas tu álbum.";
  const ib=$("inst");$("vinst").style.display=ib&&ib.classList.contains("on")?"":"none";
  openM("vmodal");window.track&&window.track("abrio-link-compartido");
 };
