@@ -7,7 +7,8 @@
     "orden": "Dentro de cada línea, los títulos se muestran en el orden de este archivo (orden de la historia).",
     "estadisticas": "Escribe aquí solo el código de tu cuenta de GoatCounter (ej: si tu panel es mapa-multiverso.goatcounter.com, pon mapa-multiverso). Vacío = sin estadísticas.",
     "id": "Número único y permanente de cada título. Un título nuevo lleva el número más alto + 1. Nunca cambies ni reutilices un número: el código de respaldo depende de él.",
-    "rutas": "Listas guiadas. Cada título se referencia por su id; 'min' es la duración en minutos ('aprox': true si es estimada)."
+    "rutas": "Listas guiadas. Cada título se referencia por su id; 'min' es la duración en minutos ('aprox': true si es estimada).",
+    "estaciones": "Puntos donde se conectan las líneas. 'titulos' = ids de los títulos que hay que ver para desbloquear la estación en la app."
   },
   "apoyo": {
     "texto": "",
@@ -1352,7 +1353,12 @@
         "a"
       ],
       "titulo": "Agents of S.H.I.E.L.D. y el cine",
-      "detalle": "La serie cruza con Thor 2 y luego se da vuelta con la caída de S.H.I.E.L.D. en El soldado del invierno."
+      "detalle": "La serie cruza con Thor 2 y luego se da vuelta con la caída de S.H.I.E.L.D. en El soldado del invierno.",
+      "titulos": [
+        69,
+        10,
+        11
+      ]
     },
     {
       "anio": 2019.5,
@@ -1361,7 +1367,11 @@
         "a"
       ],
       "titulo": "Lejos de casa",
-      "detalle": "El J. Jonah Jameson de J.K. Simmons (Raimi) llega a la 616."
+      "detalle": "El J. Jonah Jameson de J.K. Simmons (Raimi) llega a la 616.",
+      "titulos": [
+        37,
+        112
+      ]
     },
     {
       "anio": 2021.45,
@@ -1370,7 +1380,11 @@
         "o"
       ],
       "titulo": "Final de Loki T1",
-      "detalle": "Se rompe la Línea Sagrada y nace el multiverso; What If…? lo explora."
+      "detalle": "Se rompe la Línea Sagrada y nace el multiverso; What If…? lo explora.",
+      "titulos": [
+        32,
+        82
+      ]
     },
     {
       "anio": 2021.95,
@@ -1379,7 +1393,12 @@
         "s"
       ],
       "titulo": "Sin camino a casa",
-      "detalle": "Tobey, Andrew y sus villanos cruzan a la 616; Venom pasa de visita."
+      "detalle": "Tobey, Andrew y sus villanos cruzan a la 616; Venom pasa de visita.",
+      "titulos": [
+        38,
+        112,
+        115
+      ]
     },
     {
       "anio": 2022.4,
@@ -1390,7 +1409,13 @@
         "f"
       ],
       "titulo": "Tierra-838 (Multiverso de la locura)",
-      "detalle": "Profesor X de Fox, Black Bolt de Inhumans y Capitana Carter de What If…?."
+      "detalle": "Profesor X de Fox, Black Bolt de Inhumans y Capitana Carter de What If…?.",
+      "titulos": [
+        40,
+        74,
+        82,
+        103
+      ]
     },
     {
       "anio": 2023.45,
@@ -1399,7 +1424,11 @@
         "s"
       ],
       "titulo": "A través del Spider-Verso",
-      "detalle": "El Spider-Verse animado muestra la 616 y al Merodeador en live-action."
+      "detalle": "El Spider-Verse animado muestra la 616 y al Merodeador en live-action.",
+      "titulos": [
+        124,
+        25
+      ]
     },
     {
       "anio": 2023.88,
@@ -1408,7 +1437,11 @@
         "f"
       ],
       "titulo": "The Marvels",
-      "detalle": "La Bestia de Kelsey Grammer recibe a Monica en otro universo."
+      "detalle": "La Bestia de Kelsey Grammer recibe a Monica en otro universo.",
+      "titulos": [
+        50,
+        105
+      ]
     },
     {
       "anio": 2024.55,
@@ -1417,7 +1450,14 @@
         "f"
       ],
       "titulo": "Deadpool & Wolverine",
-      "detalle": "La AVT y el Vacío: Fox, Blade, Elektra y los 4 Fantásticos de 2005 se cruzan con la 616."
+      "detalle": "La AVT y el Vacío: Fox, Blade, Elektra y los 4 Fantásticos de 2005 se cruzan con la 616.",
+      "titulos": [
+        111,
+        110,
+        93,
+        95,
+        97
+      ]
     },
     {
       "anio": 2025.55,
@@ -1426,7 +1466,11 @@
         "o"
       ],
       "titulo": "Thunderbolts* + Primeros pasos",
-      "detalle": "La nave de los 4 Fantásticos de la 828 cruza a la 616; Doom espera."
+      "detalle": "La nave de los 4 Fantásticos de la 828 cruza a la 616; Doom espera.",
+      "titulos": [
+        57,
+        81
+      ]
     },
     {
       "anio": 2026.97,
@@ -1437,7 +1481,10 @@
       ],
       "titulo": "Avengers: Doomsday · 18 dic 2026",
       "detalle": "Primera gran convergencia: Vengadores, 4 Fantásticos y X-Men de Fox.",
-      "terminal": true
+      "terminal": true,
+      "titulos": [
+        64
+      ]
     },
     {
       "anio": 2027.95,
@@ -1446,7 +1493,10 @@
       ],
       "titulo": "Avengers: Secret Wars · 17 dic 2027",
       "detalle": "Terminal: cierre de la Saga del Multiverso.",
-      "terminal": true
+      "terminal": true,
+      "titulos": [
+        66
+      ]
     }
   ],
   "mapa": {

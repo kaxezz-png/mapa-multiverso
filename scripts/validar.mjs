@@ -40,6 +40,7 @@ const ids = new Set();
 (cat.estaciones || []).forEach((e, i) => {
   if (typeof e.anio !== "number") errores.push(`estaciones[${i}]: 'anio' debe ser número`);
   for (const k of e.lineas || []) if (!lineas.includes(k)) errores.push(`estaciones[${i}]: línea '${k}' no existe`);
+  for (const id of e.titulos || []) if (!ids.has(id)) errores.push(`estaciones[${i}]: el título ${id} no existe`);
 });
 
 if (cat.apoyo?.url && !cat.apoyo.url.startsWith("https://")) errores.push("apoyo.url debe empezar con https://");

@@ -4,6 +4,8 @@ Un plano tipo metro de todo lo que el UCM considera parte de su historia (Marvel
 
 **Abrir la app:** https://kaxezz-png.github.io/mapa-multiverso/
 
+**Versión 2 (beta):** https://kaxezz-png.github.io/mapa-multiverso/v2/ · usa el mismo avance que la versión 1.
+
 ## Qué tiene
 
 - **5 líneas** de universos y **11 estaciones** donde se conectan, terminando en Avengers: Doomsday y Secret Wars.
@@ -25,6 +27,7 @@ El avance se guarda en cada teléfono; no se comparte entre personas.
 | Pieza | Para qué |
 |---|---|
 | `index.html` | La app completa (HTML, CSS y JavaScript sin dependencias) |
+| `v2/` | La versión 2: `index.html`, `css/app.css`, `js/` (estado, arte, interfaz y pantallas), fuentes y modo sin conexión |
 | `data/catalogo.json` | Todo el contenido: títulos, líneas, estaciones, What If…? y pendientes |
 | `sw.js` + `manifest.webmanifest` | App instalable y modo sin conexión |
 | `scripts/validar.mjs` | Revisa el catálogo antes de publicar |

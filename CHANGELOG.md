@@ -1,5 +1,17 @@
 # Cambios
 
+## 2.0.0-beta · 2026-12-05
+Versión 2 reconstruida desde cero, publicada en `/v2/` junto a la versión 1 (comparten el avance).
+- App con pestañas: Inicio, Álbum, Mapa, Logros y Más; riel lateral en escritorio.
+- Inicio: tu medalla y avance, "Tu próxima estación" (el siguiente título por ver, marcable en un toque), Ruta Doomsday, tus líneas y próximos estrenos.
+- Álbum: búsqueda, orden por historia, estreno (separado por año) o Ruta Doomsday; ficha de cada título; "Ya vi toda esta línea" con Deshacer.
+- Mapa interactivo: cada línea se pinta según tu avance, marca de "Hoy" y 11 estaciones que se desbloquean al ver sus títulos.
+- Logros: medallas de rango, logros de línea y estaciones en un solo lugar.
+- Más: instalar, invitar, respaldo, lo que falta, cómo funciona y reiniciar con Deshacer.
+- Fuentes propias (sin depender de Google Fonts), modo sin conexión propio y accesibilidad (teclado, lectores de pantalla, movimiento reducido).
+- Compatible con la v1: mismo avance, mismos códigos de respaldo (MV1) y mismos links para compartir.
+
+
 ## 1.6.0 · 2026-12-03
 - Ruta Doomsday: la lista oficial de Disney+ para prepararse antes de Avengers: Doomsday (14 películas y Loki), con duración de cada título, horas por ver, días al estreno y ritmo diario sugerido. Celebración al completarla.
 - Aviso arriba del listado con la cuenta regresiva al estreno.
