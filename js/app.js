@@ -1,9 +1,9 @@
 // Mapa del Multiverso · versión 2
-import { createStore, RANKS, LOGROS, LCOL, norm, daysTo, saveKey, loadStr } from "./store.js";
+import { createStore, RANKS, LOGROS, LCOL, norm, daysTo, hoy, saveKey, loadStr } from "./store.js";
 import { I, medal, badge, stationIcon, routeMark, shareCard } from "./art.js";
 import { $, esc, fmt, hm, hShort, plural, track, openSheet, closeSheet, sheetOpen, toast, celebrate } from "./ui.js";
 
-const VERSION = "2.0 beta";
+const VERSION = "2.0";
 const BASE = new URL("./", location.href).href.replace(/[?#].*$/, "");
 const TY = { P: "Película", S: "Serie", E: "Especial", A: "Animada", C: "Cortos" };
 const TABS = [["inicio", "Inicio", "home"], ["album", "Álbum", "album"], ["mapa", "Mapa", "map"], ["logros", "Logros", "trophy"], ["mas", "Más", "more"]];
@@ -15,7 +15,7 @@ let S = null, deferred = null;
 async function boot() {
   $("#tabs").innerHTML = TABS.map(([id, label, ic]) => `<a href="#${id}" data-tab="${id}">${I[ic]}<span>${label}</span></a>`).join("");
   let cat;
-  try { cat = await fetch("../data/catalogo.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  try { cat = await fetch("data/catalogo.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   catch (e) { $("#main").innerHTML = `<div class="empty">No se pudo cargar el catálogo. Revisa tu conexión y vuelve a abrir la app.</div>`; return; }
   S = createStore(cat);
   if (!["hist", "rel", "ruta"].includes(ui.order) || (ui.order === "ruta" && !S.ruta)) ui.order = "hist";
@@ -23,6 +23,12 @@ async function boot() {
   stats(cat);
   addEventListener("hashchange", route);
   route();
+  // Si la app queda abierta y cambia el día (por ejemplo, el día de un estreno), se recarga el catálogo.
+  document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState !== "visible" || hoy() === S.today) return;
+    try { const c = await fetch("data/catalogo.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : cat); cat = c; } catch (e) {}
+    S = createStore(cat); if (!sheetOpen()) render();
+  });
   if ("serviceWorker" in navigator) { const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {}); document.readyState === "complete" ? reg() : addEventListener("load", reg); }
 }
 
@@ -65,7 +71,7 @@ function announce(g) {
   if (!g) return;
   if (g.tier != null) {
     const nx = RANKS[g.tier + 1];
-    celebrate({ kick: "¡Ascendiste!", art: medal(g.tier, 150), title: RANKS[g.tier][1], cls: "rk" + g.tier, sub: nx ? `Llevas ${S.totals().pct} %. La siguiente medalla, “${nx[1]}”, se gana al ${nx[0]} %.` : "Viste todo lo estrenado. Muy pocos llegan aquí.", share: shareSheet });
+    celebrate({ kick: "¡Ascendiste!", art: medal(g.tier, 150), title: RANKS[g.tier][1], cls: "rk" + g.tier, sub: nx ? `Llevas ${S.totals().pct} %. La siguiente medalla, “${nx[1]}”, se gana al ${nx[0]} %.` : "Viste todo lo estrenado. Muy pocos llegan aquí.", share: shareSheet });
     track("subio-rango-" + (g.tier + 1));
   }
   g.lanes.forEach(k => {
@@ -94,6 +100,13 @@ function markLane(k) {
 
 /* ---------- piezas comunes ---------- */
 const laneName = k => esc(S.lineas[k].corto);
+const inDays = d => {
+  if (d <= 0) return "hoy";
+  if (d === 1) return "mañana";
+  if (d < 60) return `en ${d} días`;
+  const m = Math.round(d / 30.44), y = Math.floor(m / 12), r = m % 12;
+  return y ? `en ${plural(y, "año", "años")}${r ? " y " + plural(r, "mes", "meses") : ""}` : `en ${m} meses`;
+};
 const nextRankText = () => {
   const { n, t, pct } = S.totals(), tier = S.tierOf(pct), nx = RANKS[tier + 1];
   return nx ? `te faltan ${Math.max(1, Math.ceil(nx[0] / 100 * t - n - 1e-9))} para “${nx[1]}”` : "lo viste todo";
@@ -116,7 +129,7 @@ function vHome() {
   const hero = `<section class="hero"><button class="medal-btn" type="button" data-act="goto" data-tab="logros" aria-label="Ver mis medallas">${medal(tier, 112)}</button><div><p class="eyebrow">Tu rango</p><h1 class="rk${tier}">${esc(RANKS[tier][1])}</h1><div class="big">${pct}%</div><div class="bar" role="progressbar" aria-label="Avance total" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${n / t * 100}%"></i></div><p class="sub">${n} de ${t} títulos · ${nextRankText()}</p></div></section>`;
   const next = `<section class="card board" aria-labelledby="nx-h"><p class="eyebrow" id="nx-h">Tu próxima estación</p>${nu ? `<div class="board-row" style="--c:${LCOL[nu.linea]}"><span class="stripe" aria-hidden="true"></span><div><div class="t">${esc(nu.titulo)}</div><div class="m">${TY[nu.tipo]} · ${laneName(nu.linea)} · ${esc(nu.cuando)}${nu.plataforma ? " · " + esc(nu.plataforma) : ""}</div>${nu.conexion ? `<div class="c">${esc(nu.conexion)}</div>` : ""}</div></div><div class="btns"><button class="btn main" type="button" data-act="toggle" data-id="${nu.id}">${I.check}Ya la vi</button><button class="btn" type="button" data-act="open" data-id="${nu.id}">Ver ficha</button></div><p class="lead" style="font-size:14px">El siguiente en el orden de la historia, empezando por la Línea Sagrada.</p>` : `<div class="t">Estás al día</div><p class="lead">Viste todo lo estrenado. Mira abajo lo que viene.</p>`}</section>`;
   const soon = S.T.filter(x => !x.out).sort((a, b) => a.estreno.localeCompare(b.estreno));
-  const soonHTML = soon.length ? `<section class="card"><h2>Próximos estrenos</h2><div class="soon">${soon.map(x => { const d = daysTo(x.estreno); return `<button class="soon-row" type="button" data-act="open" data-id="${x.id}" style="background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%"><b>${fmt(x.estreno)}</b><span><span class="tt">${esc(x.titulo)}</span><br><span class="lanechip" style="--c:${LCOL[x.linea]};padding:1px 8px;font-size:12px"><i></i>${laneName(x.linea)}</span></span><span class="in">${x.estreno.length === 7 ? "" : d === 1 ? "mañana" : "en " + d + " días"}</span></button>`; }).join("")}</div></section>` : "";
+  const soonHTML = soon.length ? `<section class="card"><h2>Próximos estrenos</h2><div class="soon">${soon.map(x => { const d = daysTo(x.estreno); return `<button class="soon-row" type="button" data-act="open" data-id="${x.id}"><span class="when"><b>${fmt(x.estreno)}</b><span class="in">${x.estreno.length === 7 && d < 60 ? "este mes" : inDays(d)}</span></span><span><span class="tt">${esc(x.titulo)}</span><span class="lanechip sm" style="--c:${LCOL[x.linea]}"><i></i>${laneName(x.linea)}</span></span></button>`; }).join("")}</div></section>` : "";
   const cta = `<section class="card"><h2>Comparte tu avance</h2><p class="lead">Una imagen con tu medalla y tus líneas, y un link para que tus amigos se comparen contigo.</p><div class="btns" style="margin-top:12px"><button class="btn main" type="button" data-act="share">${I.share}Compartir mi avance</button><button class="btn" type="button" data-act="shareapp">Invitar a un amigo</button>${!standalone ? `<button class="btn" type="button" data-act="install">${I.install}Instalar app</button>` : ""}</div></section>`;
   return hero + next + (routeActive() ? routeCard(true) : "") + `<section class="card"><h2>Tus líneas</h2><div class="lines">${S.order.map(laneRow).join("")}</div></section>` + soonHTML + cta;
 }
@@ -124,7 +137,7 @@ function vHome() {
 /* ---------- Álbum ---------- */
 function chips() {
   const all = S.totals();
-  const one = (k, label, c, p, full, dot) => `<button class="chip${full ? " full" : ""}" type="button" data-act="filt" data-v="${k}" aria-pressed="${ui.filt === k}" style="--c:${c};--p:${p}%">${dot ? "<i></i>" : ""}${label} <span>${dot ? "" : ""}${full ? "✓" : ""}</span></button>`;
+  const one = (k, label, c, p, full, dot) => `<button class="chip${full ? " full" : ""}" type="button" data-act="filt" data-v="${k}" aria-pressed="${ui.filt === k}" style="--c:${c};--p:${p}%">${dot ? "<i></i>" : ""}${label}${full ? " <span>✓</span>" : ""}</button>`;
   return one("all", `Todas ${all.n}/${all.t}`, "var(--red)", all.n / all.t * 100, all.n === all.t, false) + S.order.map(k => { const s = S.laneStats(k); return one(k, `${laneName(k)} ${s.n}/${s.t}`, LCOL[k], s.p * 100, s.done, true); }).join("");
 }
 function vAlbum() {
@@ -166,7 +179,7 @@ function vMap() {
   cols.forEach((k, i) => X[k] = ax + gap * (i + .5));
   const y = v => v < 2012 ? top + (v - 1998) / 14 * (bot - top) * .2 : top + (bot - top) * .2 + (v - 2012) / 16.3 * (bot - top) * .8;
   const d0 = new Date(), now = d0.getFullYear() + (d0 - new Date(d0.getFullYear(), 0, 1)) / 3.156e10, yNow = y(now), tx = X.a;
-  let o = `<svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Plano del multiverso: líneas de 1998 a 2027 y sus estaciones"><defs><clipPath id="past"><rect x="0" y="0" width="${W}" height="${yNow}"/></clipPath></defs>`;
+  let o = `<svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Plano del multiverso: líneas de 1998 a 2028 y sus estaciones"><defs><clipPath id="past"><rect x="0" y="0" width="${W}" height="${yNow}"/></clipPath></defs>`;
   [2000, 2008, 2012, 2016, 2019, 2022, 2025, 2027].forEach(v => { o += `<line x1="${ax - 4}" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="4" y="${y(v) + 4}" font-size="12" font-family="Barlow Condensed" font-weight="600" fill="var(--soft)">${v}</text>`; });
   o += `<line x1="${ax - 4}" x2="${W - 6}" y1="${yNow}" y2="${yNow}" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${W - 8}" y="${yNow - 5}" text-anchor="end" font-size="12" font-weight="700" fill="var(--red)">Hoy</text>`;
   cols.forEach(k => o += `<text x="${X[k]}" y="${top - 30}" text-anchor="middle" font-size="14" font-weight="800" font-family="Barlow Condensed" fill="${LCOL[k]}">${esc(S.lineas[k].corto)}</text>`);
@@ -209,7 +222,7 @@ function stationSheet(i) {
 /* ---------- Logros ---------- */
 function vLogros() {
   const { pct } = S.totals(), tier = S.tierOf(pct);
-  const ranks = RANKS.map((r, i) => `<div class="it">${medal(i, 64, i > tier)}<b class="${i <= tier ? "rk" + i : ""}">${esc(r[1])}</b><small>${i <= tier ? "Ganada" : "Desde " + r[0] + " %"}</small></div>`).join("");
+  const ranks = RANKS.map((r, i) => `<div class="it">${medal(i, 64, i > tier)}<b class="${i <= tier ? "rk" + i : ""}">${esc(r[1])}</b><small>${i <= tier ? "Ganada" : "Desde " + r[0] + " %"}</small></div>`).join("");
   const lanes = S.order.map(k => { const got = S.st.logros[k], s = S.laneStats(k); return `<button class="it" type="button" data-act="goto" data-tab="album" data-order="hist" data-filt="${k}">${badge(k, 64, !got)}<b>${esc(LOGROS[k])}</b><small>${got ? (s.done ? "Ganado" : `Ganado · ${plural(s.t - s.n, "estreno nuevo", "estrenos nuevos")}`) : `${s.n}/${s.t}`}</small></button>`; }).join("");
   const open = S.stations.filter(S.stationOpen).length;
   return `<h1 class="h2">Tus logros</h1><p class="lead">Rango ${tier + 1} de ${RANKS.length} · ${Object.keys(S.st.logros).length} de ${S.order.length} líneas · ${open} de ${S.stations.length} estaciones</p><section class="card"><h2>Medallas de rango</h2><div class="grid">${ranks}</div></section><section class="card"><h2>Logros de línea</h2><p class="lead" style="font-size:15px;margin-bottom:12px">Se ganan al ver todos los títulos estrenados de una línea, y quedan para siempre.</p><div class="grid">${lanes}</div></section><section class="card"><h2>Estaciones del mapa · ${open}/${S.stations.length}</h2><div class="stlist">${S.stations.map(stRow).join("")}</div></section><section class="card"><div class="btns"><button class="btn main" type="button" data-act="share">${I.share}Compartir mis logros</button></div></section>`;
@@ -218,7 +231,7 @@ function vLogros() {
 /* ---------- Más ---------- */
 function vMas() {
   const mi = (act, ic, t, s, extra = "") => `<button class="mi${act === "reset" ? " danger" : ""}" type="button" data-act="${act}" ${extra}><span class="ic">${I[ic]}</span><span><b>${t}</b><small>${s}</small></span>${I.chev.replace("<svg", '<svg class="chev"')}</button>`;
-  return `<h1 class="h2">Más</h1><section class="card menu">${!standalone ? mi("install", "install", "Instalar la app", "Queda con su ícono y funciona sin internet") : ""}${mi("shareapp", "share", "Invitar a un amigo", "Manda el link de la app")}${mi("backup", "backup", "Código de respaldo", "Guarda o recupera tu avance en otro celular")}${mi("pending", "clock", "Lo que falta", "Estrenos que vienen y líneas cerradas")}${mi("about", "info", "Cómo funciona", "La regla de canon, las líneas y el aviso de fans")}</section><section class="card menu"><a class="mi" href="../"><span class="ic">${I.back}</span><span><b>Versión anterior</b><small>Tu avance es el mismo en las dos versiones</small></span>${I.chev.replace("<svg", '<svg class="chev"')}</a>${mi("reset", "reset", "Reiniciar álbum", "Borra tus láminas de este celular")}</section><p class="foot">Mapa del Multiverso · versión ${VERSION} · catálogo al ${fmt(S.cat.actualizado)}<br>Proyecto de fans, sin afiliación con Marvel, Disney ni Sony.</p>`;
+  return `<h1 class="h2">Más</h1><section class="card menu">${!standalone ? mi("install", "install", "Instalar la app", "Queda con su ícono y funciona sin internet") : ""}${mi("shareapp", "share", "Invitar a un amigo", "Manda el link de la app")}${mi("backup", "backup", "Código de respaldo", "Guarda o recupera tu avance en otro celular")}${mi("pending", "clock", "Lo que falta", "Estrenos que vienen y líneas cerradas")}${mi("about", "info", "Cómo funciona", "La regla de canon, las líneas y el aviso de fans")}</section><section class="card menu"><a class="mi" href="v1/"><span class="ic">${I.back}</span><span><b>Versión clásica</b><small>La primera versión de la app, con tu mismo avance</small></span>${I.chev.replace("<svg", '<svg class="chev"')}</a>${mi("reset", "reset", "Reiniciar álbum", "Borra tus láminas de este celular")}</section><p class="foot">Mapa del Multiverso · versión ${VERSION} · catálogo al ${fmt(S.cat.actualizado)}<br>Proyecto de fans, sin afiliación con Marvel, Disney ni Sony.</p>`;
 }
 function pendingSheet() {
   const P = S.cat.pendientes || {}, soon = S.T.filter(t => !t.out).sort((a, b) => a.estreno.localeCompare(b.estreno));
@@ -233,14 +246,14 @@ function aboutSheet() {
 function titleSheet(id) {
   const t = S.byId.get(id); if (!t) return;
   const on = S.isSeen(t), L = S.lineas[t.linea], inR = S.ruta && S.ruta.titulos.find(x => x.id === id), sts = S.stations.filter(s => s.ids.includes(id)), d = daysTo(t.estreno);
-  openSheet(esc(t.titulo), `<p><span class="lanechip" style="--c:${LCOL[t.linea]}"><i></i>${esc(L.nombre)}</span></p><dl class="facts"><dt>Tipo</dt><dd>${TY[t.tipo]}</dd><dt>Estreno</dt><dd>${fmt(t.estreno)}${!t.out && t.estreno.length > 7 ? ` · en ${plural(d, "día", "días")}` : ""}</dd><dt>En la historia</dt><dd>${esc(t.cuando)}</dd>${t.plataforma ? `<dt>Dónde</dt><dd>${esc(t.plataforma)}</dd>` : ""}${inR ? `<dt>Duración</dt><dd>${inR.aprox ? "≈ " : ""}${hm(inR.min)}</dd>` : ""}</dl>${t.conexion ? `<div class="box"><b>Conexión</b><br>${esc(t.conexion)}</div>` : ""}${inR ? `<div class="box"><b>Por qué está en la ${esc(S.ruta.nombre)}</b><br>${esc(inR.por_que)}</div>` : ""}${sts.length ? `<div class="box"><b>Estaciones del mapa</b><br>${sts.map(s => esc(s.titulo)).join(" · ")}</div>` : ""}${L.fuera_de_canon ? `<p class="lead" style="font-size:14px">Esta línea no está en el orden oficial de Disney+.</p>` : ""}<div class="btns" style="margin-top:14px">${t.out ? `<button class="btn ${on ? "" : "main"}" type="button" data-act="toggle" data-id="${id}" data-close-after="1">${on ? "Quitar lámina" : I.check + "Ya la vi"}</button>` : `<button class="btn" type="button" disabled>Se estrena el ${fmt(t.estreno)}</button>`}</div>`);
+  openSheet(esc(t.titulo), `<p><span class="lanechip" style="--c:${LCOL[t.linea]}"><i></i>${esc(L.nombre)}</span></p><dl class="facts"><dt>Tipo</dt><dd>${TY[t.tipo]}</dd><dt>Estreno</dt><dd>${fmt(t.estreno)}${!t.out && (t.estreno.length > 7 || d >= 60) ? " · " + inDays(d) : ""}</dd><dt>En la historia</dt><dd>${esc(t.cuando)}</dd>${t.plataforma ? `<dt>Dónde</dt><dd>${esc(t.plataforma)}</dd>` : ""}${inR ? `<dt>Duración</dt><dd>${inR.aprox ? "≈ " : ""}${hm(inR.min)}</dd>` : ""}</dl>${t.conexion ? `<div class="box"><b>Conexión</b><br>${esc(t.conexion)}</div>` : ""}${inR ? `<div class="box"><b>Por qué está en la ${esc(S.ruta.nombre)}</b><br>${esc(inR.por_que)}</div>` : ""}${sts.length ? `<div class="box"><b>Estaciones del mapa</b><br>${sts.map(s => esc(s.titulo)).join(" · ")}</div>` : ""}${L.fuera_de_canon ? `<p class="lead" style="font-size:14px">Esta línea no está en el orden oficial de Disney+.</p>` : ""}<div class="btns" style="margin-top:14px">${t.out ? `<button class="btn ${on ? "" : "main"}" type="button" data-act="toggle" data-id="${id}" data-close-after="1">${on ? "Quitar lámina" : I.check + "Ya la vi"}</button>` : `<button class="btn" type="button" disabled>Se estrena el ${fmt(t.estreno)}</button>`}</div>`);
   track("abrio-ficha");
 }
 
 /* ---------- compartir ---------- */
 const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } };
 const shareLink = () => BASE + "#v=" + S.enc(S.payload());
-const shareText = () => { const p = S.totals().pct; return `${S.st.name ? S.st.name + " lleva" : "Llevo"} ${p}% del Mapa del Multiverso Marvel (${RANKS[S.tierOf(p)][1]}). ¿Cuánto llevas tú?`; };
+const shareText = () => { const p = S.totals().pct; return `${S.st.name ? S.st.name + " lleva" : "Llevo"} ${p} % del Mapa del Multiverso Marvel (${RANKS[S.tierOf(p)][1]}). ¿Cuánto llevas tú?`; };
 let blob = null;
 async function shareSheet() {
   const sh = openSheet("Compartir mi avance", `<p class="lead">Se comparte una imagen con tu medalla y un link. Quien lo abra ve tus resultados y puede compararse.</p><img class="prev" id="sprev" alt="Vista previa de la imagen" style="margin:12px 0"><div class="field"><label for="sname">Tu nombre (opcional)</label><input id="sname" maxlength="24" autocomplete="nickname" placeholder="Ej: Camilo" value="${esc(S.st.name)}"></div><div class="btns"><button class="btn main" type="button" data-act="share-go">${I.share}Compartir</button><button class="btn" type="button" data-act="share-copy">Copiar link</button></div><p class="msg" id="smsg" role="status"></p>`);
@@ -258,7 +271,7 @@ async function shareGo() {
   msg(await copy(t + " " + url) ? "Copiado. Pégalo en WhatsApp o donde quieras." : "Mantén presionado para copiar: " + url);
 }
 async function shareApp() {
-  const t = "Te comparto el Mapa del Multiverso: marca todo lo que has visto del UCM como un álbum, sube de rango y prepárate para Avengers: Doomsday.";
+  const t = "Te comparto el Mapa del Multiverso: marca todo lo que has visto del UCM como un álbum y sube de rango" + (S.ruta && S.routeStats().dias >= 0 ? ` antes de ${S.ruta.meta_titulo}.` : ".");
   try { if (navigator.share) { await navigator.share({ title: "Mapa del Multiverso", text: t, url: BASE }); track("compartio-app"); return; } } catch (e) { if (e && e.name === "AbortError") return; }
   toast(await copy(t + " " + BASE) ? "Link de la app copiado" : "Link: " + BASE);
 }
@@ -270,7 +283,7 @@ function showShared(tok) {
   const rows = (Array.isArray(v.l) ? v.l : []).filter(r => Array.isArray(r) && S.lineas[r[0]]).map(([k, n, t]) => { const mine = S.laneStats(k); n = Math.max(0, +n || 0); t = Math.max(1, +t || 1); return `<div class="r" style="--c:${LCOL[k]}"><span>${laneName(k)}</span><span class="bar"><i style="width:${Math.min(100, n / t * 100)}%"></i></span><span>${n}/${t} <small style="color:var(--soft)">· tú ${mine.n}</small></span></div>`; }).join("");
   const g = typeof v.g === "string" ? [...new Set(v.g.split(""))].filter(k => LOGROS[k]) : [];
   const mine = S.totals().pct, started = S.st.seen.size > 0;
-  openSheet(name ? "El álbum de " + esc(name) : "Resultados de un amigo", `<div style="display:flex;align-items:center;gap:14px;margin:8px 0">${medal(tier, 84)}<div><div style="font:800 52px/1 var(--cond);color:var(--red)">${p}%</div><div class="rk${tier}" style="font:800 22px/1.1 var(--cond)">${esc(RANKS[tier][1])}</div></div></div><div class="cmp">${rows}</div>${g.length ? `<p style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">Logros: ${g.map(k => badge(k, 34)).join("")}</p>` : ""}<div class="box">${started ? `Tú llevas ${mine}%. ${mine > p ? "¡Vas ganando!" : mine === p ? "Van empatados." : "Te falta para alcanzarlo."}` : "Tú todavía no empiezas tu álbum."}</div><div class="btns"><button class="btn main" type="button" data-act="shared-start">${started ? "Ver mi álbum" : "Crear mi álbum"}</button>${!standalone ? `<button class="btn" type="button" data-act="install">${I.install}Instalar la app</button>` : ""}</div>`, { onClose: back });
+  openSheet(name ? "El álbum de " + esc(name) : "Resultados de un amigo", `<div style="display:flex;align-items:center;gap:14px;margin:8px 0">${medal(tier, 84)}<div><div style="font:800 52px/1 var(--cond);color:var(--red)">${p}%</div><div class="rk${tier}" style="font:800 22px/1.1 var(--cond)">${esc(RANKS[tier][1])}</div></div></div><div class="cmp">${rows}</div>${g.length ? `<p style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">Logros: ${g.map(k => badge(k, 34)).join("")}</p>` : ""}<div class="box">${started ? `Tú llevas ${mine} %. ${mine > p ? "¡Vas ganando!" : mine === p ? "Van empatados." : `Te faltan ${plural(p - mine, "punto", "puntos")} para alcanzarlo.`}` : "Tú todavía no empiezas tu álbum."}</div><div class="btns"><button class="btn main" type="button" data-act="shared-start">${started ? "Ver mi álbum" : "Crear mi álbum"}</button>${!standalone ? `<button class="btn" type="button" data-act="install">${I.install}Instalar la app</button>` : ""}</div>`, { onClose: back });
   track("abrio-link-compartido");
 }
 
@@ -354,7 +367,7 @@ function stats(cat) {
   if (!/^[a-z0-9-]{2,40}$/.test(code) || /^(localhost|127\.)/.test(location.hostname)) return;
   window.__gflush = () => { const g = window.goatcounter; if (!g || !g.count) return; while (window.__gq.length) { const n = window.__gq.shift(); g.count({ path: n, title: n, event: true }); } };
   const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js"; sc.dataset.goatcounter = "https://" + code + ".goatcounter.com/count"; sc.onload = () => setTimeout(window.__gflush, 300); document.head.appendChild(sc);
-  track("v2-abierta"); if (standalone) track("abierta-como-app");
+  track("app-abierta"); if (standalone) track("abierta-como-app");
 }
 
 boot();

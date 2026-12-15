@@ -1,5 +1,15 @@
 # Cambios
 
+## 2.0.0 · 2026-12-14
+La versión 2 pasa a ser la app principal. La versión 1 sigue disponible en `/v1/` con el mismo avance, y quien tenga guardada la dirección `/v2/` llega solo a la nueva.
+- Catálogo actualizado: Avengers: Doomsday se estrena en Chile el 17 de diciembre (la Ruta Doomsday ahora cuenta hasta ese día); nuevas fechas de Your Friendly Neighborhood Spider-Man T2 (13 ene 2027) y Spider-Man: Beyond the Spider-Verse (18 jun 2027); Daredevil: Born Again T3 confirmada como temporada final; Wonder Man pasa a línea cerrada.
+- Se agregan los estrenos de 2028 ya fechados: X-Men, Ghost Rider y Black Panther 3.
+- «Lo que falta» al día: anunciados sin fecha, líneas cerradas y lo que queda fuera del mapa.
+- Revisión completa de ortografía y redacción en el catálogo, la app y la documentación.
+- Los estrenos lejanos muestran «en 5 meses» o «en más de un año» en vez de cientos de días.
+- Si la app queda abierta y cambia el día, se recarga sola el catálogo (por ejemplo, el día de un estreno).
+- Nueva imagen para la vista previa del link.
+
 ## 2.0.0-beta · 2026-12-05
 Versión 2 reconstruida desde cero, publicada en `/v2/` junto a la versión 1 (comparten el avance).
 - App con pestañas: Inicio, Álbum, Mapa, Logros y Más; riel lateral en escritorio.
@@ -10,7 +20,6 @@ Versión 2 reconstruida desde cero, publicada en `/v2/` junto a la versión 1 (c
 - Más: instalar, invitar, respaldo, lo que falta, cómo funciona y reiniciar con Deshacer.
 - Fuentes propias (sin depender de Google Fonts), modo sin conexión propio y accesibilidad (teclado, lectores de pantalla, movimiento reducido).
 - Compatible con la v1: mismo avance, mismos códigos de respaldo (MV1) y mismos links para compartir.
-
 
 ## 1.6.0 · 2026-12-03
 - Ruta Doomsday: la lista oficial de Disney+ para prepararse antes de Avengers: Doomsday (14 películas y Loki), con duración de cada título, horas por ver, días al estreno y ritmo diario sugerido. Celebración al completarla.

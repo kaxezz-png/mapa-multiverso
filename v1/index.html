@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c8101f">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Multiverso">
+<meta name="robots" content="noindex">
+<meta name="description" content="Marca todo lo que has visto del UCM como un álbum: 125 películas y series en 5 líneas del multiverso, medallas, logros y la Ruta Doomsday.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mapa del Multiverso">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Mapa del Multiverso Marvel: ¿cuánto has visto?">
+<meta property="og:description" content="Marca todo lo que has visto del UCM, sube de rango y prepárate para Avengers: Doomsday con la ruta oficial.">
+<meta property="og:url" content="https://kaxezz-png.github.io/mapa-multiverso/v1/">
+<meta property="og:image" content="https://kaxezz-png.github.io/mapa-multiverso/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa del Multiverso Marvel: seis líneas de metro de colores que se juntan en una estación">
+<meta name="twitter:card" content="summary_large_image">
+<title>Mapa del Multiverso Marvel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fan que presenta con entusiasmo pero con datos exactos.
+   IDEA: un plano de metro del multiverso: cada universo es una línea y cada crossover es una estación de combinación.
+   PICTURE: plano vertical con 6 líneas que bajan por los años y convergen en la terminal Doomsday / Secret Wars.
+   COLOUR and TYPE: rojo cómic dominante, blanco/papel, cada línea con su color de metro; Barlow Condensed + Barlow.
+   LAYOUT: banda roja con título, plano + lista de estaciones, luego catálogo filtrable y "lo que falta". */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121317);--ink:light-dark(#15161a,#f2f2f0);--soft:light-dark(#5b5d66,#a9abb3);--line:light-dark(#e4e4e0,#2a2c33);--card:light-dark(#f6f6f3,#1a1c21);--red:#c8101f;
+--L616:#e0182d;--Lnet:light-dark(#15161a,#f2f2f0);--Labc:#1e6fd9;--Lotr:#0f9d9a;--Lfox:#f07c00;--Lsony:#8a4fd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--red);color:#fff}
+header h1{font-size:clamp(36px,6vw,52px)}
+header p{max-width:62ch;margin:.6em 0 0;font-size:17px;opacity:.95}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:6px;border-radius:3px;display:inline-block;outline:1.5px solid rgba(255,255,255,.7)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:32px;align-items:start}
+.fig{position:relative;height:960px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stations{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.stations li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.num{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font:800 14px "Barlow Condensed",sans-serif;background:var(--bg)}
+.stations b{display:block;font-size:16px}
+.stations small{color:var(--soft);font-size:14px}
+.dots{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.dots i{width:10px;height:10px;border-radius:50%;display:inline-block}
+h2{font-size:clamp(30px,4vw,40px);margin-bottom:10px}
+.lead{color:var(--soft);max-width:70ch;margin:0 0 18px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.controls button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.controls button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.controls button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.controls i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sep{width:100%;height:0}
+.lane{margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.lane h3{font-size:26px}
+.lane i{width:34px;height:8px;border-radius:4px;flex:none}
+.lanenote{color:var(--soft);margin:0 0 8px;font-size:15px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);position:relative}
+.row .when{font:600 15px "Barlow Condensed",sans-serif;color:var(--soft);padding-left:14px;border-left:5px solid var(--c)}
+.row .t{font-weight:600;font-size:17px}
+.row .m{color:var(--soft);font-size:14px}
+.row .c{font-size:15px;margin-top:2px}
+.row .c::before{content:"⇄ ";color:var(--c);font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--red);color:#fff;margin-left:6px;vertical-align:2px}
+.tag.semi{background:var(--line);color:var(--ink)}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.todo section{background:var(--card);border-radius:14px;padding:18px}
+.todo h3{font-size:22px;margin-bottom:8px}
+.todo ul{margin:0;padding-left:18px}.todo li{margin:4px 0}
+.date{white-space:nowrap;font-weight:600}
+footer{color:var(--soft);font-size:14px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;max-width:1240px;margin:0 auto;font:800 clamp(28px,4vw,40px)/1.05 "Barlow Condensed",sans-serif}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"▾";flex:none;width:44px;height:44px;display:grid;place-items:center;font:800 22px Barlow,sans-serif;opacity:.8}
+.fold:not([open])>summary::after{content:"▴"}
+.fold[open]>summary{margin-bottom:14px}
+.fold>summary:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:8px}
+.fold.hd>summary{font-size:20px;margin-top:12px}
+.fold.hd[open]>summary{margin-bottom:4px}
+.album{position:sticky;top:0;z-index:5;background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin:6px 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.tog{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);font:800 22px Barlow,sans-serif;cursor:pointer;display:grid;place-items:center}
+.tog:focus-visible{outline:3px solid var(--red)}
+.album.full .count{margin-right:40px}
+.mini{display:none}
+.album.min{display:block;padding:8px 56px 8px 14px;border-radius:12px;cursor:pointer}
+.album.min>*:not(.mini):not(.tog){display:none}
+.album.min .mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.album.min .tog{top:50%;transform:translateY(-50%)}
+.mini b{font:800 18px/1.1 "Barlow Condensed",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini span{font:800 18px "Barlow Condensed",sans-serif;color:var(--red)}
+.mini .bar{height:6px}
+.medal{width:68px;height:68px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+.medal svg,.md{display:block}
+.md.t4,.md.t5,.md.t6{filter:drop-shadow(0 0 6px rgba(242,201,76,.45))}
+.md.t7{filter:drop-shadow(0 0 10px rgba(142,68,239,.55))}
+.md .r7{transform-origin:50px 46px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.md.lock{filter:grayscale(1);opacity:.28}
+.rank.t2,.rank.t3,.rk2,.rk3{color:light-dark(#5d6470,#d9dee6)}
+.rank.t4,.rank.t5,.rank.t6,.rk4,.rk5,.rk6{color:light-dark(#9a6f00,#f2c94c)}
+.rank.t4,.rank.t5,.rank.t6{font-size:26px}
+.rank.t7,.rk7{background:linear-gradient(90deg,#8e44ef,#1e88e5,#e53935,#fb8c00,#fdd835,#43a047,#8e44ef);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.rank.t7{font-size:24px}
+@keyframes shine{to{background-position:200% 0}}
+.mini b{display:flex;align-items:center;gap:8px;min-width:0}.mini b svg{flex:none}.mini b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vit{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;justify-self:start;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;margin:0 0 16px}
+.vgrid div{display:grid;justify-items:center;text-align:center;gap:4px;font-size:13px;line-height:1.2}
+.vgrid b{font-size:13px}.vgrid small{color:var(--soft);font-size:13px}
+.cel .sheet{text-align:center;position:relative;overflow:hidden;align-self:center}
+.modal.cel{align-items:center}
+.cel .burst{position:absolute;left:50%;top:150px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(242,201,76,.18) 0 6deg,transparent 6deg 18deg);pointer-events:none}
+.cel .big{position:relative;display:grid;place-items:center;margin:6px 0 4px}
+.cel .kick{color:var(--soft);font-weight:600;margin:4px 0 0;position:relative}
+.cel h2{font-size:34px;margin:2px 0 6px;position:relative}
+.cel .sub{position:relative}
+@media(prefers-reduced-motion:no-preference){.cel.on .big{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}.cel.on .burst{animation:spin 14s linear infinite}@keyframes pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}}
+@media(prefers-reduced-motion:reduce){.md .r7,.rank.t7,.rk7{animation:none}}
+
+.rank{font:800 24px/1.05 "Barlow Condensed",sans-serif}
+.next{color:var(--soft);font-size:14px}
+.bar{grid-column:1/-1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c8101f,#f07c00);border-radius:6px;transition:width .5s}
+.count{font:800 22px "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}
+.reset{font:600 14px Barlow,sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.ranks{grid-column:1/-1;display:grid}
+.ranks span{font-size:13px;padding:2px 9px;border-radius:10px;border:1.5px dashed var(--line);color:var(--soft)}
+.ranks span.got{border-style:solid;border-color:var(--red);color:var(--ink);font-weight:600}
+.chk{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px dashed var(--soft);background:none;cursor:pointer;display:grid;place-items:center;font:800 15px "Barlow Condensed",sans-serif;color:var(--soft);padding:0}
+.chk[aria-checked=true]{border:0;background:var(--c);color:#fff;transform:rotate(-8deg);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.chk:disabled{opacity:.35;cursor:default}
+.chk:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{grid-template-columns:8.5em minmax(0,1fr) 44px}
+.row.seen .t{text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px}
+.lane .lp{margin-left:auto;font:600 15px "Barlow Condensed",sans-serif;color:var(--soft);white-space:nowrap}
+.lane .lp.done{color:var(--red)}
+.lw{position:relative;isolation:isolate;border-radius:18px;padding:2px 14px 10px;margin:18px 0;overflow:hidden;border:1px solid var(--line)}
+.lw::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--o,.6);transition:opacity .6s}
+.lw .row:first-of-type{border-top:0}
+.lw-a::before{background:radial-gradient(ellipse at 0 0,rgba(224,24,45,.22),transparent 55%),repeating-conic-gradient(from 90deg at 0 0,rgba(224,24,45,.13) 0 .8deg,transparent .8deg 5deg);-webkit-mask-image:radial-gradient(circle at 0 0,#000,transparent 75%);mask-image:radial-gradient(circle at 0 0,#000,transparent 75%)}
+.lw-s::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cpath d='M400 0L400.0 420.0M400 0L327.1 413.6M400 0L256.4 394.7M400 0L190.0 363.7M400 0L130.0 321.7M400 0L78.3 270.0M400 0L36.3 210.0M400 0L5.3 143.6M400 0L-13.6 72.9M400 0L-20.0 0.0M400.0 40.0Q396.9 34.9 393.1 39.4Q390.9 33.9 386.3 37.6Q385.2 31.8 380.0 34.6Q379.9 28.7 374.3 30.6Q375.2 24.8 369.4 25.7Q371.3 20.1 365.4 20.0Q368.2 14.8 362.4 13.7Q366.1 9.1 360.6 6.9Q365.1 3.1 360.0 0.0M400.0 82.0Q393.7 71.6 385.8 80.8Q381.4 69.4 372.0 77.1Q369.6 65.2 359.0 71.0Q358.8 58.9 347.3 62.8Q349.2 50.8 337.2 52.7Q341.1 41.2 329.0 41.0Q334.8 30.4 322.9 28.0Q330.6 18.6 319.2 14.2Q328.4 6.3 318.0 0.0M400.0 124.0Q390.5 108.3 378.5 122.1Q371.9 105.0 357.6 116.5Q354.1 98.5 338.0 107.4Q337.6 89.0 320.3 95.0Q323.1 76.9 305.0 79.7Q311.0 62.4 292.6 62.0Q301.5 45.9 283.5 42.4Q295.0 28.1 277.9 21.5Q291.7 9.5 276.0 0.0M400.0 166.0Q387.3 145.0 371.2 163.5Q362.3 140.6 343.2 156.0Q338.5 131.9 317.0 143.8Q316.5 119.2 293.3 127.2Q297.1 102.9 272.8 106.7Q280.8 83.5 256.2 83.0Q268.1 61.5 244.0 56.8Q259.4 37.7 236.5 28.8Q255.0 12.7 234.0 0.0M400.0 208.0Q384.1 181.6 363.9 204.8Q352.8 176.1 328.9 195.5Q322.9 165.3 296.0 180.1Q295.4 149.4 266.3 159.3Q271.1 128.9 240.7 133.7Q250.6 104.6 219.9 104.0Q234.7 77.1 204.5 71.1Q223.9 47.2 195.2 36.1Q218.4 15.9 192.0 0.0M400.0 250.0Q380.9 218.3 356.6 246.2Q343.3 211.7 314.5 234.9Q307.4 198.6 275.0 216.5Q274.3 179.5 239.3 191.5Q245.0 155.0 208.5 160.7Q220.5 125.7 183.5 125.0Q201.4 92.6 165.1 85.5Q188.3 56.7 153.8 43.4Q181.7 19.1 150.0 0.0M400.0 292.0Q377.7 255.0 349.3 287.6Q333.7 247.3 300.1 274.4Q291.8 232.0 254.0 252.9Q253.2 209.7 212.3 223.7Q219.0 181.0 176.3 187.7Q190.3 146.8 147.1 146.0Q168.0 108.2 125.6 99.9Q152.7 66.3 112.4 50.7Q145.0 22.3 108.0 0.0M400.0 334.0Q374.5 291.7 342.0 328.9Q324.2 282.8 285.8 313.9Q276.3 265.4 233.0 289.3Q232.1 239.8 185.3 255.9Q193.0 207.0 144.1 214.7Q160.2 167.9 110.7 167.0Q134.6 123.7 86.1 114.2Q117.2 75.8 71.1 58.0Q108.3 25.5 66.0 0.0M400.0 376.0Q371.3 328.4 334.7 370.3Q314.7 318.4 271.4 353.3Q260.7 298.7 212.0 325.6Q210.9 270.0 158.3 288.0Q166.9 233.1 112.0 241.7Q130.0 189.1 74.4 188.0Q101.3 139.3 46.7 128.6Q81.6 85.3 29.7 65.3Q71.6 28.7 24.0 0.0M400.0 418.0Q368.1 365.0 327.4 411.6Q305.2 354.0 257.0 392.8Q245.1 332.1 191.0 362.0Q189.8 300.2 131.3 320.2Q140.9 259.1 79.8 268.7Q99.8 210.2 38.0 209.0Q67.9 154.9 7.2 143.0Q46.0 94.8 -11.6 72.6Q35.0 31.9 -18.0 0.0' fill='none' stroke='%238a4fd8' stroke-opacity='.7' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right top/min(420px,90%) auto,radial-gradient(circle at 100% 0,rgba(138,79,216,.18),transparent 45%)}
+.lw-o::before{background:radial-gradient(1.6px 1.6px at 20px 30px,rgba(15,157,154,.9),transparent),radial-gradient(1px 1px at 90px 80px,rgba(15,157,154,.8),transparent),radial-gradient(2px 2px at 160px 40px,rgba(240,124,0,.6),transparent),radial-gradient(1.2px 1.2px at 130px 150px,rgba(138,79,216,.8),transparent),radial-gradient(1px 1px at 50px 190px,rgba(15,157,154,.8),transparent),radial-gradient(1.4px 1.4px at 200px 120px,rgba(224,24,45,.6),transparent);background-size:230px 230px;-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.35));mask-image:linear-gradient(#000,rgba(0,0,0,.35))}
+.lw-o::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:340px;height:340px;right:-110px;top:-110px;border-radius:50%;border:2px solid rgba(15,157,154,.55);box-shadow:0 0 0 22px rgba(15,157,154,.07),0 0 0 50px rgba(138,79,216,.05),0 0 60px rgba(15,157,154,.25) inset;opacity:var(--o,.6)}
+.lw-f::before{background:repeating-linear-gradient(135deg,rgba(240,124,0,.22) 0 12px,transparent 12px 30px);-webkit-mask-image:linear-gradient(100deg,#000,rgba(0,0,0,.25) 75%);mask-image:linear-gradient(100deg,#000,rgba(0,0,0,.25) 75%)}
+.lw-b::before{background:repeating-linear-gradient(0deg,rgba(30,111,217,.16) 0 2px,transparent 2px 6px),radial-gradient(ellipse at 50% 0,rgba(30,111,217,.22),transparent 60%);-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.3) 80%);mask-image:linear-gradient(#000,rgba(0,0,0,.3) 80%)}
+.lw.done{border-color:var(--lc)}
+.lw.mix{padding-top:8px}
+
+.controls .fc{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 38%,var(--card)) var(--p),var(--card) var(--p));transition:background .4s}
+.controls .fc[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 38%,var(--card)) var(--p),var(--card) var(--p));color:var(--ink);border:2.5px solid var(--ink)}
+.controls .fc .fn{font-weight:800;color:color-mix(in srgb,var(--lc) var(--p),var(--soft))}
+.controls .fc.full{background:var(--lc);color:#fff;border-color:var(--lc)}
+.controls .fc.full .fn{color:#fff}.controls .fc.full i{outline:2px solid #fff}
+.controls .fc.full[aria-pressed=true]{border-color:var(--ink)}
+.lane .lp{color:color-mix(in srgb,var(--lc) var(--p),var(--soft))!important}
+
+.wichk{display:flex;align-items:center;gap:10px;margin:4px 0;cursor:pointer}
+.wichk input{width:22px;height:22px;accent-color:var(--Lotr);flex:none}
+.apoyo{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.inst{display:none;align-items:center;gap:10px;margin-top:16px;min-height:48px;padding:0 20px 0 16px;border-radius:24px;border:0;background:#fff;color:#b30f20;font:700 17px Barlow,sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.inst.on{display:inline-flex}
+.inst svg{width:22px;height:22px;flex:none}
+.inst:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);padding:12px}
+.modal.on{display:flex}
+.sheet{background:var(--bg);color:var(--ink);width:min(100%,480px);border-radius:22px;padding:22px 20px 18px;max-height:90vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.sheet h2{font-size:28px;margin:0 0 6px}
+.sheet .sub{color:var(--soft);margin:0 0 14px}
+.steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px}
+.steps .n{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 18px "Barlow Condensed",sans-serif}
+.steps svg{width:22px;height:22px;vertical-align:-5px;margin:0 2px}
+.steps b{white-space:nowrap}
+.sheet .close{width:100%;min-height:48px;border-radius:24px;border:0;background:var(--ink);color:var(--bg);font:700 16px Barlow,sans-serif;cursor:pointer}
+.sheet .warn{background:color-mix(in srgb,var(--red) 14%,var(--card));border-radius:14px;padding:12px;margin:0 0 14px;font-size:15px}
+@media(prefers-reduced-motion:no-preference){.modal.on .sheet{animation:up .25s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.hbtns .inst{margin-top:0}
+.shapp{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:24px;border:2px solid #fff;background:transparent;color:#fff;font:700 16px Barlow,sans-serif;cursor:pointer}
+.shapp svg,.share svg{width:20px;height:20px;flex:none}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.share{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--red);color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer}
+.share:focus-visible,.shapp:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.prev{width:100%;border-radius:14px;display:block;margin:0 0 12px;aspect-ratio:4/5;background:var(--card)}
+.sheet label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.sheet input[type=text]{width:100%;min-height:46px;font:16px Barlow,sans-serif;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 12px}
+.brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 10px}
+.brow button{min-height:48px;border-radius:24px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:700 15px Barlow,sans-serif;cursor:pointer}
+.brow button.main{background:var(--red);border-color:var(--red);color:#fff}
+.vres{display:grid;gap:8px;margin:0 0 14px}
+.vres .big{font:800 56px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.vres .rk{font:800 24px/1.1 "Barlow Condensed",sans-serif}
+.vbar{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px}
+.vbar span:nth-child(2){height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.vbar i{display:block;height:100%}
+.vme{color:var(--soft);font-size:15px;margin:0 0 12px}
+.msg{min-height:20px;color:var(--soft);font-size:14px;margin:0 0 8px;text-align:center}
+.rcard{border-radius:18px;padding:18px;margin:8px 0 14px;background:linear-gradient(135deg,#1b0709,#c8101f 140%);color:#fff;position:relative;overflow:hidden}
+.rcard::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 5deg,transparent 5deg 15deg);pointer-events:none}
+.rcard h3{font-size:30px;margin:0 0 4px}
+.rcard .src{font-size:14px;opacity:.85;margin:0 0 12px;max-width:52ch}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.rstats div{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px}
+.rstats b{display:block;font:800 26px/1.1 "Barlow Condensed",sans-serif}
+.rstats span{font-size:13px;opacity:.85}
+.rpace{font-weight:600;margin:0}
+.rbar{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;margin:0 0 12px}.rbar i{display:block;height:100%;background:#fff;border-radius:5px;transition:width .5s}
+.why{font-size:15px;margin-top:2px}
+.dur{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.banner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--card);border:2px solid var(--red);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.banner b{font:800 22px/1.1 "Barlow Condensed",sans-serif;display:block}
+.banner span{color:var(--soft);font-size:15px}
+.banner button{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--red);color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:600px){.banner{grid-template-columns:minmax(0,1fr)}.banner button{justify-self:start}}
+.bk{display:grid;gap:8px;margin:0 0 14px}
+.bk textarea,.bk input{width:100%;font:15px/1.4 "DejaVu Sans Mono",ui-monospace,monospace;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.bk textarea{min-height:76px;resize:none;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font:600 16px Barlow,sans-serif;z-index:9;max-width:min(92vw,460px);text-align:center;transition:transform .35s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.ask{grid-column:1/-1;font-size:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.ask.on{display:flex}.ask button{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}
+@media(max-width:600px){.row{grid-template-columns:6.6em minmax(0,1fr) 44px}.album{grid-template-columns:auto minmax(0,1fr)}.count{grid-column:2;text-align:left}.medal{width:48px;height:48px;font-size:18px}.rank{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.toast,.bar i{transition:none}}
+@media(max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:5.6em minmax(0,1fr) 44px;gap:10px}.fig{height:900px}}
+@media(prefers-reduced-motion:no-preference){.trk{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 1.6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Mapa del Multiverso Marvel: 5 líneas que terminan en Doomsday</h1>
+<div class="hbtns"><button class="inst" id="inst" type="button" hidden style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar la app en mi celular</button><button class="shapp" id="shapp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir la app</button><a class="shapp" href="../" style="text-decoration:none">Ir a la versión nueva</a></div>
+<details class="fold hd" data-f="intro" open><summary>Cómo leer este mapa</summary><p>Todo lo que el UCM considera parte de su historia, sea de Marvel Studios, Netflix, ABC, Sony o Fox. Cada línea es un universo o un bloque de producción; cada estación numerada es un punto donde se conectan. <span id="upd"></span></p>
+<div class="legend" id="legend"></div></details>
+</div></header>
+
+<div class="band"><details class="fold" data-f="map" open><summary>Mapa del multiverso y estaciones</summary><div class="wrap mapgrid">
+<div class="fig" id="fig"><svg id="map" role="img" aria-label="Plano tipo metro de las líneas del multiverso Marvel y sus conexiones, de 1998 a 2027"></svg></div>
+<div>
+<h2>Estaciones de combinación</h2>
+<p class="lead">Los años del plano son de estreno: así se ve cuándo cada universo "tocó" la línea principal.</p>
+<ol class="stations" id="stations"></ol>
+</div>
+</div></details></div>
+
+<div class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>El listado completo</h2>
+<p class="lead">"Historia" ordena cada línea según cuándo ocurre dentro del universo (la línea principal sigue el orden oficial de Disney+; los años después de Endgame son aproximados). "Estreno" junta todo por fecha de salida.</p>
+<div class="album full" id="album"><button class="tog" id="tog" aria-expanded="true" aria-label="Minimizar panel de avance">▾</button><div class="mini"><b id="mrank"></b><span id="mpct"></span><div class="bar"><i id="mbar" style="width:0"></i></div></div><button class="medal" id="medal" type="button" aria-label="Ver mis medallas"></button><div><div class="rank" id="rank"></div><div class="next" id="nextr"></div></div><div class="count" id="count"></div><div class="bar"><i id="barfill" style="width:0"></i></div><div class="ranks" id="ranks"></div><div class="acts"><button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir mi avance</button><button class="vit" id="bkb" type="button" style="grid-column:auto">Respaldo</button><button class="reset" id="reset">Reiniciar mi álbum</button></div><div class="ask" id="ask">¿Borrar todo lo marcado? <button id="yes">Sí, borrar</button><button id="no">Cancelar</button></div></div>
+<p class="lead" style="margin-top:-4px">Toca el círculo de cada título para pegar su lámina. Tu avance queda guardado en este navegador y cuenta igual en cualquier orden.</p>
+<div class="banner" id="rbanner" hidden></div>
+<div class="controls" id="mode"></div>
+<div class="controls" id="filters"></div>
+<div id="list"></div>
+</div></div>
+
+<div class="band" style="background:var(--card)"><details class="fold" data-f="todo" open><summary>Lo que falta</summary><div class="wrap">
+
+<p class="lead">Lo que viene, lo que quedó sin fecha y lo que se cerró para siempre.</p>
+<div class="todo">
+<section><h3>Con fecha</h3><ul id="pf"></ul></section>
+<section><h3>Anunciado, sin fecha</h3><ul id="ps"></ul></section>
+<section><h3>Líneas cerradas</h3><ul id="pc"></ul></section>
+<section><h3>Fuera del mapa</h3><ul id="po"></ul></section>
+</div>
+</div></details></div>
+
+
+<div class="modal" id="imodal" role="dialog" aria-modal="true" aria-labelledby="ititle"><div class="sheet"><h2 id="ititle">Instalar la app</h2><p class="sub">Queda con su ícono en tu pantalla y funciona sin internet. Es gratis y no ocupa casi espacio.</p><div id="ibody"></div><button class="close" id="iclose" type="button">Entendido</button></div></div>
+<div class="modal" id="mmodal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet"><h2 id="mtitle">Mis medallas</h2><p class="sub" id="msub"></p><div class="vgrid" id="vgrid"></div><h3 style="font-size:24px;margin:4px 0 4px">Logros de línea</h3><p class="sub" style="margin:0 0 12px">Se ganan al ver todos los títulos estrenados de una línea.</p><div class="vgrid" id="vgrid2"></div><button class="close" id="mclose" type="button">Cerrar</button></div></div>
+<div class="modal cel" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="ctitle"><div class="sheet"><div class="burst" aria-hidden="true"></div><p class="kick">¡Ascendiste!</p><div class="big" id="cbig"></div><h2 id="ctitle"></h2><p class="sub" id="csub"></p><div class="brow"><button class="main" id="cshare" type="button">Compartir</button><button id="cok" type="button">Seguir</button></div></div></div>
+<div class="modal" id="bmodal" role="dialog" aria-modal="true" aria-labelledby="btitle"><div class="sheet"><h2 id="btitle">Respaldo de tu álbum</h2><p class="sub">Guarda este código (por ejemplo, mándatelo por WhatsApp). Si cambias de celular o se borra tu avance, pégalo abajo y lo recuperas.</p><div class="bk"><label for="bcode">Tu código de respaldo</label><textarea id="bcode" readonly></textarea><div class="brow"><button class="main" id="bcopy" type="button">Copiar código</button><button id="bsend" type="button">Enviármelo</button></div></div><div class="bk"><label for="bin">Recuperar avance en este celular</label><input id="bin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí un código MV1-…"><div class="brow"><button id="bload" type="button">Recuperar</button></div></div><p class="msg" id="bmsg" role="status"></p><button class="close" id="bclose" type="button">Cerrar</button></div></div>
+<div class="modal" id="smodal" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="sheet"><h2 id="stitle">Compartir mi avance</h2><p class="sub">Se comparte una imagen con tu porcentaje y un link. Quien lo abra ve tus resultados y puede crear su propio álbum.</p><img class="prev" id="sprev" alt="Vista previa de la imagen que se va a compartir"><label for="sname">Tu nombre (opcional)</label><input type="text" id="sname" maxlength="24" autocomplete="nickname" placeholder="Ej: Camilo"><div class="brow"><button class="main" id="sgo" type="button">Compartir</button><button id="scopy" type="button">Copiar link</button></div><p class="msg" id="smsg" role="status"></p><button class="close" id="sclose" type="button">Cerrar</button></div></div>
+<div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle"><div class="sheet"><h2 id="vtitle">Resultados</h2><p class="sub" id="vsub"></p><div class="vres" id="vres"></div><p class="vme" id="vme"></p><div class="brow"><button class="main" id="vstart" type="button">Crear mi álbum</button><button id="vinst" type="button">Instalar la app</button></div><button class="close" id="vclose" type="button">Cerrar</button></div></div>
+<footer class="band"><div class="wrap"><p style="margin:0 0 8px">Proyecto de fans, sin afiliación con Marvel, Disney ni Sony. No usa imágenes oficiales; los nombres se mencionan solo para identificar cada título. Las visitas se cuentan de forma anónima, sin cookies.</p><p id="apoyo" style="margin:0 0 8px"></p>Los nombres de los universos (Tierra-616, 838, 828, 10005) son los que usan las mismas películas. Los años "dentro de la historia" de la Fase 4 en adelante son aproximados.</div></footer>
+
+<script>
+window.track=(n)=>{(window.__gq=window.__gq||[]).push(n);window.__gflush&&window.__gflush()};
+</script>
+<script>
+(async()=>{
+const CAT=await fetch("../data/catalogo.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+{const code=((CAT.estadisticas||{}).goatcounter||"").trim().toLowerCase();
+if(/^[a-z0-9-]{2,40}$/.test(code)&&!/^(localhost|127\.)/.test(location.hostname)){
+ window.__gflush=()=>{const g=window.goatcounter;if(!g||!g.count)return;while(window.__gq&&window.__gq.length){const n=window.__gq.shift();g.count({path:n,title:n,event:true})}};
+ const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter="https://"+code+".goatcounter.com/count";sc.onload=()=>setTimeout(window.__gflush,300);document.head.appendChild(sc);
+ if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)window.track("abierta-como-app");
+}}
+const L={};for(const [k,v] of Object.entries(CAT.lineas))L[k]={n:v.nombre,s:v.corto,v:v.color,note:v.nota,semi:v.fuera_de_canon};
+const order=CAT.orden_lineas;
+const TY={P:"Película",S:"Serie",E:"Especial",A:"Animada",C:"Cortos"};
+const hoy=new Date().toLocaleDateString("sv-SE");
+const D=CAT.titulos.map(x=>({id:x.id,k:x.linea,t:x.titulo,h:x.cuando,r:x.estreno,ty:x.tipo,p:x.plataforma||"",c:x.conexion||"",st:x.estreno>hoy?"next":""}));
+const ST=CAT.estaciones.map(x=>({y:x.anio,l:x.lineas,t:x.titulo,d:x.detalle,term:x.terminal}));
+const SPAN=CAT.mapa.tramos,MERGE=CAT.mapa.uniones;
+const MON=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const fmt=r=>{const p=r.split("-");return (p[2]?(+p[2])+" ":"")+(p[1]?MON[+p[1]-1]+" ":"")+p[0]};
+const col=k=>getComputedStyle(document.documentElement).getPropertyValue(L[k].v).trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("legend").innerHTML=order.map(k=>`<span><i style="background:var(${L[k].v})"></i>${esc(L[k].n)}</span>`).join("");
+document.getElementById("stations").innerHTML=ST.map((s,i)=>`<li><span class="num">${s.term?"T":i+1}</span><div><b>${esc(s.t)}<span class="dots">${s.l.map(k=>`<i style="background:var(${L[k].v})"></i>`).join("")}</span></b><small>${esc(s.d)}</small></div></li>`).join("");
+
+const WI=[];
+let seen={},wis={};
+try{seen=JSON.parse(localStorage.getItem("mm-seen")||"{}");wis=JSON.parse(localStorage.getItem("mm-wi")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("mm-seen",JSON.stringify(seen));localStorage.setItem("mm-wi",JSON.stringify(wis))}catch(e){}};
+const keyOf=d=>d.k+"|"+d.t;
+const WIall=WI.flatMap(([h,eps],si)=>eps.map((e,i)=>"T"+(si+1)+"E"+(i+1)));
+const drawWI=()=>{};
+const RANKS=[[0,"Civil de Nueva York"],[5,"Recluta de S.H.I.E.L.D."],[15,"Agente de campo"],[30,"Vengador en entrenamiento"],[50,"Vengador oficial"],[70,"Guardián de la Galaxia"],[85,"Hechicero Supremo"],[100,"¡Estás al día! Vigilante del Multiverso"]];
+{const OLD=[9,9,8];if(Object.keys(wis).length){D.forEach(d=>{const m=d.t.match(/^What If…\? \(T(\d)\)$/);if(m){const si=+m[1]-1;let all=true;for(let e=1;e<=OLD[si];e++)if(!wis["T"+(si+1)+"E"+e])all=false;if(all)seen[keyOf(d)]=1}});wis={};save()}}
+const val=d=>seen[keyOf(d)]?1:0;
+const isOn=d=>val(d)===1;
+const rel=()=>D.filter(d=>d.st!=="next");
+const sum=()=>rel().reduce((a,d)=>a+val(d),0);
+const pct=()=>Math.floor(sum()/rel().length*100+1e-9);
+const rankOf=p=>{let r=RANKS[0];for(const x of RANKS)if(p>=x[0])r=x;return r};
+const tierOf=p=>RANKS.indexOf(rankOf(p));
+let mid=0;
+const medalSVG=(t,size,lock)=>{const u="m"+(++mid),cx=50,cy=46;
+ const pal=[["#d4d6dc","#7d818b"],["#efb47a","#8f5022"],["#ffffff","#9ea6b2"],["#ffffff","#9ea6b2"],["#fff0a6","#c08a12"],["#fff0a6","#c08a12"],["#fff0a6","#c08a12"],["#fff6c4","#c89412"]][t];
+ const star=(r,ox=0,oy=0)=>{let d="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?"L":"M")+(cx+ox+rr*Math.cos(a)).toFixed(1)+" "+(cy+oy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="#fff" stroke="${pal[1]}" stroke-width="1.2"/>`};
+ const burst=(n,R,r)=>{let d="";for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,rr=i%2?r:R;d+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1)}return d+"Z"};
+ let o=`<svg class="md t${t}${lock?" lock":""}" width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${u}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient><linearGradient id="${u}b" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs>`;
+ if(t>=2)o+=`<path d="M34 66L26 97L36 91L43 98L49 70Z" fill="${t>=4?"#b30f20":"#c8101f"}"/><path d="M66 66L74 97L64 91L57 98L51 70Z" fill="${t>=4?"#8e0c19":"#a50d1b"}"/>`;
+ if(t===7){const cols=["#8e44ef","#1e88e5","#e53935","#fb8c00","#fdd835","#43a047"];o+=`<g class="r7">`+cols.map((c,i)=>{const a1=(-90+i*60+4)*Math.PI/180,a2=(-90+i*60+56)*Math.PI/180,R=45;return `<path d="M${(cx+R*Math.cos(a1)).toFixed(1)} ${(cy+R*Math.sin(a1)).toFixed(1)}A${R} ${R} 0 0 1 ${(cx+R*Math.cos(a2)).toFixed(1)} ${(cy+R*Math.sin(a2)).toFixed(1)}" stroke="${c}" stroke-width="6" stroke-linecap="round" fill="none"/>`}).join("")+`</g>`}
+ if(t===6)o+=`<circle cx="50" cy="46" r="44" fill="none" stroke="#fb8c00" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+ if(t<4)o+=`<circle cx="50" cy="46" r="${t>=2?36:33}" fill="url(#${u}a)" stroke="${pal[1]}" stroke-width="2"/>`;
+ else o+=`<path d="${burst(t===4?8:t===5?12:16,t>=6?40:39,t>=6?33:31)}" fill="url(#${u}a)" stroke="${pal[1]}" stroke-width="1.5" stroke-linejoin="round"/>`;
+ o+=`<circle cx="50" cy="46" r="25" fill="url(#${u}b)" stroke="${pal[0]}" stroke-width="2"/>`;
+ if(t===0)o+=`<circle cx="50" cy="46" r="7" fill="none" stroke="#fff" stroke-width="3"/>`;
+ if(t===1)o+=`<path d="M38 42L50 52L62 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(t===2)o+=star(13);
+ if(t===3)o+=star(10,0,-4)+`<path d="M40 56L50 62L60 56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(t===4)o+=star(15);
+ if(t===5)o+=`<ellipse cx="50" cy="46" rx="22" ry="8" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-20 50 46)"/>`+star(12);
+ if(t>=6)o+=star(16)+`<circle cx="50" cy="46" r="3" fill="${t===7?"#8e44ef":"#fb8c00"}"/>`;
+ return o+`</svg>`};
+let tt;const toast=m=>{let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),3200)};
+const LOGROS={a:["Guardián de la Línea Sagrada","star"],b:["Archivista de S.H.I.E.L.D.","tv"],o:["Explorador del Multiverso","portal"],f:["Mutante honorario","slash"],s:["Tejedor del Spider-Verso","web"]};
+const LCOL={a:["#ff4d5e","#a80f1f"],b:["#5aa2ff","#1450a8"],o:["#3fd1cd","#0a6e6b"],f:["#ffab4d","#b45700"],s:["#b48cff","#5b2aa8"]};
+let logros={};try{logros=JSON.parse(localStorage.getItem("mm-logros")||"{}")}catch(e){}
+const saveL=()=>{try{localStorage.setItem("mm-logros",JSON.stringify(logros))}catch(e){}};
+const laneDone=k=>{const r=D.filter(d=>d.k===k&&d.st!=="next");return r.length>0&&r.every(isOn)};
+const checkLanes=()=>{const nuevos=[];for(const k of order)if(!logros[k]&&laneDone(k)){logros[k]=new Date().toLocaleDateString("sv-SE");nuevos.push(k)}if(nuevos.length)saveL();return nuevos};
+let bid=0;
+const badgeSVG=(k,size,lock)=>{const u="b"+(++bid),c=LCOL[k]||LCOL.a,g=(LOGROS[k]||LOGROS.a)[1];
+ const hex=(r)=>{let d="";for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-90);d+=(i?"L":"M")+(50+r*Math.cos(a)).toFixed(1)+" "+(50+r*Math.sin(a)).toFixed(1)}return d+"Z"};
+ const gl={star:`<path d="M50 30L55.3 43.6L69 44L58.2 52.6L62 66L50 58L38 66L41.8 52.6L31 44L44.7 43.6Z" fill="#fff"/>`,
+  tv:`<rect x="33" y="37" width="34" height="24" rx="4" fill="none" stroke="#fff" stroke-width="4"/><path d="M43 31L50 37L57 31" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 45h24M38 51h24" stroke="#fff" stroke-width="2" opacity=".7"/>`,
+  portal:`<ellipse cx="50" cy="50" rx="17" ry="17" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="50" cy="50" rx="9" ry="9" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/><circle cx="50" cy="50" r="3" fill="#fff"/>`,
+  slash:`<path d="M38 64L52 34M47 66L61 36M56 64L66 42" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+  web:`<g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M50 50L50 30M50 50L67 40M50 50L67 60M50 50L50 70M50 50L33 60M50 50L33 40"/><path d="M50 37L61 43.5L61 56.5L50 63L39 56.5L39 43.5Z"/><path d="M50 44L55.2 47L55.2 53L50 56L44.8 53L44.8 47Z"/></g>`}[g];
+ return `<svg class="md bd${lock?" lock":""}" width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="${hex(46)}" fill="#fff" opacity=".9"/><path d="${hex(41)}" fill="url(#${u})" stroke="${c[1]}" stroke-width="2"/><path d="${hex(33)}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".45"/>${gl}</svg>`};
+const queue=[];let showing=false;
+const nextCel=()=>{const f=queue.shift();if(f){showing=true;f()}else showing=false};
+const pushCel=f=>{queue.push(f);if(!showing)nextCel()};
+function celebrateLane(k){const r=D.filter(d=>d.k===k&&d.st!=="next");document.getElementById("cbig").innerHTML=badgeSVG(k,150);document.querySelector("#cmodal .kick").textContent="¡Línea completa!";document.getElementById("ctitle").textContent=LOGROS[k][0];document.getElementById("csub").textContent=`Viste los ${r.length} títulos de "${L[k].n}". Logro desbloqueado.`;document.getElementById("cmodal").classList.add("on");window.track&&window.track("logro-linea-"+k)}
+function celebrateRuta(){document.querySelector("#cmodal .kick").textContent="¡Ruta completa!";document.getElementById("cbig").innerHTML=`<svg class="md" width="150" height="150" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#c8101f" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/><path d="M33 51L45 63L68 38" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;document.getElementById("ctitle").textContent="Listo para "+RUTA.meta_titulo;document.getElementById("csub").textContent="Viste los "+RUTA.titulos.length+" títulos de la lista oficial. Nos vemos en el cine.";document.getElementById("cmodal").classList.add("on");window.track&&window.track("completo-ruta")}
+const LORD=["a","b","o","f","s"];
+const b64b=u=>{let t="";u.forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const unb64b=t=>{const r=atob(t.replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const makeCode=()=>{const max=Math.max(...D.map(d=>d.id));const u=new Uint8Array(2+Math.ceil((max+1)/8));u[0]=1;LORD.forEach((k,i)=>{if(logros[k])u[1]|=1<<i});D.forEach(d=>{if(seen[keyOf(d)])u[2+(d.id>>3)]|=1<<(d.id&7)});return "MV1-"+b64b(u)};
+const readCode=c=>{const m=String(c).trim().match(/^MV1-([A-Za-z0-9_-]{4,400})$/);if(!m)return null;let u;try{u=unb64b(m[1])}catch(e){return null}if(u[0]!==1)return null;const ids=[];for(let i=2;i<u.length;i++)for(let b=0;b<8;b++)if(u[i]&(1<<b))ids.push((i-2)*8+b);return {ids,lg:LORD.filter((k,i)=>u[1]&(1<<i))}};
+function celebrate(){document.querySelector("#cmodal .kick").textContent="¡Ascendiste!";const p=pct(),t=tierOf(p),nx=RANKS[t+1];document.getElementById("cbig").innerHTML=medalSVG(t,150);document.getElementById("ctitle").innerHTML=`<span class="rk${t}">${esc(RANKS[t][1])}</span>`;document.getElementById("csub").textContent=nx?`Llevas ${p}%. La siguiente medalla, "${nx[1]}", se gana al ${nx[0]}%.`:"Completaste todo lo estrenado. Eres de los pocos que llegan aquí.";document.getElementById("cmodal").classList.add("on");window.track&&window.track("subio-rango-"+(t+1))}
+function vitrina(){const p=pct(),t=tierOf(p);document.getElementById("msub").textContent=`Rangos: ${t+1} de ${RANKS.length} · Logros de línea: ${Object.keys(logros).length} de ${order.length}`;document.getElementById("vgrid").innerHTML=RANKS.map((r,i)=>`<div>${medalSVG(i,64,i>t)}<b class="${i<=t?"rk"+i:""}">${esc(r[1].replace("¡Estás al día! ",""))}</b><small>${i<=t?"Ganada":"Desde "+r[0]+"%"}</small></div>`).join("");document.getElementById("vgrid2").innerHTML=order.map(k=>{const got=!!logros[k],r=D.filter(d=>d.k===k&&d.st!=="next"),n=r.filter(isOn).length;return `<div>${badgeSVG(k,64,!got)}<b>${esc(LOGROS[k][0])}</b><small>${got?(n<r.length?"Ganado · "+(r.length-n)+" estreno nuevo":"Ganado"):n+"/"+r.length}</small></div>`}).join("");document.getElementById("mmodal").classList.add("on")}
+const drawAlbum=()=>{
+ const r=rel(),n=r.filter(isOn).length,sm=sum(),p=pct(),rk=rankOf(p),nx=RANKS.find(x=>x[0]>p);
+ const tt=tierOf(p);document.getElementById("medal").innerHTML=medalSVG(tt,68);document.getElementById("mpct").textContent=p+"%";document.getElementById("mrank").innerHTML=medalSVG(tt,26)+`<span class="rk${tt}">${esc(rk[1])}</span>`;document.getElementById("mbar").style.width=(sm/r.length*100)+"%";
+ const rkEl=document.getElementById("rank");rkEl.textContent=rk[1];rkEl.className="rank t"+tt;
+ document.getElementById("count").textContent=p+"% · "+n+"/"+r.length;
+ document.getElementById("barfill").style.width=(sm/r.length*100)+"%";
+ document.getElementById("nextr").textContent=nx?`Te faltan ${Math.max(1,Math.ceil(nx[0]/100*r.length-sm-1e-9))} para "${nx[1]}"`:`Viste todo lo estrenado. Lo próximo: Avengers: Doomsday.`;
+ document.getElementById("ranks").innerHTML=`<button class="vit" type="button" id="vitb">${medalSVG(tt,22)}Mis medallas: ${tt+1}/${RANKS.length} · Logros: ${Object.keys(logros).length}/${order.length}</button>`;
+};
+drawWI();
+
+{const P=CAT.pendientes,ul=(id,h)=>document.getElementById(id).innerHTML=h;
+ul("pf",D.filter(d=>d.st==="next").sort((p,q)=>p.r.localeCompare(q.r)).map(d=>`<li><span class="date">${fmt(d.r)}</span> · ${esc(d.t)}${d.c?` (${esc(d.c)})`:""}</li>`).join("")||"<li>Nada anunciado con fecha por ahora.</li>");
+ul("ps",P.sin_fecha.map(x=>`<li>${esc(x)}</li>`).join(""));
+ul("pc",P.cerradas.map(([a,b])=>`<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join(""));
+ul("po",P.fuera.map(x=>`<li>${esc(x)}</li>`).join(""));
+document.getElementById("upd").textContent="Actualizado al "+fmt(CAT.actualizado)+".";
+if(CAT.apoyo&&CAT.apoyo.url&&/^https:\/\//.test(CAT.apoyo.url)){const a=document.createElement("a");a.href=CAT.apoyo.url;a.rel="noopener";a.textContent=CAT.apoyo.texto||"Apoya este proyecto";a.className="apoyo";document.getElementById("apoyo").appendChild(a)}}
+const svg=document.getElementById("map");
+const colOrder=["b","a","o","f","s"];
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight,ink=getComputedStyle(document.body).color,bg=getComputedStyle(document.body).backgroundColor;
+ const top=40,bot=H-24,ax=W<420?38:48;
+ const y=v=>v<2012?top+(v-1998)/14*(bot-top)*.2:top+(bot-top)*.2+(v-2012)/16.3*(bot-top)*.8;
+ const gap=(W-ax-16)/colOrder.length,X={};colOrder.forEach((k,i)=>X[k]=ax+gap*(i+.5));
+ let o="";
+ [2000,2008,2012,2016,2019,2022,2025,2027].forEach(v=>{o+=`<line x1="${ax-6}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="${ink}" stroke-opacity=".09"/><text x="2" y="${y(v)+5}" font-size="13" fill="${ink}" fill-opacity=".6" font-family="Barlow Condensed">${v}</text>`});
+ colOrder.forEach(k=>o+=`<text x="${X[k]}" y="18" text-anchor="middle" font-size="13" font-weight="800" font-family="Barlow Condensed" fill="${col(k)}">${L[k].s}</text>`);
+ const tx=X.a;
+ colOrder.forEach(k=>{
+  const [s,e]=SPAN[k],w=k==="a"?9:6,c=col(k);
+  o+=`<path class="trk" d="M${X[k]} ${y(s)}V${y(e)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  if(k==="f"){o+=`<path d="M${X.f} ${y(e)}V${y(2026.2)}Q${X.f} ${y(MERGE.f)} ${tx+30} ${y(MERGE.f)}" stroke="${c}" stroke-width="5" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/>`}
+  if(k==="b"){o+=`<circle cx="${X.b}" cy="${y(e)}" r="7" fill="${bg}" stroke="${c}" stroke-width="4"/>`}
+  if(k==="s"){o+=`<path d="M${X.s} ${y(2026)}V${y(e)}" stroke="${bg}" stroke-width="3" stroke-dasharray="4 5" fill="none"/><circle cx="${X.s}" cy="${y(e)}" r="7" fill="${bg}" stroke="${c}" stroke-width="4"/>`}
+ });
+ o+=`<path d="M${tx} ${y(2026.97)}V${y(2027.95)}" stroke="${col("a")}" stroke-width="11" stroke-linecap="round"/>`;
+ ST.forEach((s,i)=>{
+  const xs=s.l.map(k=>X[k]),x1=Math.min(...xs)-13,x2=Math.max(...xs)+13,cy=y(s.y);
+  if(s.term){const tw=Math.min(W-ax-12,300),lx=Math.max(ax,Math.min(tx-tw/2,W-tw-6));
+   o+=`<rect x="${lx}" y="${cy-15}" width="${tw}" height="30" rx="15" fill="${ink}"/><text x="${lx+tw/2}" y="${cy+5}" text-anchor="middle" font-size="${W<420?13:15}" font-weight="800" font-family="Barlow Condensed" fill="${bg}">${esc(s.t)}</text>`;
+  }else{
+   o+=`<rect x="${x1}" y="${cy-12}" width="${x2-x1}" height="24" rx="12" fill="${bg}" stroke="${ink}" stroke-width="3"/>`;
+   xs.forEach(x=>o+=`<circle cx="${x}" cy="${cy}" r="4" fill="${ink}"/>`);
+   const lx=x1<ax+20?x2+14:x1-14;o+=`<text x="${lx}" y="${cy+5}" text-anchor="${x1<ax+20?"start":"end"}" font-size="14" font-weight="800" font-family="Barlow Condensed" fill="${ink}">${i+1}</text>`;
+  }
+ });
+ svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+const RUTA=(CAT.rutas||[])[0]||null;
+const byId={};D.forEach(d=>byId[d.id]=d);
+const hm=m=>{const h=Math.floor(m/60),mm=m%60;return h?`${h} h${mm?" "+mm+" min":""}`:`${mm} min`};
+const rutaItems=()=>RUTA?RUTA.titulos.map(x=>({...x,d:byId[x.id]})).filter(x=>x.d):[];
+const rutaStats=()=>{const it=rutaItems(),done=it.filter(x=>isOn(x.d)),left=it.filter(x=>!isOn(x.d)).reduce((a,x)=>a+x.min,0);const dias=Math.ceil((new Date(RUTA.meta+"T00:00:00")-new Date(hoy+"T00:00:00"))/864e5);return {it,n:done.length,t:it.length,left,total:it.reduce((a,x)=>a+x.min,0),dias,aprox:it.some(x=>x.aprox&&!isOn(x.d))}};
+const rutaHTML=()=>{const r=rutaStats();
+ const pace=r.left===0?"¡Ruta completa! Estás listo para "+esc(RUTA.meta_titulo)+".":r.dias>0?`Si ves ≈ ${hm(Math.ceil(r.left/r.dias))} por día, llegas al estreno con todo visto.`:r.dias===0?"¡Hoy es el estreno! Te faltan "+(r.t-r.n)+" títulos.":`${esc(RUTA.meta_titulo)} ya se estrenó; esta ruta sigue sirviendo para entenderla.`;
+ const head=`<div class="rcard"><h3>${esc(RUTA.nombre)}</h3><p class="src">${esc(RUTA.fuente)}</p><div class="rbar"><i style="width:${r.n/r.t*100}%"></i></div><div class="rstats"><div><b>${r.n}/${r.t}</b><span>vistos</span></div><div><b>${r.aprox?"≈ ":""}${r.left>=600?Math.round(r.left/60)+" h":hm(r.left)}</b><span>por ver</span></div><div><b>${r.dias>0?r.dias:"—"}</b><span>${r.dias===1?"día":"días"} al estreno</span></div></div><p class="rpace">${pace}</p></div>`;
+ const rows=r.it.map((x,i)=>{const d=x.d,kk=keyOf(d),on=isOn(d);return `<div class="row${on?" seen":""}" style="--c:var(${L[d.k].v})"><div class="when">${i+1}<span class="dur">${x.aprox?"≈ ":""}${hm(x.min)}</span></div><div><div class="t">${esc(d.t)}</div><div class="m">${TY[d.ty]} · ${esc(L[d.k].s)} · estreno ${fmt(d.r)}</div><div class="why">${esc(x.por_que)}</div></div><button class="chk" role="checkbox" aria-checked="${on}" data-key="${esc(kk)}" aria-label="Marcar como visto: ${esc(d.t)}">${on?"✓":""}</button></div>`}).join("");
+ return head+`<section class="lw lw-a mix" style="--o:.6">${rows}</section><p class="lanenote">Duraciones de las películas según su estreno en cines; las de Loki son la suma aproximada de sus episodios.</p>`};
+const drawBanner=()=>{const b=document.getElementById("rbanner");if(!RUTA){b.hidden=true;return}const r=rutaStats();if(r.dias<-21||mode==="ruta"||r.n===r.t){b.hidden=true;return}b.hidden=false;
+ b.innerHTML=`<div><b>${esc(RUTA.meta_titulo)} ${r.dias>0?"se estrena en "+r.dias+(r.dias===1?" día":" días"):r.dias===0?"se estrena hoy":"ya está en cines"}</b><span>${r.n?`Llevas ${r.n} de ${r.t} títulos de la ruta oficial · faltan ${r.aprox?"≈ ":""}${hm(r.left)}`:`La lista oficial para llegar preparado: ${r.t} títulos (${r.aprox?"≈ ":""}${hm(r.total)})`}</span></div><button type="button" id="rgo">Ver la ${esc(RUTA.nombre)}</button>`};
+let mode="hist",filt="all";
+try{mode=localStorage.getItem("mm-mode")||mode;filt=localStorage.getItem("mm-filt")||filt}catch(e){}
+const mEl=document.getElementById("mode"),fEl=document.getElementById("filters"),list=document.getElementById("list");
+const row=(d,showLane)=>{
+ const kk=keyOf(d),v=val(d),on=v===1,part="",nx=d.st==="next";
+ const when=mode==="hist"?esc(d.h):fmt(d.r);
+ const lane=showLane?` · <span style="color:var(${L[d.k].v});font-weight:600">${esc(L[d.k].s)}</span>`:"";
+ return `<div class="row${on?" seen":""}" style="--c:var(${L[d.k].v})"><div class="when">${when}</div><div><div class="t">${esc(d.t)}${d.st==="next"?'<span class="tag">Próximo</span>':""}</div><div class="m">${TY[d.ty]} · ${mode==="hist"?"estreno "+fmt(d.r):esc(d.h)} · ${esc(d.p)}${lane}</div>${d.c?`<div class="c">${esc(d.c)}</div>`:""}</div><button class="chk" role="checkbox" aria-checked="${on}" data-key="${esc(kk)}" ${nx?"disabled":""} aria-label="${nx?"Aún no se estrena":"Marcar como visto"}: ${esc(d.t)}">${on?"✓":part?part:nx?"…":""}</button></div>`;
+};
+const render=()=>{
+ drawBanner();
+ mEl.innerHTML=[["hist","Orden de la historia"],["rel","Orden de estreno"],...(RUTA?[["ruta",RUTA.nombre]]:[])].map(([v,t])=>`<button data-m="${v}" aria-pressed="${mode===v}">${t}</button>`).join("");
+ const lp=k=>{const r=D.filter(d=>(k==="all"||d.k===k)&&d.st!=="next"),sm=r.reduce((a,d)=>a+val(d),0);return {n:r.filter(isOn).length,t:r.length,p:Math.round(sm/r.length*1000)/10}};
+ const chip=(k,label,c,dot)=>{const q=lp(k);return `<button class="fc${q.p>=100?" full":""}" data-f="${k}" aria-pressed="${filt===k}" style="--lc:${c};--p:${q.p}%">${dot?`<i style="background:${c}"></i>`:""}${esc(label)} <span class="fn">${q.n}/${q.t}</span></button>`};
+ fEl.innerHTML=chip("all","Todas","var(--red)",false)+order.map(k=>chip(k,L[k].s,`var(${L[k].v})`,true)).join("");
+ const ks=filt==="all"?order:[filt];
+ fEl.hidden=mode==="ruta";
+ if(mode==="ruta"&&RUTA){list.innerHTML=rutaHTML();return}
+ if(mode==="hist"){
+  list.innerHTML=ks.map(k=>{const r0=D.filter(d=>d.k===k&&d.st!=="next"),f0=r0.reduce((a,d)=>a+val(d),0)/r0.length;return `<section class="lw lw-${k}${f0>=1?" done":""}" style="--lc:var(${L[k].v});--o:${(.5+f0*.5).toFixed(2)}"><div class="lane"><i style="background:var(${L[k].v})"></i><h3>${esc(L[k].n)}</h3>${(()=>{const r=D.filter(d=>d.k===k&&d.st!=="next"),n=r.filter(isOn).length;const pp=Math.round(r.reduce((a,d)=>a+val(d),0)/r.length*100);return (logros[k]?badgeSVG(k,30):"")+`<span class="lp${n===r.length?" done":""}" style="--lc:var(${L[k].v});--p:${pp}%">${n===r.length?"Línea completa ":""}${n}/${r.length}</span>`})()}${L[k].semi?'<span class="tag semi">Fuera del canon oficial</span>':""}</div><p class="lanenote">${esc(L[k].note)}</p>`+D.filter(d=>d.k===k).map(d=>row(d,false)).join("")+`</section>`}).join("");
+ }else{
+  list.innerHTML=`<section class="lw lw-${filt==="all"?"o":filt} mix" style="--o:.55">`+D.filter(d=>ks.includes(d.k)).slice().sort((p,q)=>p.r.localeCompare(q.r)).map(d=>row(d,true)).join("")+`</section>`;
+ }
+};
+list.addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b||b.disabled)return;const k=b.dataset.key,before=rankOf(pct())[1],rBefore=RUTA?rutaStats():null;if(seen[k])delete seen[k];else seen[k]=1;const nowOn=!!seen[k];save();const nuevos=nowOn?checkLanes():[];const y0=b.getBoundingClientRect().top;render();drawAlbum();const nb=list.querySelector(`.chk[data-key="${CSS.escape(k)}"]`);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y0);nb.focus({preventScroll:true})}const after=rankOf(pct())[1];if(after!==before&&nowOn)pushCel(celebrate);nuevos.forEach(x=>pushCel(()=>celebrateLane(x)));if(RUTA&&nowOn&&rBefore.n<rBefore.t){const ra=rutaStats();if(ra.n===ra.t)pushCel(celebrateRuta)}});
+const alb=document.getElementById("album"),tog=document.getElementById("tog");
+const setMin=m=>{alb.classList.toggle("min",m);alb.classList.toggle("full",!m);tog.textContent=m?"▴":"▾";tog.setAttribute("aria-expanded",String(!m));tog.setAttribute("aria-label",m?"Mostrar panel de avance":"Minimizar panel de avance");try{localStorage.setItem("mm-min",m?"1":"")}catch(e){}};
+try{if(localStorage.getItem("mm-min"))setMin(true)}catch(e){}
+tog.addEventListener("click",e=>{e.stopPropagation();setMin(!alb.classList.contains("min"))});
+alb.addEventListener("click",e=>{if(alb.classList.contains("min"))setMin(false)});
+document.getElementById("medal").addEventListener("click",vitrina);
+document.getElementById("ranks").addEventListener("click",e=>{if(e.target.closest("#vitb"))vitrina()});
+document.getElementById("mclose").addEventListener("click",()=>document.getElementById("mmodal").classList.remove("on"));
+document.getElementById("cok").addEventListener("click",()=>{document.getElementById("cmodal").classList.remove("on");setTimeout(nextCel,250)});
+document.getElementById("cshare").addEventListener("click",()=>{document.getElementById("cmodal").classList.remove("on");queue.length=0;showing=false;document.getElementById("share").click()});
+for(const id of ["mmodal","cmodal"]){const m=document.getElementById(id);m.addEventListener("click",e=>{if(e.target===m){m.classList.remove("on");if(id==="cmodal")setTimeout(nextCel,250)}})}
+addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("mmodal").classList.remove("on");document.getElementById("cmodal").classList.remove("on")}});
+{const bm=document.getElementById("bmodal"),bmsg=t=>document.getElementById("bmsg").textContent=t;
+document.getElementById("bkb").addEventListener("click",()=>{document.getElementById("bcode").value=makeCode();document.getElementById("bin").value="";bmsg("");bm.classList.add("on");window.track&&window.track("abrio-respaldo")});
+document.getElementById("bcopy").addEventListener("click",async()=>{const c=document.getElementById("bcode");try{await navigator.clipboard.writeText(c.value);bmsg("Código copiado. Guárdalo en un lugar seguro.")}catch(e){c.focus();c.select();bmsg("Mantén presionado el código para copiarlo.")}});
+document.getElementById("bsend").addEventListener("click",async()=>{const t="Mi respaldo del Mapa del Multiverso: "+document.getElementById("bcode").value;try{if(navigator.share){await navigator.share({title:"Respaldo del Mapa del Multiverso",text:t});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(t);bmsg("Copiado. Pégalo en un chat contigo mismo.")}catch(e){bmsg("Copia el código a mano.")}});
+document.getElementById("bload").addEventListener("click",()=>{const r=readCode(document.getElementById("bin").value);if(!r){bmsg("Ese código no es válido. Revisa que empiece con MV1- y esté completo.");return}let n=0;r.ids.forEach(id=>{const d=byId[id];if(d&&!seen[keyOf(d)]){seen[keyOf(d)]=1;n++}});r.lg.forEach(k=>{if(!logros[k])logros[k]=hoy});save();saveL();checkLanes();render();drawAlbum();bmsg(n?`Listo: se recuperaron ${n} títulos y se sumaron a tu álbum.`:"Listo: ese código no tenía títulos nuevos para este álbum.");window.track&&window.track("recupero-respaldo")});
+document.getElementById("bclose").addEventListener("click",()=>bm.classList.remove("on"));
+bm.addEventListener("click",e=>{if(e.target===bm)bm.classList.remove("on")});
+addEventListener("keydown",e=>{if(e.key==="Escape")bm.classList.remove("on")});}
+document.getElementById("reset").addEventListener("click",()=>document.getElementById("ask").classList.add("on"));
+document.getElementById("no").addEventListener("click",()=>document.getElementById("ask").classList.remove("on"));
+document.getElementById("yes").addEventListener("click",()=>{seen={};wis={};logros={};saveL();save();document.getElementById("ask").classList.remove("on");render();drawAlbum();drawWI()});
+document.getElementById("rbanner").addEventListener("click",e=>{if(!e.target.closest("#rgo"))return;mode="ruta";try{localStorage.setItem("mm-mode",mode)}catch(x){}render();document.getElementById("mode").scrollIntoView({behavior:"smooth",block:"start"});window.track&&window.track("abrio-ruta")});
+mEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;try{localStorage.setItem("mm-mode",mode)}catch(x){}render()});
+fEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;try{localStorage.setItem("mm-filt",filt)}catch(x){}render()});
+checkLanes();render();drawAlbum();
+
+{
+const $=id=>document.getElementById(id);
+const BASE=location.origin+location.pathname.replace(/v1\/(index\.html)?$/,"");
+const LC={a:"#e0182d",b:"#1e6fd9",o:"#0f9d9a",f:"#f07c00",s:"#8a4fd8"};
+const laneStats=()=>order.map(k=>{const r=D.filter(d=>d.k===k&&d.st!=="next");return [k,r.filter(isOn).length,r.length]});
+const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))));
+let nm="";try{nm=localStorage.getItem("mm-name")||""}catch(e){}
+const payload=()=>({n:nm.slice(0,24),p:pct(),l:laneStats(),g:Object.keys(logros).join("")});
+const link=()=>BASE+"#v="+b64(payload());
+const texto=()=>{const p=pct();return `${nm?nm+" lleva":"Llevo"} ${p}% del Mapa del Multiverso Marvel (${rankOf(p)[1]}). ¿Cuánto llevas tú?`};
+const card=async()=>{
+ try{await document.fonts.ready}catch(e){}
+ const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+ const F=(w,z)=>`${w} ${z}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+ x.fillStyle="#121317";x.fillRect(0,0,1080,1350);
+ x.fillStyle="#c8101f";x.fillRect(0,0,1080,520);
+ x.save();x.beginPath();x.rect(0,0,1080,520);x.clip();x.strokeStyle="rgba(255,255,255,.08)";x.lineWidth=2;for(let a=0;a<90;a+=6){x.beginPath();x.moveTo(0,0);x.lineTo(1600*Math.cos(a*Math.PI/180),1600*Math.sin(a*Math.PI/180));x.stroke()}x.restore();
+ x.fillStyle="#fff";x.font=F(700,44);x.fillText(nm?"EL ÁLBUM DE "+nm.toUpperCase():"MI MAPA DEL MULTIVERSO",72,110);
+ const p=pct(),t=tierOf(p);x.font=F(800,230);x.fillText(p+"%",64,330);
+ try{const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(medalSVG(t,280))});x.drawImage(im,750,70,280,280)}catch(e){}
+ let fz=62;x.font=F(800,fz);while(x.measureText(rankOf(p)[1]).width>936&&fz>36){fz-=2;x.font=F(800,fz)}x.fillStyle=t>=7?"#fdd835":t>=4?"#ffe58a":"#fff";x.fillText(rankOf(p)[1],72,430);x.fillStyle="#fff";
+ x.font=F(600,34);x.globalAlpha=.85;x.fillText(D.filter(d=>d.st!=="next").filter(isOn).length+" de "+D.filter(d=>d.st!=="next").length+" títulos vistos",72,482);x.globalAlpha=1;
+ let y=600;laneStats().forEach(([k,n,t])=>{x.fillStyle="#f2f2f0";x.font=F(700,40);x.fillText(L[k].s+(n>=t?"  ✓":""),72,y);x.font=F(700,36);x.textAlign="right";x.fillText(n+"/"+t,1008,y);x.textAlign="left";
+  x.fillStyle="#2a2c33";x.beginPath();x.roundRect(72,y+20,936,22,11);x.fill();x.fillStyle=LC[k]||"#e0182d";x.beginPath();x.roundRect(72,y+20,Math.max(22,936*n/t),22,11);x.fill();y+=104});
+ x.fillStyle="#a9abb3";x.font=F(600,34);x.fillText("Logros de línea: "+Object.keys(logros).length+" de "+order.length,72,y+6);
+ {let bx=420;for(const k of order){if(!logros[k])continue;try{const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(badgeSVG(k,64))});x.drawImage(im,bx,y-40,60,60);bx+=70}catch(e){}}}
+ x.fillStyle="#f2f2f0";x.font=F(800,54);x.fillText("¿Cuánto llevas tú?",72,1240);
+ x.fillStyle="#e0182d";x.font=F(700,36);x.fillText(BASE.replace(/^https?:\/\//,"").replace(/\/$/,""),72,1296);
+ return c;
+};
+let blob=null;
+const refresh=async()=>{const c=await card();$("sprev").src=c.toDataURL("image/png");blob=await new Promise(r=>c.toBlob(r,"image/png"))};
+const openM=id=>{$(id).classList.add("on")};const closeM=id=>{$(id).classList.remove("on")};
+const msg=t=>{$("smsg").textContent=t};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+$("share").addEventListener("click",async()=>{$("sname").value=nm;msg("");openM("smodal");await refresh();window.track&&window.track("abrio-compartir")});
+let tm;$("sname").addEventListener("input",()=>{nm=$("sname").value.trim().slice(0,24);try{localStorage.setItem("mm-name",nm)}catch(e){}clearTimeout(tm);tm=setTimeout(refresh,250)});
+$("sgo").addEventListener("click",async()=>{
+ const url=link(),t=texto();
+ try{
+  const f=blob&&new File([blob],"mi-mapa-multiverso.png",{type:"image/png"});
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t+" "+url});window.track&&window.track("compartio-avance");return}
+  if(navigator.share){await navigator.share({title:"Mapa del Multiverso",text:t,url});window.track&&window.track("compartio-avance");return}
+ }catch(e){if(e&&e.name==="AbortError")return}
+ msg(await copy(t+" "+url)?"Copiado. Pégalo en WhatsApp o donde quieras.":"Mantén presionado el link para copiarlo: "+url);
+});
+$("scopy").addEventListener("click",async()=>{const url=link();msg(await copy(texto()+" "+url)?"Link copiado. Pégalo en WhatsApp o donde quieras.":"No se pudo copiar. Link: "+url)});
+$("sclose").addEventListener("click",()=>closeM("smodal"));
+$("shapp").addEventListener("click",async()=>{const t="Te comparto el Mapa del Multiverso Marvel: marca todo lo que has visto del UCM como un álbum y se instala como app.";
+ try{if(navigator.share){await navigator.share({title:"Mapa del Multiverso",text:t,url:BASE});window.track&&window.track("compartio-app");return}}catch(e){if(e&&e.name==="AbortError")return}
+ toast(await copy(t+" "+BASE)?"Link de la app copiado":"Link: "+BASE)});
+for(const id of ["smodal","vmodal"])$(id).addEventListener("click",e=>{if(e.target===$(id))closeM(id)});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeM("smodal");closeM("vmodal")}});
+const showShared=()=>{
+ const m=location.hash.match(/^#v=([A-Za-z0-9_-]{4,2000})$/);if(!m)return;
+ let v;try{v=unb64(m[1])}catch(e){return}
+ if(!v||typeof v!=="object")return;
+ const p=Math.max(0,Math.min(100,Math.round(+v.p||0))),name=typeof v.n==="string"?v.n.slice(0,24):"";
+ $("vtitle").textContent=name?"El álbum de "+name:"Resultados de un amigo";
+ $("vsub").textContent="Así va en el Mapa del Multiverso Marvel.";
+ const rows=(Array.isArray(v.l)?v.l:[]).filter(r=>Array.isArray(r)&&L[r[0]]).map(([k,n,t])=>{n=Math.max(0,+n||0);t=Math.max(1,+t||1);return `<div class="vbar"><span>${esc(L[k].s)}</span><span><i style="width:${Math.min(100,n/t*100)}%;background:${LC[k]}"></i></span><span>${n}/${t}</span></div>`}).join("");
+ const vt=tierOf(p);$("vres").innerHTML=`<div style="display:flex;align-items:center;gap:14px">${medalSVG(vt,84)}<div><div class="big">${p}%</div><div class="rk rk${vt}">${esc(rankOf(p)[1])}</div></div></div>${rows}${typeof v.g==="string"&&v.g?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px"><span style="font-size:15px">Logros:</span>${[...new Set(v.g.split(""))].filter(k=>LOGROS[k]).map(k=>badgeSVG(k,34)).join("")}</div>`:""}`;
+ const mine=pct();$("vme").textContent=Object.keys(seen).length?`Tú llevas ${mine}%. ${mine>p?"¡Vas ganando!":mine===p?"Van empatados.":"Te falta para alcanzarlo."}`:"Tú todavía no empiezas tu álbum.";
+ const ib=$("inst");$("vinst").style.display=ib&&ib.classList.contains("on")?"":"none";
+ openM("vmodal");window.track&&window.track("abrio-link-compartido");
+};
+const clean=()=>{closeM("vmodal");try{history.replaceState(null,"",BASE)}catch(e){}};
+$("vclose").addEventListener("click",clean);
+$("vstart").addEventListener("click",()=>{clean();document.getElementById("album").scrollIntoView({behavior:"smooth",block:"start"})});
+$("vinst").addEventListener("click",()=>{clean();$("inst").click()});
+showShared();addEventListener("hashchange",showShared);
+}
+for(const f of document.querySelectorAll("details.fold")){try{const v=localStorage.getItem("mm-fold-"+f.dataset.f);if(v==="0")f.open=false}catch(e){}f.addEventListener("toggle",()=>{try{localStorage.setItem("mm-fold-"+f.dataset.f,f.open?"1":"0")}catch(e){}})}
+})().catch(e=>{document.getElementById("list").textContent="No se pudo cargar el catálogo. Revisa tu conexión y vuelve a abrir la página."});
+</script>
+<script>
+{
+const btn=document.getElementById("inst"),modal=document.getElementById("imodal"),body=document.getElementById("ibody");
+const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isSafari=isIOS&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|WhatsApp/.test(ua);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let deferred=null;
+const step=(n,h)=>`<li><span class="n">${n}</span><span>${h}</span></li>`;
+const open=html=>{body.innerHTML=html;modal.classList.add("on");document.getElementById("iclose").focus()};
+const close=()=>{modal.classList.remove("on");btn.focus()};
+if(!standalone)btn.classList.add("on");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;btn.classList.add("on")});
+addEventListener("appinstalled",()=>{btn.classList.remove("on");deferred=null;close();window.track&&window.track("app-instalada")});
+btn.addEventListener("click",async()=>{window.track&&window.track("toco-instalar");
+ if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>({}));deferred=null;if(r&&r.outcome==="accepted"){btn.classList.remove("on");window.track&&window.track("acepto-instalar")}return}
+ if(isIOS&&!isSafari){open(`<p class="warn">En iPhone solo se puede instalar desde <b>Safari</b>. Copia este link y ábrelo ahí:<br><b>${location.href.replace(/^https?:\/\//,"")}</b></p><ol class="steps">${step(1,"Abre <b>Safari</b> y pega el link")}${step(2,"Toca Compartir <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-label='Compartir'><path d='M12 15V3M8 7l4-4 4 4'/><path d='M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1'/></svg> abajo")}${step(3,"Elige <b>Agregar a inicio</b> <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-label='Agregar'><rect x='4' y='4' width='16' height='16' rx='4'/><path d='M12 8v8M8 12h8'/></svg>")}</ol>`);return}
+ if(isIOS){open(`<ol class="steps">${step(1,"Toca el botón Compartir <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-label='Compartir'><path d='M12 15V3M8 7l4-4 4 4'/><path d='M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1'/></svg> en la barra de Safari")}${step(2,"Baja y elige <b>Agregar a inicio</b> <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-label='Agregar'><rect x='4' y='4' width='16' height='16' rx='4'/><path d='M12 8v8M8 12h8'/></svg>")}${step(3,"Toca <b>Agregar</b> arriba a la derecha")}</ol>`);return}
+ open(`<ol class="steps">${step(1,"Abre esta página en <b>Chrome</b>")}${step(2,"Toca el menú <svg viewBox='0 0 24 24' fill='currentColor' aria-label='Menú'><circle cx='12' cy='5' r='2'/><circle cx='12' cy='12' r='2'/><circle cx='12' cy='19' r='2'/></svg> arriba a la derecha")}${step(3,"Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>")}</ol>`);
+});
+document.getElementById("iclose").addEventListener("click",close);
+modal.addEventListener("click",e=>{if(e.target===modal)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("on"))close()});
+}
+</script>
+</body>
+</html>
