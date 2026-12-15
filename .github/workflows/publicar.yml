@@ -40,5 +40,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
+      # A veces GitHub tarda unos segundos en registrar el paquete recién subido.
+      - name: Esperar a que GitHub registre el paquete
+        run: sleep 15
       - id: deploy
         uses: actions/deploy-pages@v4
